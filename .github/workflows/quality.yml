@@ -17,6 +17,9 @@ defaults:
   run:
     shell: bash
 
+env:
+  TF_PLUGIN_CACHE_DIR: /tmp/terraform-plugins
+
 jobs:
   python:
     name: Python and documents
@@ -45,8 +48,15 @@ jobs:
           ruff format --check .
       - name: Install the tools that the lab guides use
         run: command -v tcpdump || (sudo apt-get update && sudo apt-get install --yes tcpdump)
+      # The guides for weeks 6 and 8 run Terraform.
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: "1.17.3"
+          terraform_wrapper: false
       - name: Run tests
-        run: python -m pytest
+        run: |
+          mkdir -p "$TF_PLUGIN_CACHE_DIR"
+          python -m pytest
       - name: Check for insecure code
         run: bandit -q -ll -r shared projects labs scripts -x '*/tests/*'
       - name: Check dependencies for known vulnerabilities
@@ -79,18 +89,32 @@ jobs:
         run: terraform fmt -check -recursive -diff labs
       - name: Validate every configuration
         run: |
+          mkdir -p "$TF_PLUGIN_CACHE_DIR"
           find labs projects -name '*.tf' -exec dirname {} \; | sort -u | while read -r folder; do
             echo "== $folder"
-            terraform -chdir="$folder" init -backend=false -input=false -lockfile=readonly
+            lock=()
+            if [ -f "$folder/.terraform.lock.hcl" ]; then lock=(-lockfile=readonly); fi
+            terraform -chdir="$folder" init -backend=false -input=false "${lock[@]}"
             terraform -chdir="$folder" validate
           done
+      - name: Test the modules without an account
+        run: |
+          for folder in labs/week-06-segmentation/terraform labs/week-08-terraform-baseline/log-archive; do
+            terraform -chdir="$folder" test
+          done
+      - name: Confirm that the week 8 assignment starts with nine failures
+        run: |
+          terraform -chdir=labs/week-08-terraform-baseline/assignment test -no-color > result.txt && exit 1
+          tail -n 1 result.txt
+          grep -q '0 passed, 9 failed' result.txt
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
+      # The week 8 assignment is insecure on purpose, and learners repair it.
       - name: Scan for insecure settings
         run: |
           pipx install checkov==3.4.18
-          checkov --directory labs --framework terraform --compact --quiet
+          checkov --directory labs --framework terraform --compact --quiet --skip-path labs/week-08-terraform-baseline/assignment
 
   secrets-and-workflows:
     name: Secrets and workflows
