@@ -43,6 +43,8 @@ jobs:
         run: |
           ruff check .
           ruff format --check .
+      - name: Install the tools that the lab guides use
+        run: command -v tcpdump || (sudo apt-get update && sudo apt-get install --yes tcpdump)
       - name: Run tests
         run: python -m pytest
       - name: Check for insecure code

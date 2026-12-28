@@ -20,7 +20,7 @@ Run these before you open a pull request. CI runs them too.
 ```bash
 ruff check .
 ruff format --check .
-python -m pytest
+python -m pytest  # also needs curl, openssl and tcpdump
 bandit -q -ll -r shared projects labs scripts -x '*/tests/*'
 pymarkdown --config pyproject.toml scan -r -e legacy -e .github -e .venv .
 python scripts/check_repo.py
