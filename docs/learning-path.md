@@ -9,9 +9,9 @@ All 24 weeks, in order. Objectives and assessment for each week are in the phase
 | 3 | [Python for security automation](../weeks/week-03-python-security-automation/README.md) | 1 | [1](../curriculum/phase-01-foundations/README.md) |
 | 4 | [Cloud models, shared responsibility and account structures](../weeks/week-04-cloud-models-and-accounts/README.md) | 2 | [1](../curriculum/phase-01-foundations/README.md) |
 | 5 | [Identity and access management](../weeks/week-05-identity-and-access/README.md) | 3, 4 | [2](../curriculum/phase-02-cloud-security/README.md) |
-| 6 | Network segmentation and private access | 2, 5 | [2](../curriculum/phase-02-cloud-security/README.md) |
-| 7 | Encryption, secrets, storage and databases | 5 | [2](../curriculum/phase-02-cloud-security/README.md) |
-| 8 | Terraform baseline and logging | 5, 6, 7 | [2](../curriculum/phase-02-cloud-security/README.md) |
+| 6 | [Network segmentation and private access](../weeks/week-06-network-segmentation/README.md) | 2, 5 | [2](../curriculum/phase-02-cloud-security/README.md) |
+| 7 | [Encryption, secrets, storage and databases](../weeks/week-07-encryption-secrets-and-data/README.md) | 5 | [2](../curriculum/phase-02-cloud-security/README.md) |
+| 8 | [Terraform baseline and logging](../weeks/week-08-terraform-baseline-and-logging/README.md) | 5, 6, 7 | [2](../curriculum/phase-02-cloud-security/README.md) |
 | 9 | Cloud-native monitoring | 8 | [3](../curriculum/phase-03-detection-response/README.md) |
 | 10 | SIEM and KQL | 9 | [3](../curriculum/phase-03-detection-response/README.md) |
 | 11 | Threat hunting and ATT&CK | 10 | [3](../curriculum/phase-03-detection-response/README.md) |

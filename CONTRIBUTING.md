@@ -4,7 +4,7 @@ Corrections, tests and new material are welcome. For anything larger than a smal
 
 ## Set up
 
-You need Python 3.12 and Git.
+You need Python 3.12, Git and Terraform 1.11 or later.
 
 ```bash
 python3.12 -m venv .venv
@@ -20,7 +20,7 @@ Run these before you open a pull request. CI runs them too.
 ```bash
 ruff check .
 ruff format --check .
-python -m pytest  # also needs curl, openssl and tcpdump
+python -m pytest  # also needs curl, openssl, tcpdump and terraform
 bandit -q -ll -r shared projects labs scripts -x '*/tests/*'
 pymarkdown --config pyproject.toml scan -r -e legacy -e .github -e .venv .
 python scripts/check_repo.py

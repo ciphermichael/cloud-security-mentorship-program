@@ -28,8 +28,8 @@ Install these when a week asks for them, using the official instructions:
 | Tool | First needed |
 | --- | --- |
 | [AWS CLI v2](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) | Week 5, optional |
-| [Terraform](https://developer.hashicorp.com/terraform/install) 1.9 or later | Week 5, optional |
-| [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli) | Phase 2 |
+| [Terraform](https://developer.hashicorp.com/terraform/install) 1.11 or later | Week 5, optional. Week 6, required. |
+| [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli) | Phase 3 |
 | [Docker](https://docs.docker.com/get-started/get-docker/) | Week 15 |
 
 Do not install software by piping a script from the internet into a shell. Download it, check the publisher and the checksum, then run it.

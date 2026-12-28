@@ -12,6 +12,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). T
 - `shared/python`, with one finding model and escaped reports
 - Week 5, identity and access management, with lab, assignment and instructor guide
 - Weeks 1 to 4, the foundations phase, with labs, assignments and instructor guides
+- Weeks 6 to 8, which complete the cloud security phase: networks, data protection, and Terraform with logging
 - Tests that run the commands published in the lab guides and compare the output
 - Project 02, AWS IAM security assessment, rebuilt from the old project 03
 

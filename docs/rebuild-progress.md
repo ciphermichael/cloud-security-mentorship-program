@@ -6,7 +6,7 @@ This tracks the rebuild for the repository owner and contributors. An item is ti
 | --- | --- | --- |
 | Stage 1 | Audit and target architecture | Approved |
 | Stages 2-3 | Objectives, onboarding, templates, CI and pilot | Approved |
-| Stage 4 | Weekly content | Phase 1 awaiting review |
+| Stage 4 | Weekly content | Phase 1 approved, phase 2 awaiting review |
 | Stage 5 | Portfolio projects | Not started |
 | Stage 6 | Capstone | Not started |
 | Stage 7 | Quality assurance | Not started |
@@ -41,8 +41,9 @@ Not tested in this stage:
 
 - [x] Private solutions repository
 - [x] Phase 1, weeks 1-4
-- [ ] Owner approves phase 1
-- [ ] Phase 2, weeks 5-8
+- [x] Owner approves phase 1
+- [x] Phase 2, weeks 5-8
+- [ ] Owner approves phase 2
 - [ ] Phase 3, weeks 9-12
 - [ ] Phase 4, weeks 13-16
 - [ ] Phase 5, weeks 17-20
@@ -53,6 +54,12 @@ Each batch includes rubrics, knowledge checks, troubleshooting, instructor guide
 Not tested for phase 1:
 
 - The optional cloud account parts of weeks 1 and 4
+- The weeks with real learners, including their time estimates
+- Windows with WSL
+
+Not tested for phase 2:
+
+- The optional cloud account parts of weeks 5, 6 and 8. The Terraform is tested only with a mock provider.
 - The weeks with real learners, including their time estimates
 - Windows with WSL
 
@@ -89,6 +96,6 @@ Not tested for phase 1:
 | Severity | Open | In progress | Fixed | Accepted |
 | --- | --- | --- | --- | --- |
 | Critical | 3 | 2 | 0 | 0 |
-| High | 16 | 12 | 2 | 0 |
-| Medium | 15 | 9 | 2 | 0 |
+| High | 14 | 14 | 2 | 0 |
+| Medium | 13 | 11 | 2 | 0 |
 | Low | 1 | 2 | 0 | 0 |

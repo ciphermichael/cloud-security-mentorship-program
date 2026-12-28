@@ -149,7 +149,7 @@ Files move with `git mv`, so their history is kept. The maturity column is a tar
 | 19 | Architecture assessment | Current 19, extended | Demonstration |
 | 20 | Enterprise cloud security platform | Current 15, in `capstone/` | Demonstration |
 
-Current projects 16 (WAF), 17 (Vault) and 18 (forensics) become the labs for weeks 6, 7 and 20.
+Current projects 16 (WAF), 17 (Vault) and 18 (forensics) become the labs for weeks 6, 7 and 20. The week 7 lab teaches safe rotation with a small simulation, so learners do not need to run a Vault server.
 
 ### Maturity labels
 
