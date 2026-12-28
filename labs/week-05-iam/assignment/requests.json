@@ -1,0 +1,108 @@
+[
+  {
+    "id": "D1",
+    "need": "launch a server in London",
+    "action": "ec2:RunInstances",
+    "resource": "arn:aws:ec2:eu-west-2:111122223333:instance/*",
+    "context": {
+      "aws:RequestedRegion": "eu-west-2"
+    },
+    "expected": "Allow"
+  },
+  {
+    "id": "D2",
+    "need": "must not launch outside London",
+    "action": "ec2:RunInstances",
+    "resource": "arn:aws:ec2:eu-west-1:111122223333:instance/*",
+    "context": {
+      "aws:RequestedRegion": "eu-west-1"
+    },
+    "expected": "Deny"
+  },
+  {
+    "id": "D3",
+    "need": "read a workload role (IAM is served from us-east-1)",
+    "action": "iam:GetRole",
+    "resource": "arn:aws:iam::111122223333:role/workload/booking-api",
+    "context": {
+      "aws:RequestedRegion": "us-east-1"
+    },
+    "expected": "Allow"
+  },
+  {
+    "id": "D4",
+    "need": "create a workload role with the boundary",
+    "action": "iam:CreateRole",
+    "resource": "arn:aws:iam::111122223333:role/workload/reports",
+    "context": {
+      "aws:RequestedRegion": "us-east-1",
+      "iam:PermissionsBoundary": "arn:aws:iam::111122223333:policy/workload-boundary"
+    },
+    "expected": "Allow"
+  },
+  {
+    "id": "D5",
+    "need": "must not create a role without the boundary",
+    "action": "iam:CreateRole",
+    "resource": "arn:aws:iam::111122223333:role/workload/reports",
+    "context": {
+      "aws:RequestedRegion": "us-east-1"
+    },
+    "expected": "Deny"
+  },
+  {
+    "id": "D6",
+    "need": "must not use a different boundary",
+    "action": "iam:CreateRole",
+    "resource": "arn:aws:iam::111122223333:role/workload/reports",
+    "context": {
+      "aws:RequestedRegion": "us-east-1",
+      "iam:PermissionsBoundary": "arn:aws:iam::aws:policy/AdministratorAccess"
+    },
+    "expected": "Deny"
+  },
+  {
+    "id": "D7",
+    "need": "pass a workload role to EC2",
+    "action": "iam:PassRole",
+    "resource": "arn:aws:iam::111122223333:role/workload/booking-api",
+    "context": {
+      "aws:RequestedRegion": "eu-west-2",
+      "iam:PassedToService": "ec2.amazonaws.com"
+    },
+    "expected": "Allow"
+  },
+  {
+    "id": "D8",
+    "need": "must not pass a workload role to another service",
+    "action": "iam:PassRole",
+    "resource": "arn:aws:iam::111122223333:role/workload/booking-api",
+    "context": {
+      "aws:RequestedRegion": "eu-west-2",
+      "iam:PassedToService": "lambda.amazonaws.com"
+    },
+    "expected": "Deny"
+  },
+  {
+    "id": "D9",
+    "need": "must not pass the break-glass role",
+    "action": "iam:PassRole",
+    "resource": "arn:aws:iam::111122223333:role/break-glass",
+    "context": {
+      "aws:RequestedRegion": "eu-west-2",
+      "iam:PassedToService": "ec2.amazonaws.com"
+    },
+    "expected": "Deny"
+  },
+  {
+    "id": "D10",
+    "need": "must not create a role outside the workload path",
+    "action": "iam:CreateRole",
+    "resource": "arn:aws:iam::111122223333:role/shadow-admin",
+    "context": {
+      "aws:RequestedRegion": "us-east-1",
+      "iam:PermissionsBoundary": "arn:aws:iam::111122223333:policy/workload-boundary"
+    },
+    "expected": "Deny"
+  }
+]
