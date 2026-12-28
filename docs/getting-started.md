@@ -43,7 +43,7 @@ Choose your weekly hours and put them in your calendar. Three sessions of three 
 
 | If you are | Start with |
 | --- | --- |
-| New to the field | [Phase 1](../curriculum/phase-01-foundations/README.md). It is still being rebuilt. The prerequisites page suggests what to study now. |
+| New to the field | [Week 1](../weeks/week-01-linux-git-and-lab-setup/README.md) |
 | Comfortable with the foundations | [Week 5](../weeks/week-05-identity-and-access/README.md) |
 | A mentor | [Instructor guides](../instructor/README.md) |
 

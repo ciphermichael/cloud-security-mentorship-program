@@ -4,7 +4,7 @@
 
 A free, 24-week programme that takes you from the foundations to designing, building and defending secure cloud systems. You learn by doing: every week ends with something you built, tested and can explain.
 
-> **The academy is being rebuilt.** Week 5 and project 02 are ready to try. The other weeks are planned, and the older material in [`legacy/`](legacy/README.md) has known faults. See the [progress tracker](docs/rebuild-progress.md).
+> **The academy is being rebuilt.** Weeks 1 to 5 and project 02 are ready to try. The other weeks are planned, and the older material in [`legacy/`](legacy/README.md) has known faults. See the [progress tracker](docs/rebuild-progress.md).
 
 ## Who it is for
 
@@ -26,13 +26,13 @@ You need basic computer skills and 10 to 14 hours a week. You do not need cloud 
 
 1. Read the [programme overview](docs/programme-overview.md).
 2. Follow [getting started](docs/getting-started.md).
-3. Try [week 5: identity and access management](weeks/week-05-identity-and-access/README.md). The required work needs no cloud account.
+3. Begin [week 1: Linux, Git and lab setup](weeks/week-01-linux-git-and-lab-setup/README.md), or [week 5: identity and access management](weeks/week-05-identity-and-access/README.md) if you meet its [prerequisites](docs/prerequisites.md). The required work in weeks 1 to 5 needs no cloud account.
 
 ## Curriculum
 
 | Phase | Weeks | You learn | Status |
 | --- | --- | --- | --- |
-| [1. Foundations](curriculum/phase-01-foundations/README.md) | 1-4 | Linux, networking, Python, cloud models | Planned |
+| [1. Foundations](curriculum/phase-01-foundations/README.md) | 1-4 | Linux, networking, Python, cloud models | Weeks [1](weeks/week-01-linux-git-and-lab-setup/README.md), [2](weeks/week-02-networking-dns-http-tls/README.md), [3](weeks/week-03-python-security-automation/README.md) and [4](weeks/week-04-cloud-models-and-accounts/README.md) ready |
 | [2. Cloud infrastructure security](curriculum/phase-02-cloud-security/README.md) | 5-8 | Identity, networks, data protection, Terraform | [Week 5](weeks/week-05-identity-and-access/README.md) ready |
 | [3. Detection and response](curriculum/phase-03-detection-response/README.md) | 9-12 | Monitoring, SIEM, hunting, incidents | Planned |
 | [4. DevSecOps](curriculum/phase-04-devsecops/README.md) | 13-16 | Pipelines, scanning, containers, policy as code | Planned |

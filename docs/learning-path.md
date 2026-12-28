@@ -4,10 +4,10 @@ All 24 weeks, in order. Objectives and assessment for each week are in the phase
 
 | Week | Topic | Needs | Phase |
 | --- | --- | --- | --- |
-| 1 | Linux, Git and lab setup | - | [1](../curriculum/phase-01-foundations/README.md) |
-| 2 | Networking, DNS, HTTP and TLS | 1 | [1](../curriculum/phase-01-foundations/README.md) |
-| 3 | Python for security automation | 1 | [1](../curriculum/phase-01-foundations/README.md) |
-| 4 | Cloud models, shared responsibility and account structures | 2 | [1](../curriculum/phase-01-foundations/README.md) |
+| 1 | [Linux, Git and lab setup](../weeks/week-01-linux-git-and-lab-setup/README.md) | - | [1](../curriculum/phase-01-foundations/README.md) |
+| 2 | [Networking, DNS, HTTP and TLS](../weeks/week-02-networking-dns-http-tls/README.md) | 1 | [1](../curriculum/phase-01-foundations/README.md) |
+| 3 | [Python for security automation](../weeks/week-03-python-security-automation/README.md) | 1 | [1](../curriculum/phase-01-foundations/README.md) |
+| 4 | [Cloud models, shared responsibility and account structures](../weeks/week-04-cloud-models-and-accounts/README.md) | 2 | [1](../curriculum/phase-01-foundations/README.md) |
 | 5 | [Identity and access management](../weeks/week-05-identity-and-access/README.md) | 3, 4 | [2](../curriculum/phase-02-cloud-security/README.md) |
 | 6 | Network segmentation and private access | 2, 5 | [2](../curriculum/phase-02-cloud-security/README.md) |
 | 7 | Encryption, secrets, storage and databases | 5 | [2](../curriculum/phase-02-cloud-security/README.md) |

@@ -24,7 +24,7 @@ You may start at week 5 if you can do **all** of these without help:
 
 If you miss one or two, read about those first. If you miss more, start at week 1.
 
-> Weeks 1 to 4 are still being rebuilt. Until they are ready, use the [official Python tutorial](https://docs.python.org/3.12/tutorial/) and [Pro Git](https://git-scm.com/book/en/v2) to prepare.
+> Never programmed before? Read chapters 3 to 5 of the [Python tutorial](https://docs.python.org/3.12/tutorial/) before week 3.
 
 ## Equipment
 

@@ -5,33 +5,35 @@ Weeks 1-4. For learners who are new to the command line, networking, Python or t
 - **Outcome:** Work confidently at the command line, explain how cloud accounts are organised, and run a safe lab.
 - **Builds on:** Nothing beyond the [prerequisites](../../docs/prerequisites.md).
 
-## Week 1: Linux, Git and lab setup
+## Week 1: [Linux, Git and lab setup](../../weeks/week-01-linux-git-and-lab-setup/README.md)
 
-**Status:** planned · **Project:** none, assessed through the lab and assignment
+**Status:** ready for review · **Project:** none, assessed through the lab and assignment
 
 Learners will be able to:
 
 - Move, search and edit files, and read permissions and processes
+- Investigate an attack in a log with small commands
 - Record work in Git and recover from a mistake
-- Build a lab with MFA, a budget alert and no long-lived keys
+- Optional: secure a cloud account with MFA, a budget alert and no long-lived keys
 
-**Assessed by:** lab report: a hardened lab account and a repository with clean history
+**Assessed by:** file audit script and incident note, in a repository with clean history
 
-## Week 2: Networking, DNS, HTTP and TLS
+## Week 2: [Networking, DNS, HTTP and TLS](../../weeks/week-02-networking-dns-http-tls/README.md)
 
-**Status:** planned · **Project:** none, assessed through the lab and assignment
+**Status:** ready for review · **Project:** none, assessed through the lab and assignment
 
 Learners will be able to:
 
+- Plan subnets that do not overlap
 - Trace a request from a browser to a server
 - Diagnose DNS, routing and TLS faults with command-line tools
 - Read a packet capture and a certificate chain
 
-**Assessed by:** fault report on a broken local network
+**Assessed by:** network plan and a report on six faults in local services
 
-## Week 3: Python for security automation
+## Week 3: [Python for security automation](../../weeks/week-03-python-security-automation/README.md)
 
-**Status:** planned · **Project:** 09
+**Status:** ready for review · **Project:** 09, planned
 
 Learners will be able to:
 
@@ -39,11 +41,11 @@ Learners will be able to:
 - Parse JSON, CSV and logs, and handle paged APIs
 - Mock an API, and treat outside data as untrusted
 
-**Assessed by:** a small tested tool that analyses a synthetic log
+**Assessed by:** a tested tool that checks an access key inventory
 
-## Week 4: Cloud models, shared responsibility and account structures
+## Week 4: [Cloud models, shared responsibility and account structures](../../weeks/week-04-cloud-models-and-accounts/README.md)
 
-**Status:** planned · **Project:** none, assessed through the lab and assignment
+**Status:** ready for review · **Project:** none, assessed through the lab and assignment
 
 Learners will be able to:
 

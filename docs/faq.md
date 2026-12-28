@@ -4,7 +4,7 @@
 
 **Is it really free?** The material is free and open source. Optional live labs can cost a small amount, and each one states its expected cost.
 
-**Can I start now?** Yes, with [week 5](../weeks/week-05-identity-and-access/README.md), if you meet the [prerequisites](prerequisites.md). Other weeks are being rebuilt.
+**Can I start now?** Yes. Begin with [week 1](../weeks/week-01-linux-git-and-lab-setup/README.md), or with [week 5](../weeks/week-05-identity-and-access/README.md) if you meet the [prerequisites](prerequisites.md). Weeks 1 to 5 are ready, and the others are being rebuilt.
 
 **Can I use the old material in `legacy/`?** It is there for contributors. It contains known faults, and some of it is unsafe to run.
 
@@ -14,7 +14,7 @@
 
 ## While you learn
 
-**Do I need a cloud account?** Not for the required work in week 5. We aim to give every lab a local route, and each lab says at the start if an account is needed.
+**Do I need a cloud account?** Not for the required work in weeks 1 to 5. We aim to give every lab a local route, and each lab says at the start if an account is needed.
 
 **I have fallen behind. What should I do?** Continue from where you stopped. Skipping ahead costs more time later.
 
@@ -38,4 +38,4 @@
 
 **May I use this for my own class?** Yes, under the [MIT licence](../LICENSE). Keep the licence notice.
 
-**How do I get the assignment solutions?** They will be shared with approved mentors when the private repository opens.
+**How do I get the assignment solutions?** They are in a private repository for approved mentors. The [instructor page](../instructor/README.md) explains how to ask.

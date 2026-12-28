@@ -5,8 +5,8 @@ This tracks the rebuild for the repository owner and contributors. An item is ti
 | Milestone | Scope | Status |
 | --- | --- | --- |
 | Stage 1 | Audit and target architecture | Approved |
-| Stages 2-3 | Objectives, onboarding, templates, CI and pilot | Awaiting review |
-| Stage 4 | Weekly content | Not started |
+| Stages 2-3 | Objectives, onboarding, templates, CI and pilot | Approved |
+| Stage 4 | Weekly content | Phase 1 awaiting review |
 | Stage 5 | Portfolio projects | Not started |
 | Stage 6 | Capstone | Not started |
 | Stage 7 | Quality assurance | Not started |
@@ -29,7 +29,7 @@ This tracks the rebuild for the repository owner and contributors. An item is ti
 - [x] Root CI with pinned actions
 - [x] `shared/python` package with escaped HTML output (TEC-30)
 - [x] Pilot: week 5 and project 02
-- [ ] Owner approves the pilot as the quality bar
+- [x] Owner approves the pilot as the quality bar
 
 Not tested in this stage:
 
@@ -39,8 +39,9 @@ Not tested in this stage:
 
 ## Stage 4: weekly content
 
-- [ ] Private solutions repository
-- [ ] Phase 1, weeks 1-4
+- [x] Private solutions repository
+- [x] Phase 1, weeks 1-4
+- [ ] Owner approves phase 1
 - [ ] Phase 2, weeks 5-8
 - [ ] Phase 3, weeks 9-12
 - [ ] Phase 4, weeks 13-16
@@ -48,6 +49,12 @@ Not tested in this stage:
 - [ ] Phase 6, weeks 21-24
 
 Each batch includes rubrics, knowledge checks, troubleshooting, instructor guides and the corrections listed in the audit.
+
+Not tested for phase 1:
+
+- The optional cloud account parts of weeks 1 and 4
+- The weeks with real learners, including their time estimates
+- Windows with WSL
 
 ## Stage 5: portfolio projects
 
@@ -82,6 +89,6 @@ Each batch includes rubrics, knowledge checks, troubleshooting, instructor guide
 | Severity | Open | In progress | Fixed | Accepted |
 | --- | --- | --- | --- | --- |
 | Critical | 3 | 2 | 0 | 0 |
-| High | 17 | 12 | 1 | 0 |
+| High | 16 | 12 | 2 | 0 |
 | Medium | 15 | 9 | 2 | 0 |
 | Low | 1 | 2 | 0 | 0 |

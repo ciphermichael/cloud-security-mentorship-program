@@ -11,6 +11,8 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). T
 - Quality checks on every pull request
 - `shared/python`, with one finding model and escaped reports
 - Week 5, identity and access management, with lab, assignment and instructor guide
+- Weeks 1 to 4, the foundations phase, with labs, assignments and instructor guides
+- Tests that run the commands published in the lab guides and compare the output
 - Project 02, AWS IAM security assessment, rebuilt from the old project 03
 
 ### Changed
