@@ -84,6 +84,8 @@ A CI pipeline does not need a stored AWS key. GitHub can issue an OIDC token for
 
 GitHub issues tokens to every repository on GitHub. Without a specific `sub`, [workflows outside your control can assume the role](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_oidc.html). AWS now rejects a GitHub trust policy whose `sub` is missing or only a wildcard. A value such as `repo:*` is still far too broad.
 
+For [repositories created after 15 July 2026](https://docs.github.com/en/actions/reference/security/oidc), the claim also contains the IDs of the owner and the repository, for example `repo:harbourline@123456/booking-api@456789:ref:refs/heads/main`. Use the form that your repository sends.
+
 ## 3. How AWS decides
 
 A statement has an effect, actions, resources and optional conditions:
