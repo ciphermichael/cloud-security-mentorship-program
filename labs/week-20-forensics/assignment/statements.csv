@@ -1,0 +1,10 @@
+id,statement,status,records,why
+S1,Somebody read the settings file of the letters program through the preview page,,,
+S2,The attacker then used the key of user/letters from outside,,,
+S3,The attacker read fewer than ten letters,,,
+S4,The attacker made a new key for user/scanner,,,
+S5,Blocking the key of user/letters ended the attack,,,
+S6,The archive with the scans of December left the clinic,,,
+S7,The attacker is a former employee of the supplier,,,
+S8,The attacker first tried the preview page with a harmless file,,,
+S9,Only one record is missing in the changed log of 22:00,,,

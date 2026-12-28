@@ -1,0 +1,18 @@
+[
+  {
+    "id": "t-4161",
+    "time": "2026-12-17T04:31:18Z",
+    "who": "user/svc-tickets",
+    "ip": "198.51.100.23",
+    "action": "GetObject",
+    "what": "tickets/layout.pdf"
+  },
+  {
+    "id": "t-6bc0",
+    "time": "2026-12-17T04:31:44Z",
+    "who": "user/svc-tickets",
+    "ip": "198.51.100.23",
+    "action": "ListBucket",
+    "what": "passenger-lists: denied"
+  }
+]

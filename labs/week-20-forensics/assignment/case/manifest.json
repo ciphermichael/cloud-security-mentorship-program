@@ -1,0 +1,111 @@
+{
+  "by": "K. Moen",
+  "started": "2026-12-22T09:04:00+00:00",
+  "finished": "2026-12-22T09:41:00+00:00",
+  "items": [
+    {
+      "file": "clocks.json",
+      "status": "collected",
+      "read_at": "2026-12-22T09:10:00+00:00",
+      "sha256": "69bfde14c46967ee48bee7bfb12d3a464d85ef0eaee518365181565620dc026e",
+      "size": 777
+    },
+    {
+      "file": "jump.log",
+      "status": "collected",
+      "read_at": "2026-12-22T09:11:00+00:00",
+      "sha256": "cb98f8f99ff9231ec0d5797bea809457ae2a012696e921671d3b95325d3f371c",
+      "size": 226
+    },
+    {
+      "file": "metrics.csv",
+      "status": "collected",
+      "read_at": "2026-12-22T09:12:00+00:00",
+      "sha256": "760248135b77e41480910e32ce026f61725e10c1f57d42edda2c8a3d497813dc",
+      "size": 214
+    },
+    {
+      "file": "runtime.jsonl",
+      "status": "collected",
+      "read_at": "2026-12-22T09:13:00+00:00",
+      "sha256": "096d78b18b4d14d828078a0204babbb847fc049895cb6231fc5f67da297ad674",
+      "size": 2341
+    },
+    {
+      "file": "siem.jsonl",
+      "status": "collected",
+      "read_at": "2026-12-22T09:14:00+00:00",
+      "sha256": "5716cd5375bf40e436ef48270e453be09045f708840f684a7c7d6d1d6fcefa83",
+      "size": 359
+    },
+    {
+      "file": "trail/2026-12-21T20.json",
+      "status": "collected",
+      "read_at": "2026-12-22T09:15:00+00:00",
+      "sha256": "353c659e0a5d458e05121c72d7109b89b001b5e2ccde7c37f5dedc4785a68789",
+      "size": 176
+    },
+    {
+      "file": "trail/2026-12-21T21.json",
+      "status": "collected",
+      "read_at": "2026-12-22T09:16:00+00:00",
+      "sha256": "2383ffb955bd8337afc4a6ff2083d84754437d11734c435142c13f07cb304827",
+      "size": 11564
+    },
+    {
+      "file": "trail/2026-12-21T22.json",
+      "status": "collected",
+      "read_at": "2026-12-22T09:17:00+00:00",
+      "sha256": "3a74a0e3a401e6c50f9515f238c2517ca211aa5cb93256cee38c950649279ca0",
+      "size": 176
+    },
+    {
+      "file": "trail/2026-12-21T23.json",
+      "status": "collected",
+      "read_at": "2026-12-22T09:18:00+00:00",
+      "sha256": "3a01863c7271f11bbc10d97f64bb66c39ba26ef6c2b10002a1b05f1d301d82c7",
+      "size": 543
+    },
+    {
+      "file": "trail/digests/2026-12-21T20.json",
+      "status": "collected",
+      "read_at": "2026-12-22T09:19:00+00:00",
+      "sha256": "2952f69493517f9ed9ae12cbc3cfc00f268599b5f099115afbcdfdb81946bdd0",
+      "size": 163
+    },
+    {
+      "file": "trail/digests/2026-12-21T21.json",
+      "status": "collected",
+      "read_at": "2026-12-22T09:20:00+00:00",
+      "sha256": "f3acb66c7c017b966a1fcafe9a6cf521d9c1e77c431ee3b23f34fde3da6e8dd1",
+      "size": 227
+    },
+    {
+      "file": "trail/digests/2026-12-21T22.json",
+      "status": "collected",
+      "read_at": "2026-12-22T09:21:00+00:00",
+      "sha256": "7e11b15b25b6f6db3451b8fed5ff3780a79ee0d5b6aaa77ea6a2a52d1caf450f",
+      "size": 227
+    },
+    {
+      "file": "trail/digests/2026-12-21T23.json",
+      "status": "collected",
+      "read_at": "2026-12-22T09:22:00+00:00",
+      "sha256": "570bbd1705d2f34236725030bfc67aca630c40f5f072b24c4584709676711966",
+      "size": 227
+    },
+    {
+      "file": "web.log",
+      "status": "collected",
+      "read_at": "2026-12-22T09:23:00+00:00",
+      "sha256": "0c1c3eee975d99bd65387e16b756e4721f6b56e0eb69030dae20699c7ebdc0ed",
+      "size": 338
+    },
+    {
+      "file": "memory.raw",
+      "status": "missing",
+      "read_at": "2026-12-22T09:05:00+00:00",
+      "why": "No such file or directory"
+    }
+  ]
+}

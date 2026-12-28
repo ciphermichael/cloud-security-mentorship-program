@@ -1,0 +1,3 @@
+# taken 2026-12-17T04:06:58Z on the server, one minute before the container was stopped
+booking-web 10.0.2.11:41822 -> 203.0.113.77:443 established .x
+booking-web 10.0.2.11:38110 -> 10.0.6.5:5432 established python3

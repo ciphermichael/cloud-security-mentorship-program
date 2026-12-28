@@ -1,0 +1,10 @@
+id,statement,status,records,why
+S1,Somebody at 203.0.113.77 uploaded a file at 02:02 UTC and got a shell on the web server,,,
+S2,The attacker took the credentials of the role booking-web from the server and used them elsewhere,,,
+S3,The attacker read passenger lists between 02:00 and 03:00 UTC,,,
+S4,The attacker made a new key for the user svc-tickets,,,
+S5,The attacker read customer addresses between 03:00 and 04:00 UTC,,,
+S6,R. Lind stopped the container before there was an alarm,,,
+S7,The attacker opened exactly one file with customer addresses,,,
+S8,The attack was the work of a group that a newspaper wrote about in October,,,
+S9,Somebody used the new key after the container was stopped,,,

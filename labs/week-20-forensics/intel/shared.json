@@ -1,0 +1,8 @@
+{
+  "networks": [
+    "192.0.2.64/27"
+  ],
+  "names": [
+    "cdn.tide-example.net"
+  ]
+}

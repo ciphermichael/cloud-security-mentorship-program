@@ -1,0 +1,28 @@
+# Rules for the runtime sensor, in the language of Falco.
+
+- macro: started
+  condition: evt.type in (execve, execveat)
+
+- rule: A web server starts a shell
+  desc: A web server has no reason to start a shell.
+  condition: started and proc.name in (sh, bash)
+  output: Shell from a web server (parent=%proc.pname container=%container.name)
+  priority: CRITICAL
+
+- rule: A program starts from a temporary folder
+  desc: Installed programs live elsewhere.
+  condition: started and proc.name = miner
+  output: Program from a temporary folder (file=%proc.exepath container=%container.name)
+  priority: CRITICAL
+
+- rule: An unknown program asks for the credentials of the server
+  desc: Only our own programs need them.
+  condition: evt.type = connect and fd.sip = "169.254.169.254"
+  output: Credentials requested (program=%proc.exepath container=%container.name)
+  priority: WARNING
+
+- rule: Somebody writes a scheduled task
+  desc: Attackers want to come back.
+  condition: evt.is_open_write = true and fd.name startswith /etc/cron
+  output: Scheduled task written (file=%fd.name program=%proc.exepath container=%container.name)
+  priority: WARNING

@@ -1,0 +1,5 @@
+{"id": "s1", "time": "2026-12-17T03:09:12+01:00", "text": "trail copy: role/booking-web from 203.0.113.77: GetCallerIdentity"}
+{"id": "s2", "time": "2026-12-17T03:10:40+01:00", "text": "trail copy: role/booking-web from 203.0.113.77: ListBuckets"}
+{"id": "s3", "time": "2026-12-17T03:21:37+01:00", "text": "trail copy: role/booking-web from 203.0.113.77: CreateAccessKey user/svc-tickets"}
+{"id": "s4", "time": "2026-12-17T05:05:20+01:00", "text": "alarm: role booking-web used from outside"}
+{"id": "s5", "time": "2026-12-17T05:06:02+01:00", "text": "alarm acknowledged by r.lind"}

@@ -1,0 +1,46 @@
+{
+  "name": "harbour",
+  "status": "ok",
+  "indicators": [
+    {
+      "value": "203.0.113.77",
+      "valid_from": "2026-12-10T00:00:00+00:00",
+      "valid_until": "2027-01-10T00:00:00+00:00",
+      "confidence": 85,
+      "tlp": "AMBER",
+      "about": "scans upload pages of ferry companies"
+    },
+    {
+      "value": "198.51.100.23",
+      "valid_from": "2026-03-01T00:00:00+00:00",
+      "valid_until": "2026-06-01T00:00:00+00:00",
+      "confidence": 90,
+      "tlp": "GREEN",
+      "about": "sent spam in spring"
+    },
+    {
+      "value": "192.0.2.80",
+      "valid_from": "2026-12-01T00:00:00+00:00",
+      "valid_until": "2027-01-01T00:00:00+00:00",
+      "confidence": 90,
+      "tlp": "GREEN",
+      "about": "a harmful file was behind this address"
+    },
+    {
+      "value": "files.tide-example.net",
+      "valid_from": "2026-12-01T00:00:00+00:00",
+      "valid_until": "2027-03-01T00:00:00+00:00",
+      "confidence": 80,
+      "tlp": "CLEAR",
+      "about": "harmful files"
+    },
+    {
+      "value": "198.51.100.200",
+      "valid_from": "2026-12-18T00:00:00+00:00",
+      "valid_until": "2027-01-18T00:00:00+00:00",
+      "confidence": 95,
+      "tlp": "AMBER+STRICT",
+      "about": "seen at one member"
+    }
+  ]
+}

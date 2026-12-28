@@ -1,0 +1,7 @@
+# One rule for Larkfield, in the language of Falco.
+
+- rule: A web worker reads the settings
+  desc: The program reads its settings once, when it starts. A web worker has no reason to read them.
+  condition: fd.name contains settings
+  output: Settings read (program=%proc.exepath parent=%proc.pname file=%fd.name)
+  priority: CRITICAL

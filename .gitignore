@@ -73,3 +73,4 @@ node_modules/
 /labs/week-18-zero-trust/my-*
 /labs/week-19-threat-model/my-*
 /labs/week-20-forensics/my-*
+/labs/week-20-forensics/*.log

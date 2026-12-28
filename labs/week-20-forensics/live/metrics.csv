@@ -1,0 +1,9 @@
+id,hour_begins,bucket,MB
+m1,1797469200,passenger-lists,41
+m2,1797469200,customer-addresses,0
+m3,1797472800,passenger-lists,83
+m4,1797472800,customer-addresses,0
+m5,1797476400,passenger-lists,0
+m6,1797476400,customer-addresses,1904
+m7,1797480000,passenger-lists,0
+m8,1797480000,customer-addresses,0

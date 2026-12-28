@@ -1,0 +1,42 @@
+[
+  {
+    "id": "t-8a44",
+    "time": "2026-12-17T02:09:12Z",
+    "who": "role/booking-web",
+    "ip": "203.0.113.77",
+    "action": "GetCallerIdentity",
+    "what": "-"
+  },
+  {
+    "id": "t-5915",
+    "time": "2026-12-17T02:10:40Z",
+    "who": "role/booking-web",
+    "ip": "203.0.113.77",
+    "action": "ListBuckets",
+    "what": "-"
+  },
+  {
+    "id": "t-6344",
+    "time": "2026-12-17T02:14:05Z",
+    "who": "role/booking-web",
+    "ip": "203.0.113.77",
+    "action": "GetObject",
+    "what": "passenger-lists/2026-12-15.csv"
+  },
+  {
+    "id": "t-1639",
+    "time": "2026-12-17T02:14:21Z",
+    "who": "role/booking-web",
+    "ip": "203.0.113.77",
+    "action": "GetObject",
+    "what": "passenger-lists/2026-12-16.csv"
+  },
+  {
+    "id": "t-cf55",
+    "time": "2026-12-17T02:44:02Z",
+    "who": "user/svc-tickets",
+    "ip": "10.0.5.9",
+    "action": "GetObject",
+    "what": "tickets/layout.pdf"
+  }
+]

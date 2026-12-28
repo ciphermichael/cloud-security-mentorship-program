@@ -1,0 +1,22 @@
+{
+  "name": "open",
+  "status": "ok",
+  "indicators": [
+    {
+      "value": "203.0.113.77",
+      "valid_from": "2026-12-12T00:00:00+00:00",
+      "valid_until": "2026-12-19T00:00:00+00:00",
+      "confidence": 75,
+      "tlp": "CLEAR",
+      "about": "reported by three readers"
+    },
+    {
+      "value": "198.51.100.150",
+      "valid_from": "2026-12-01T00:00:00+00:00",
+      "valid_until": "2027-01-01T00:00:00+00:00",
+      "confidence": 30,
+      "tlp": "CLEAR",
+      "about": "reported by one reader"
+    }
+  ]
+}
