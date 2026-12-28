@@ -14,7 +14,7 @@
 
 ## While you learn
 
-**Do I need a cloud account?** Not for the required work in weeks 1 to 16. We aim to give every lab a local route, and each lab says at the start if an account is needed.
+**Do I need a cloud account?** Not for the required work in weeks 1 to 20. We aim to give every lab a local route, and each lab says at the start if an account is needed.
 
 **I have fallen behind. What should I do?** Continue from where you stopped. Skipping ahead costs more time later.
 

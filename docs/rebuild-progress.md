@@ -6,7 +6,7 @@ This tracks the rebuild for the repository owner and contributors. An item is ti
 | --- | --- | --- |
 | Stage 1 | Audit and target architecture | Approved |
 | Stages 2-3 | Objectives, onboarding, templates, CI and pilot | Approved |
-| Stage 4 | Weekly content | Phases 1 to 3 approved, phase 4 awaiting review |
+| Stage 4 | Weekly content | Phases 1 to 4 approved, phase 5 awaiting review |
 | Stage 5 | Portfolio projects | Not started |
 | Stage 6 | Capstone | Not started |
 | Stage 7 | Quality assurance | Not started |
@@ -47,8 +47,9 @@ Not tested in this stage:
 - [x] Phase 3, weeks 9-12
 - [x] Owner approves phase 3
 - [x] Phase 4, weeks 13-16
-- [ ] Owner approves phase 4
-- [ ] Phase 5, weeks 17-20
+- [x] Owner approves phase 4
+- [x] Phase 5, weeks 17-20
+- [ ] Owner approves phase 5
 - [ ] Phase 6, weeks 21-24
 
 Each batch includes rubrics, knowledge checks, troubleshooting, instructor guides and the corrections listed in the audit.
@@ -78,6 +79,14 @@ Not tested for phase 4:
 - The optional part of week 13 with a real GitHub repository. The workflows run in our own small simulator, and actionlint and zizmor accept the repaired ones.
 - The container and cluster parts of weeks 15 and 16 on macOS and Windows. They run in CI on Ubuntu.
 - The Terraform of week 16 in a real account. The lab only makes a plan.
+- The weeks with real learners, including their time estimates
+- Windows with WSL
+
+Not tested for phase 5:
+
+- The posture tool, the access policy, the broker and the detections against real cloud services. They run on invented data.
+- The runtime rules on a running system. Falco itself checks their syntax in CI, and our small reader runs them on recorded events.
+- The control mappings with an auditor. They follow the published standards, but they are our reading.
 - The weeks with real learners, including their time estimates
 - Windows with WSL
 
@@ -114,6 +123,6 @@ Not tested for phase 4:
 | Severity | Open | In progress | Fixed | Accepted |
 | --- | --- | --- | --- | --- |
 | Critical | 3 | 2 | 0 | 0 |
-| High | 12 | 16 | 2 | 0 |
-| Medium | 9 | 15 | 2 | 0 |
+| High | 8 | 20 | 2 | 0 |
+| Medium | 7 | 17 | 2 | 0 |
 | Low | 1 | 2 | 0 | 0 |

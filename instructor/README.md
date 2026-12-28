@@ -20,5 +20,9 @@ These guides help mentors run each week. They are public, so they contain teachi
 | 14 | [SAST, SCA, secrets and SBOM](week-14/teaching-guide.md) |
 | 15 | [DAST and containers](week-15/teaching-guide.md) |
 | 16 | [Kubernetes, IaC scanning and policy as code](week-16/teaching-guide.md) |
+| 17 | [CSPM and compliance](week-17/teaching-guide.md) |
+| 18 | [Zero Trust, privileged access and identity threats](week-18/teaching-guide.md) |
+| 19 | [Threat modelling and architecture review](week-19/teaching-guide.md) |
+| 20 | [Forensics, threat intelligence and workload protection](week-20/teaching-guide.md) |
 
 Guides for the other weeks are added as each week is rebuilt.

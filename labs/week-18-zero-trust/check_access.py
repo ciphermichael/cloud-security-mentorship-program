@@ -84,8 +84,8 @@ def main() -> int:
         if options.requests:
             items = json.loads(options.requests.read_text(encoding="utf-8"))
             cases = [(item["name"], item["allow"], item["request"]) for item in items]
-    except (OSError, ImportError, SyntaxError, AttributeError, KeyError, ValueError) as error:
-        print(f"error: {error}", file=sys.stderr)
+    except Exception as error:  # Loading the program of the learner can fail in any way.
+        print(f"error: {type(error).__name__}: {error}", file=sys.stderr)
         return 2
     passed = 0
     for name, allow, request in cases:

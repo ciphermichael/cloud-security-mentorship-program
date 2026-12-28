@@ -5,9 +5,9 @@ Weeks 17-20. Learners work across systems and explain risk to decision makers.
 - **Outcome:** Assess an environment, design controls and communicate risk.
 - **Builds on:** Phases 2 to 4.
 
-## Week 17: CSPM and compliance
+## Week 17: [CSPM and compliance](../../weeks/week-17-cspm-and-compliance/README.md)
 
-**Status:** planned · **Project:** 05, 17
+**Status:** ready for review · **Project:** 05, 17
 
 Learners will be able to:
 
@@ -17,9 +17,9 @@ Learners will be able to:
 
 **Assessed by:** evidence pack for five controls
 
-## Week 18: Zero Trust, PAM and identity threats
+## Week 18: [Zero Trust, PAM and identity threats](../../weeks/week-18-zero-trust-and-identity-threats/README.md)
 
-**Status:** planned · **Project:** none, assessed through the lab and assignment
+**Status:** ready for review · **Project:** none, assessed through the lab and assignment
 
 Learners will be able to:
 
@@ -29,9 +29,9 @@ Learners will be able to:
 
 **Assessed by:** access design that denies when evidence is missing
 
-## Week 19: Threat modelling and architecture review
+## Week 19: [Threat modelling and architecture review](../../weeks/week-19-threat-modelling-and-architecture/README.md)
 
-**Status:** planned · **Project:** 19
+**Status:** ready for review · **Project:** 19
 
 Learners will be able to:
 
@@ -41,9 +41,9 @@ Learners will be able to:
 
 **Assessed by:** threat model and architecture review
 
-## Week 20: Forensics, threat intelligence and workload protection
+## Week 20: [Forensics, threat intelligence and workload protection](../../weeks/week-20-forensics-and-threat-intelligence/README.md)
 
-**Status:** planned · **Project:** none, assessed through the lab and assignment
+**Status:** ready for review · **Project:** none, assessed through the lab and assignment
 
 Learners will be able to:
 

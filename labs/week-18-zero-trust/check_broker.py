@@ -130,8 +130,8 @@ def main() -> int:
     try:
         broker = load(options.program).Broker
         settings = json.loads((HERE / "roles.json").read_text(encoding="utf-8"))
-    except (OSError, ImportError, SyntaxError, AttributeError, ValueError) as error:
-        print(f"error: {error}", file=sys.stderr)
+    except Exception as error:  # Loading the program of the learner can fail in any way.
+        print(f"error: {type(error).__name__}: {error}", file=sys.stderr)
         return 2
     passed = 0
     for name, check in CHECKS:
