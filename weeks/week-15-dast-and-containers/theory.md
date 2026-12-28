@@ -90,7 +90,7 @@ Keyless signing with the public service writes the identity and digest into a **
 
 When you check a keyless signature, check **who** signed. "It has a valid signature" is worth nothing if anyone can sign. So `cosign verify` asks for the identity and the issuer.
 
-The signature has to be checked where the image is **used**. If only the pipeline checks, an attacker who can write to the cluster goes around it. You will put this check into Kubernetes next week.
+The signature has to be checked where the image is **used**. If only the pipeline checks, an attacker who can write to the cluster goes around it. Next week you will see where this door is in Kubernetes.
 
 A good signature does **not** say that the image is free of vulnerabilities, that the source was reviewed, or that the signer was honest. For the question "from which source and by which build?" there is provenance, for example [artifact attestations](https://docs.github.com/en/actions/concepts/security/artifact-attestations) on GitHub.
 

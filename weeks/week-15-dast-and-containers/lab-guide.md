@@ -278,7 +278,7 @@ Run `probe.py` again. One finding remains. Write one sentence for the consultant
 
 **1. Build the image** as it is, and check it:
 
-<!-- run: docker -->
+<!-- run: docker cosign -->
 
 ```bash
 docker build --quiet --tag ferry-shop:1.0 shop > build.log 2>&1 || cat build.log
@@ -324,7 +324,7 @@ CMD ["server.py"]
 
 </details>
 
-<!-- run: docker -->
+<!-- run: docker cosign -->
 
 ```bash
 docker build --quiet --tag ferry-shop:1.0 shop > build.log 2>&1 || cat build.log
@@ -349,7 +349,7 @@ The last check starts the container with `--read-only`, without capabilities, an
 
 **1. Start a registry** on your own computer, and push the image:
 
-<!-- run: docker -->
+<!-- run: docker cosign -->
 
 ```bash
 docker run --detach --quiet --name week15-registry --publish 127.0.0.1:5015:5000 registry:3@sha256:b16f50434f3fc0f545c4b340b166b0d80f229c027859729bff1407396d006586 > registry.log 2>&1 || cat registry.log
@@ -370,7 +370,7 @@ echo "$IMAGE" | cut -d @ -f 1
 
 **2. Make a key and sign the digest.** By default, cosign writes each signature into a public log for ever. This is good for public software, and not for an exercise. An empty signing configuration keeps it private:
 
-<!-- run: docker -->
+<!-- run: docker cosign -->
 
 ```bash
 export COSIGN_PASSWORD=practice
@@ -394,7 +394,7 @@ good signature
 
 **3. Now be the attacker.** You can write to the registry, but you do not have the key. Replace version 1.0 with your own image:
 
-<!-- run: docker -->
+<!-- run: docker cosign -->
 
 ```bash
 docker build --quiet --label changed=yes --tag 127.0.0.1:5015/ferry-shop:1.0 shop > build.log 2>&1 || cat build.log
@@ -420,7 +420,7 @@ good signature
 
 [ZAP](https://www.zaproxy.org/docs/docker/baseline-scan/) is a complete scanner. Its baseline scan follows links and looks at the answers, and it does not attack. The shop and the scanner get a small network of their own, so nothing else can be reached by mistake:
 
-<!-- run: docker -->
+<!-- run: docker cosign -->
 
 ```bash
 docker network create week15 > /dev/null
@@ -437,7 +437,7 @@ The first download is larger than one gigabyte.
 
 ## Clean up
 
-<!-- run: docker -->
+<!-- run: docker cosign -->
 
 ```bash
 docker rm --force week15-registry week15-shop > /dev/null

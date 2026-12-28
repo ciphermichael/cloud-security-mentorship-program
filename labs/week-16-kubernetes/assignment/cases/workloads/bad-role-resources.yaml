@@ -1,0 +1,9 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: case
+  namespace: portal
+rules:
+  - apiGroups: [apps]
+    resources: ["*"]
+    verbs: [get]

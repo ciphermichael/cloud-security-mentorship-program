@@ -1,0 +1,53 @@
+# The release pipeline puts new versions into the namespace.
+# The support desk looks at the state and the logs of the portal, and changes nothing.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: release
+  namespace: portal
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: portal-release
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-admin
+subjects:
+  - kind: ServiceAccount
+    name: release
+    namespace: portal
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: support
+  namespace: portal
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: support
+  namespace: portal
+rules:
+  - apiGroups: ["*"]
+    resources: ["*"]
+    verbs: [get, list, watch]
+  - apiGroups: [""]
+    resources: [pods/exec]
+    verbs: [create]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: support
+  namespace: portal
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: support
+subjects:
+  - kind: ServiceAccount
+    name: support
+    namespace: portal

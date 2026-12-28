@@ -1,0 +1,19 @@
+[
+  {"name": "all parts are running", "kind": "running", "namespace": "portal"},
+  {"name": "the front page reaches the letters", "kind": "reach", "from": "portal/front", "to": "letters.portal:8080", "expect": true},
+  {"name": "the letters reach the archive", "kind": "reach", "from": "portal/letters", "to": "archive.portal:5432", "expect": true},
+  {"name": "the front page does not reach the archive", "kind": "reach", "from": "portal/front", "to": "archive.portal:5432", "expect": false},
+  {"name": "visitors do not reach the archive", "kind": "reach", "from": "visitors/visitor", "to": "archive.portal:5432", "expect": false},
+  {"name": "the letters do not reach others", "kind": "reach", "from": "portal/letters", "to": "visitor.visitors:8080", "expect": false},
+  {"name": "the archive does not reach others", "kind": "reach", "from": "portal/archive", "to": "visitor.visitors:8080", "expect": false},
+  {"name": "the nightly copy still works", "kind": "job", "job": "portal/backup"},
+  {"name": "a release may change a deployment", "kind": "may", "account": "portal/release", "do": "patch deployments", "in": "portal", "expect": true},
+  {"name": "a release may change the nightly job", "kind": "may", "account": "portal/release", "do": "patch cronjobs", "in": "portal", "expect": true},
+  {"name": "a release may not read secrets", "kind": "may", "account": "portal/release", "do": "list secrets", "in": "portal", "expect": false},
+  {"name": "a release may not change other teams", "kind": "may", "account": "portal/release", "do": "patch deployments", "in": "visitors", "expect": false},
+  {"name": "support may read the logs", "kind": "may", "account": "portal/support", "do": "get pods --subresource=log", "in": "portal", "expect": true},
+  {"name": "support may not read secrets", "kind": "may", "account": "portal/support", "do": "get secrets", "in": "portal", "expect": false},
+  {"name": "support may not enter a container", "kind": "may", "account": "portal/support", "do": "create pods --subresource=exec", "in": "portal", "expect": false},
+  {"name": "no container holds a key for Kubernetes", "kind": "no-token", "namespace": "portal"},
+  {"name": "a privileged container is refused", "kind": "refuses-privileged", "namespace": "portal"}
+]

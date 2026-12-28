@@ -1,0 +1,33 @@
+# Another team in the same cluster. Do not change this file.
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: visitors
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: visitor
+  namespace: visitors
+spec:
+  selector:
+    matchLabels: {app: visitor}
+  template:
+    metadata:
+      labels: {app: visitor}
+    spec:
+      containers:
+        - name: visitor
+          image: registry.k8s.io/e2e-test-images/agnhost:2.61
+          args: [netexec, --http-port=8080, --udp-port=-1]
+          ports: [{containerPort: 8080}]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: visitor
+  namespace: visitors
+spec:
+  selector: {app: visitor}
+  ports: [{port: 8080}]

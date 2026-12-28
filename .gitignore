@@ -21,6 +21,7 @@ credentials
 *.tfstate.backup
 *.tfvars
 !example.tfvars
+!/labs/week-16-kubernetes/**/production.tfvars
 
 # Reports
 sample_output/*.html
@@ -63,3 +64,8 @@ node_modules/
 /labs/week-15-dast-and-images/cosign.*
 /labs/week-15-dast-and-images/signing.json
 /labs/week-15-dast-and-images/server.log
+/labs/week-16-kubernetes/kubeconfig
+/labs/week-16-kubernetes/plan.json
+/labs/week-16-kubernetes/scan.txt
+/labs/week-16-kubernetes/*.log
+/labs/week-16-kubernetes/my-policy/

@@ -71,9 +71,24 @@ jobs:
           curl -fsSLo "$RUNNER_TEMP/scanner-bin/cosign" "https://github.com/sigstore/cosign/releases/download/v${COSIGN_VERSION}/cosign-linux-amd64"
           echo "$COSIGN_SHA256  $RUNNER_TEMP/scanner-bin/cosign" | sha256sum --check --strict
           chmod +x "$RUNNER_TEMP/scanner-bin/cosign"
+      - name: Install Conftest and kind, and verify their checksums
+        env:
+          CONFTEST_VERSION: "0.71.1"
+          CONFTEST_SHA256: c3f6b2a753bd56e377a1e51a95ae3e057f926f2e9139f7d5b5dfbbaf810f7985
+          KIND_VERSION: "0.33.0"
+          KIND_SHA256: aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSLo conftest.tgz "https://github.com/open-policy-agent/conftest/releases/download/v${CONFTEST_VERSION}/conftest_${CONFTEST_VERSION}_Linux_x86_64.tar.gz"
+          curl -fsSLo scanner-bin/kind "https://github.com/kubernetes-sigs/kind/releases/download/v${KIND_VERSION}/kind-linux-amd64"
+          echo "$CONFTEST_SHA256  conftest.tgz" | sha256sum --check --strict
+          echo "$KIND_SHA256  scanner-bin/kind" | sha256sum --check --strict
+          tar -xzf conftest.tgz -C scanner-bin conftest
+          chmod +x scanner-bin/kind
+          pipx install checkov==3.4.18
       - name: Run tests
         env:
-          ACADEMY_REQUIRE_DOCKER: "1" # The guide for week 15 must not skip its containers here.
+          ACADEMY_REQUIRE_TOOLS: "1" # The guides must not skip containers or clusters here.
         run: |
           mkdir -p "$TF_PLUGIN_CACHE_DIR"
           python -m pytest
@@ -135,11 +150,11 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      # The week 8 assignment is insecure on purpose, and learners repair it.
+      # These parts of weeks 8 and 16 are insecure on purpose, and learners repair them.
       - name: Scan for insecure settings
         run: |
           pipx install checkov==3.4.18
-          checkov --directory labs --framework terraform --compact --quiet --skip-path labs/week-08-terraform-baseline/assignment
+          checkov --directory labs --framework terraform --compact --quiet --skip-path labs/week-08-terraform-baseline/assignment --skip-path labs/week-16-kubernetes
 
   secrets-and-workflows:
     name: Secrets and workflows

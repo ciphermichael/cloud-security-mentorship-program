@@ -1,0 +1,14 @@
+[
+  {"name": "all three parts are running", "kind": "running", "namespace": "booking"},
+  {"name": "the web page reaches the app", "kind": "reach", "from": "booking/web", "to": "app.booking:8080", "expect": true},
+  {"name": "the app reaches the database", "kind": "reach", "from": "booking/app", "to": "database.booking:5432", "expect": true},
+  {"name": "the web page does not reach the database", "kind": "reach", "from": "booking/web", "to": "database.booking:5432", "expect": false},
+  {"name": "visitors do not reach the app", "kind": "reach", "from": "visitors/visitor", "to": "app.booking:8080", "expect": false},
+  {"name": "the app does not reach others", "kind": "reach", "from": "booking/app", "to": "visitor.visitors:8080", "expect": false},
+  {"name": "a release may change a deployment", "kind": "may", "account": "booking/release", "do": "patch deployments", "in": "booking", "expect": true},
+  {"name": "a release may not read secrets", "kind": "may", "account": "booking/release", "do": "list secrets", "in": "booking", "expect": false},
+  {"name": "a release may not give rights", "kind": "may", "account": "booking/release", "do": "create rolebindings", "in": "booking", "expect": false},
+  {"name": "a release may not change other teams", "kind": "may", "account": "booking/release", "do": "patch deployments", "in": "visitors", "expect": false},
+  {"name": "no container holds a key for Kubernetes", "kind": "no-token", "namespace": "booking"},
+  {"name": "a privileged container is refused", "kind": "refuses-privileged", "namespace": "booking"}
+]

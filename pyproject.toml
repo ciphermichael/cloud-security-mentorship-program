@@ -30,6 +30,8 @@ testpaths = ["shared/python/tests", "projects", "labs", "scripts"]
 addopts = "--import-mode=importlib --strict-markers --ignore-glob=*/week-13-pipeline/*"
 
 [tool.pymarkdown]
+# Rego is written with tabs.
+plugins.md010.code_blocks = false
 plugins.md013.enabled = false
 plugins.md024.siblings_only = true
 plugins.md033.allowed_elements = "details,summary,!--"

@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: case
+  namespace: booking
+spec:
+  selector:
+    matchLabels: {app: case}
+  template:
+    metadata:
+      labels: {app: case}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: app
+          image: registry.k8s.io/e2e-test-images/agnhost:2.61
+          args: [pause]
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+            readOnlyRootFilesystem: true
+          resources: {limits: {memory: 64Mi}}

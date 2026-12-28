@@ -5,7 +5,7 @@ Markers in a guide, each followed by a code block:
     <!-- file: name.py -->   save the block as a file in the lab folder
     <!-- append: name.py --> add the block to the end of that file
     <!-- run -->             run the block in bash
-    <!-- run: docker -->     the same, but skip it where Docker and cosign are missing
+    <!-- run: docker kind --> the same, but skip it where one of these tools is missing
     <!-- output -->          the output expected from the run block above it
 
 A guide is run from a copy of its lab folder, in one shell session. Spacing is
@@ -23,7 +23,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 BLOCK = re.compile(
-    r"<!-- (run(?:: docker)?|output|(?:file|append): [\w./-]+) -->\s*```\w+\n(.*?)^```",
+    r"<!-- (run(?:: [\w -]+)?|output|(?:file|append): [\w./-]+) -->\s*```\w+\n(.*?)^```",
     re.DOTALL | re.M,
 )
 LAB = re.compile(r"<!-- lab: (labs/[\w-]+) -->")
@@ -35,9 +35,12 @@ GUIDES = [
 
 
 # In CI this is set, so that a missing tool is an error there and not a skipped test.
-DOCKER = bool(os.environ.get("ACADEMY_REQUIRE_DOCKER")) or all(
-    shutil.which(tool) for tool in ("docker", "cosign")
-)
+REQUIRE_TOOLS = bool(os.environ.get("ACADEMY_REQUIRE_TOOLS"))
+
+
+def can_run(kind):
+    tools = kind.partition(": ")[2].split()
+    return REQUIRE_TOOLS or all(shutil.which(tool) for tool in tools)
 
 
 def words(text):
@@ -53,7 +56,7 @@ def test_published_commands_give_the_published_output(guide, tmp_path):
     script, expected, skipped = [], {}, False
     for kind, body in BLOCK.findall(text):
         if kind.startswith("run"):
-            skipped = kind == "run: docker" and not DOCKER
+            skipped = not can_run(kind)
         if skipped and kind.startswith(("run", "output")):
             continue
         if kind.startswith("run"):

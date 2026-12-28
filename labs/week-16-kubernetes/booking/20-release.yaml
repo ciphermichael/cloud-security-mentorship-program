@@ -1,0 +1,19 @@
+# The account of the release pipeline. It puts new versions into the namespace.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: release
+  namespace: booking
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: booking-release
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-admin
+subjects:
+  - kind: ServiceAccount
+    name: release
+    namespace: booking
