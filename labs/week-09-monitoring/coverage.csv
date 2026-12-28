@@ -1,0 +1,13 @@
+id,question,source,on_by_default
+C1,AWS: who created an IAM user last week?,,
+C2,AWS: who read a file in an S3 bucket?,,
+C3,AWS: which address connected to a server on port 22?,,
+C4,AWS: which domain name did a server look up?,,
+C5,AWS: which web requests did the firewall block?,,
+C6,AWS: which process started on a server?,,
+C7,Azure: who deleted a virtual machine?,,
+C8,Azure: who read a secret from Key Vault?,,
+C9,Entra ID: which address did a user sign in from?,,
+C10,Google Cloud: who changed an IAM policy?,,
+C11,Google Cloud: who read an object in Cloud Storage?,,
+C12,Any cloud: which rows did a stolen database password read?,,

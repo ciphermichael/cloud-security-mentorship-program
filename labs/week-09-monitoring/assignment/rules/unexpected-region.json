@@ -1,0 +1,14 @@
+{
+  "detail-type": [
+    "AWS API Call via CloudTrail"
+  ],
+  "detail": {
+    "awsRegion": [
+      {
+        "anything-but": [
+          "eu-west-2"
+        ]
+      }
+    ]
+  }
+}

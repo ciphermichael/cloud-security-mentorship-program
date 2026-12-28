@@ -1,0 +1,13 @@
+{
+  "source": [
+    "aws.ec2"
+  ],
+  "detail-type": [
+    "AWS API Call via CloudTrail"
+  ],
+  "detail": {
+    "eventName": [
+      "AuthorizeSecurityGroupIngress"
+    ]
+  }
+}
