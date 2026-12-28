@@ -2,7 +2,7 @@
 
 This is the proposed design for the **Cloud Security Engineering Academy by CipherFort Security** (*Learn. Build. Secure. Engineer.*). It is for the repository owner, who approves it, and for contributors who will build it. It responds to the findings in [repository-audit.md](repository-audit.md).
 
-**Status: proposed.** Nothing described here has been built yet.
+**Status: approved on 28 December 2026.** Stages 2-3 are built and awaiting review. See [rebuild-progress.md](rebuild-progress.md) for what exists today.
 
 ## Design rules
 
@@ -29,8 +29,11 @@ This is the proposed design for the **Cloud Security Engineering Academy by Ciph
 │   └── detection-queries/
 ├── instructor/         teaching guides (public)
 ├── templates/          week, lab, project and report templates
-└── scripts/            validation used by CI
+├── scripts/            validation used by CI
+└── legacy/             old material waiting to be rebuilt, removed before release
 ```
+
+`legacy/` was added during the rebuild so that old and new numbering cannot be confused. The old detection queries wait there too, and move to `shared/detection-queries/` once corrected.
 
 Assignment solutions go in a separate **private** repository, created in Stage 4. Teaching guides and knowledge-check explanations stay public.
 
@@ -163,7 +166,7 @@ No project is planned to reach production-ready, because that needs live deploym
 
 ### Code
 
-- Python 3.12, one `pyproject.toml` per project, locked dependencies and no `sys.path` edits
+- Python 3.12, one `pyproject.toml` per project, one hash-locked set of dependencies and no `sys.path` edits
 - Tests use pytest and moto 5; each check has positive, negative and error cases
 - Findings use one shared schema with the states pass, fail, error and not assessed
 - Third-party actions are pinned to full commit SHAs, and workflows declare least-privilege `permissions`
@@ -190,16 +193,16 @@ British English, Entra ID instead of Azure AD, and "programme". Outcomes are the
 | Check | Tool | Blocks a merge |
 | --- | --- | --- |
 | Python lint and tests | Ruff, pytest | Yes |
-| Static analysis | Bandit, Semgrep with rule tests | Yes, for High and above |
+| Static analysis | Bandit now; Semgrep with rule tests from project 12 | Yes, for Medium and above |
 | Dependencies | pip-audit | Yes, except the labelled vulnerable app |
 | Secrets | Gitleaks | Yes |
-| Terraform | `fmt`, `validate`, Checkov, Trivy | Yes |
-| Policies | `opa test`, manifest validation | Yes |
+| Terraform | `fmt`, `validate`, Checkov | Yes |
+| Policies | `opa test`, manifest validation | Yes, from project 16 |
 | Workflows | actionlint and a SHA-pin check | Yes |
 | Documents | Markdown lint, link and path checks | Yes for local links, report only for external links |
 | Week structure | Script checks for eight non-empty files | Yes |
 | Commands in documents | Smoke tests | Yes |
-| Images, kind and ZAP | GitHub Actions runners | Yes, once added |
+| Images, kind and ZAP | GitHub Actions runners | Yes, from weeks 15 and 16 |
 
 Live cloud behaviour cannot be proved in CI. Labs that need an account stay marked **not live-tested** until someone runs them and records the date, region and cost.
 
@@ -222,9 +225,9 @@ Live cloud behaviour cannot be proved in CI. Labs that need an account stay mark
 | Sentinel labs | Use the Defender portal | [Azure portal support ends after 31 March 2027](https://learn.microsoft.com/en-us/azure/sentinel/overview) |
 | Twenty projects | Nineteen in `projects/`, one in `capstone/` | Avoids keeping two copies of the capstone |
 
-## Approval needed
+## Approved decisions
 
-Work on Stages 2-3 starts only when the owner approves:
+The owner approved these before Stages 2-3 began:
 
 1. The week and project mappings above
 2. Turning current projects 16, 17 and 18 into labs

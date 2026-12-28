@@ -4,8 +4,8 @@ This tracks the rebuild for the repository owner and contributors. An item is ti
 
 | Milestone | Scope | Status |
 | --- | --- | --- |
-| Stage 1 | Audit and target architecture | Awaiting review |
-| Stages 2-3 | Objectives, onboarding, templates, CI and pilot | Not started |
+| Stage 1 | Audit and target architecture | Approved |
+| Stages 2-3 | Objectives, onboarding, templates, CI and pilot | Awaiting review |
 | Stage 4 | Weekly content | Not started |
 | Stage 5 | Portfolio projects | Not started |
 | Stage 6 | Capstone | Not started |
@@ -18,18 +18,24 @@ This tracks the rebuild for the repository owner and contributors. An item is ti
 - [x] Run all project tests, scanners and documented commands that work without a live cloud account or Docker
 - [x] Write [repository-audit.md](repository-audit.md)
 - [x] Write [target-architecture.md](target-architecture.md)
-- [ ] Owner approves the audit and the design
+- [x] Owner approves the audit and the design
 
 ## Stages 2-3: foundations and pilot
 
-- [ ] Learning objectives for all 24 weeks
-- [ ] New README and onboarding documents
-- [ ] `SECURITY.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`, and issue and pull request templates
-- [ ] Week, lab, project and report templates
-- [ ] Root CI with pinned actions
-- [ ] `shared/python` package with escaped HTML output (TEC-30)
-- [ ] Pilot: week 5 and project 02
+- [x] Learning objectives for all 24 weeks
+- [x] New README and onboarding documents
+- [x] `SECURITY.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`, and issue and pull request templates
+- [x] Week, lab, project and report templates
+- [x] Root CI with pinned actions
+- [x] `shared/python` package with escaped HTML output (TEC-30)
+- [x] Pilot: week 5 and project 02
 - [ ] Owner approves the pilot as the quality bar
+
+Not tested in this stage:
+
+- Lab part 4 in a live AWS account
+- Setup on Windows with WSL
+- The week with real learners, including its time estimate
 
 ## Stage 4: weekly content
 
@@ -73,9 +79,9 @@ Each batch includes rubrics, knowledge checks, troubleshooting, instructor guide
 
 ## Findings by status
 
-| Severity | Open | Fixed | Accepted |
-| --- | --- | --- | --- |
-| Critical | 5 | 0 | 0 |
-| High | 30 | 0 | 0 |
-| Medium | 26 | 0 | 0 |
-| Low | 3 | 0 | 0 |
+| Severity | Open | In progress | Fixed | Accepted |
+| --- | --- | --- | --- | --- |
+| Critical | 3 | 2 | 0 | 0 |
+| High | 17 | 12 | 1 | 0 |
+| Medium | 15 | 9 | 2 | 0 |
+| Low | 1 | 2 | 0 | 0 |

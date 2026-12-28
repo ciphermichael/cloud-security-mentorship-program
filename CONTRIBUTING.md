@@ -1,35 +1,51 @@
 # Contributing
 
-## Pull Request Process
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/your-check-name`
-3. Write your security check or detection rule
-4. Add tests in `tests/`
-5. Ensure all checks pass: `pytest && bandit -r src/`
-6. Submit a PR with a description of the security issue addressed
+Corrections, tests and new material are welcome. For anything larger than a small fix, open an issue first so that we can agree on the approach.
 
-## Adding a New Security Check
-```python
-# In the appropriate project src/checks/ file:
-def check_your_finding(client) -> list:
-    findings = []
-    # ... your detection logic ...
-    findings.append(format_finding(
-        severity="HIGH",
-        check_id="YOUR-001",
-        resource="arn:...",
-        description="What is wrong",
-        remediation="How to fix it"
-    ))
-    return findings
+## Set up
+
+You need Python 3.12 and Git.
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install --require-hashes -r requirements-dev.lock
+python -m pip install --no-deps --no-build-isolation -e shared/python -e projects/02-aws-iam-assessment
 ```
 
-## Code Style
-- Python: PEP 8, type hints where possible
-- All findings must use `format_finding()` from `shared/utils/aws_helpers.py`
-- Each check must have a clear `check_id`, `severity`, and `remediation`
+## Check your work
 
-## Security
-- Never commit real credentials or access keys
-- Use `.env` files (listed in `.gitignore`) for local testing
-- All test AWS accounts should use read-only IAM roles
+Run these before you open a pull request. CI runs them too.
+
+```bash
+ruff check .
+ruff format --check .
+python -m pytest
+bandit -q -ll -r shared projects labs scripts -x '*/tests/*'
+pymarkdown --config pyproject.toml scan -r -e legacy -e .github .
+python scripts/check_repo.py
+```
+
+## Standards
+
+- **Content:** use the [templates](templates/README.md), British English and Entra ID, not Azure AD. Explain why as well as how.
+- **Commands:** run every command you publish and show the real output. If you could not run something, say so in the text.
+- **Claims:** cite an official source for vendor behaviour. Never invent results or call something production-ready without the evidence in the [maturity labels](docs/target-architecture.md#maturity-labels).
+- **Code:** add tests for the pass, fail and error cases. Unknown must never be reported as safe.
+- **Automation that changes a system:** follow the [safety rules](docs/target-architecture.md#safety).
+- **Actions and packages:** pin actions to a full commit SHA and packages to hashes.
+- **Assignment solutions:** do not post them in issues or pull requests.
+
+`legacy/` holds old material. Do not improve it in place. Rebuild it in its new home instead.
+
+## Update dependencies
+
+Edit `requirements-dev.in`, then regenerate the lock file with [uv](https://docs.astral.sh/uv/):
+
+```bash
+uv pip compile --universal --python-version 3.12 --generate-hashes --no-header requirements-dev.in -o requirements-dev.lock
+```
+
+## Pull requests
+
+Keep each one to a single topic and complete the template. Report vulnerabilities through the [security policy](SECURITY.md), not a pull request.
