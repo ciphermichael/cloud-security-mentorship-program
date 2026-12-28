@@ -54,3 +54,5 @@ labs/week-08-terraform-baseline/log-archive/tests/name.tftest.hcl
 node_modules/
 /labs/week-09-monitoring/triage.csv
 /labs/week-1[01]-*/queries/
+/labs/week-12-incident-response/respond.py
+/labs/week-12-incident-response/contain.py
