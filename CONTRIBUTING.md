@@ -26,7 +26,7 @@ pymarkdown --config pyproject.toml scan -r -e legacy -e .github -e .venv .
 python scripts/check_repo.py
 ```
 
-If you changed a `.kql` file, also check it with Microsoft's parser. This needs Node.js 20 or later. Run it last, because the Markdown check also reads `node_modules`.
+If you changed a `.kql` file, also check it with Microsoft's parser. This needs Node.js 22 or later. Run it last, because the Markdown check also reads `node_modules`.
 
 ```bash
 npm ci --ignore-scripts --prefix scripts/kql-check

@@ -30,7 +30,7 @@ Install these when a week asks for them, using the official instructions:
 | [AWS CLI v2](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) | Week 5, optional |
 | [Terraform](https://developer.hashicorp.com/terraform/install) 1.11 or later | Week 5, optional. Week 6, required. |
 | [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli) | Optional, for your own Azure tests |
-| [Node.js](https://nodejs.org/) 20 or later | Week 10, optional: checks queries with Microsoft's parser |
+| [Node.js](https://nodejs.org/) 22 or later | Week 10, optional: checks queries with Microsoft's parser |
 | [Docker](https://docs.docker.com/get-started/get-docker/) | Week 15 |
 
 Do not install software by piping a script from the internet into a shell. Download it, check the publisher and the checksum, then run it.
