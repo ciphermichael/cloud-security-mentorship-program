@@ -1,0 +1,46 @@
+{
+  "subnets": {
+    "public": {
+      "cidr": "10.60.0.0/26",
+      "routes": {"0.0.0.0/0": "internet-gateway", "::/0": "internet-gateway"}
+    },
+    "app": {"cidr": "10.60.4.0/22", "routes": {"0.0.0.0/0": "nat"}},
+    "records": {"cidr": "10.60.8.0/24", "routes": {"0.0.0.0/0": "nat"}}
+  },
+  "hosts": {
+    "load-balancer": {
+      "subnet": "public",
+      "address": "10.60.0.10",
+      "public": true,
+      "security_groups": ["web"]
+    },
+    "appointments": {"subnet": "app", "address": "10.60.4.10", "security_groups": ["app"]},
+    "records-app": {"subnet": "app", "address": "10.60.4.20", "security_groups": ["app"]},
+    "appointments-db": {"subnet": "app", "address": "10.60.4.30", "security_groups": ["app"]},
+    "records-db": {"subnet": "records", "address": "10.60.8.10", "security_groups": ["records-db"]},
+    "file-transfer": {
+      "subnet": "public",
+      "address": "10.60.0.30",
+      "public": true,
+      "security_groups": ["transfer"]
+    }
+  },
+  "security_groups": {
+    "web": {
+      "inbound": [{"from": "0.0.0.0/0", "ports": "all"}],
+      "outbound": [{"to": "0.0.0.0/0", "ports": "all"}]
+    },
+    "app": {
+      "inbound": [{"from": "10.60.0.0/16", "ports": "1000-9000"}],
+      "outbound": [{"to": "0.0.0.0/0", "ports": "all"}]
+    },
+    "records-db": {
+      "inbound": [{"from": "10.60.0.0/16", "ports": "5432"}],
+      "outbound": [{"to": "0.0.0.0/0", "ports": "all"}]
+    },
+    "transfer": {
+      "inbound": [{"from": "0.0.0.0/0", "ports": "22"}, {"from": "::/0", "ports": "0-65535"}],
+      "outbound": [{"to": "0.0.0.0/0", "ports": "all"}]
+    }
+  }
+}

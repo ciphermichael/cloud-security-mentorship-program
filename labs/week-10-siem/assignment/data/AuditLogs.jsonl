@@ -1,0 +1,1 @@
+{"TimeGenerated": "2026-12-03T15:00:00Z", "_IngestionTime": "2026-12-03T15:01:18Z", "OperationName": "Add user", "Result": "success", "InitiatedBy": {"user": {"userPrincipalName": "it.lead@larkfield.example"}}, "TargetResources": [{"type": "User", "userPrincipalName": "reception3@larkfield.example"}]}

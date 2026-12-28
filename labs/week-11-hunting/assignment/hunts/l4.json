@@ -1,0 +1,11 @@
+{
+  "id": "L4",
+  "question": "Did anything except the records application read patient files?",
+  "technique": "",
+  "from": "2026-12-01",
+  "to": "2026-12-14",
+  "sources": [],
+  "query": "l4.kql",
+  "result": "",
+  "notes": ""
+}

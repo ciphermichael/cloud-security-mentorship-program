@@ -1,0 +1,11 @@
+{
+  "id": "H3",
+  "question": "Did anyone stop or change our audit trail?",
+  "technique": "T1562.008",
+  "from": "2026-12-01",
+  "to": "2026-12-14",
+  "sources": [],
+  "query": "h3.kql",
+  "result": "",
+  "notes": ""
+}

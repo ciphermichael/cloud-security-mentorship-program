@@ -1,0 +1,7 @@
+{
+  "now": "2026-12-28T10:00:00+00:00",
+  "person": {"id": "stranger", "roles": []},
+  "network": "office",
+  "resource": "customer-data",
+  "action": "export"
+}

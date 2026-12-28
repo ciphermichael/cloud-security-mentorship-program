@@ -1,0 +1,5 @@
+[
+  {"cloud_account": "clinic-portal", "status": "ok", "items": [{"database": "letters", "encrypted": true}, {"database": "sessions", "encrypted": true}]},
+  {"cloud_account": "clinic-archive", "status": "ok", "items": [{"database": "archive", "encrypted": true}]},
+  {"cloud_account": "clinic-research", "status": "AccessDenied", "items": []}
+]

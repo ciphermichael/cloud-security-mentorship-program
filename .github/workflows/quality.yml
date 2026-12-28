@@ -1,0 +1,187 @@
+name: Quality
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  TF_PLUGIN_CACHE_DIR: /tmp/terraform-plugins
+
+jobs:
+  python:
+    name: Python and documents
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.lock
+      # These are the commands in docs/getting-started.md.
+      - name: Install as a learner would
+        run: |
+          python3.12 -m venv .venv
+          source .venv/bin/activate
+          python -m pip install --require-hashes -r requirements-dev.lock
+          python -m pip install --no-deps --no-build-isolation -e shared/python -e projects/02-aws-iam-assessment
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+      - name: Lint Python
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Install the tools that the lab guides use
+        run: command -v tcpdump || (sudo apt-get update && sudo apt-get install --yes tcpdump)
+      # Weeks 13 and 14 use these. They stay outside the repository, away from the linters.
+      - name: Install the scanners as a learner would
+        run: |
+          python3.12 -m venv "$RUNNER_TEMP/scanners"
+          "$RUNNER_TEMP/scanners/bin/python" -m pip install --require-hashes -r requirements-scanners.lock
+          mkdir "$RUNNER_TEMP/scanner-bin"
+          for tool in semgrep pysemgrep zizmor cyclonedx-py; do
+            ln -s "$RUNNER_TEMP/scanners/bin/$tool" "$RUNNER_TEMP/scanner-bin/$tool"
+          done
+          echo "$RUNNER_TEMP/scanner-bin" >> "$GITHUB_PATH"
+      # The guides for weeks 6 and 8 run Terraform.
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: "1.17.3"
+          terraform_wrapper: false
+      - name: Install cosign and verify its checksum
+        env:
+          COSIGN_VERSION: "3.1.7"
+          COSIGN_SHA256: 51c91de4d1a42872db0067b48518175e8cb08f6c1d53c21bdc8cb1c552f53afe
+        run: |
+          curl -fsSLo "$RUNNER_TEMP/scanner-bin/cosign" "https://github.com/sigstore/cosign/releases/download/v${COSIGN_VERSION}/cosign-linux-amd64"
+          echo "$COSIGN_SHA256  $RUNNER_TEMP/scanner-bin/cosign" | sha256sum --check --strict
+          chmod +x "$RUNNER_TEMP/scanner-bin/cosign"
+      - name: Install Conftest and kind, and verify their checksums
+        env:
+          CONFTEST_VERSION: "0.71.1"
+          CONFTEST_SHA256: c3f6b2a753bd56e377a1e51a95ae3e057f926f2e9139f7d5b5dfbbaf810f7985
+          KIND_VERSION: "0.33.0"
+          KIND_SHA256: aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSLo conftest.tgz "https://github.com/open-policy-agent/conftest/releases/download/v${CONFTEST_VERSION}/conftest_${CONFTEST_VERSION}_Linux_x86_64.tar.gz"
+          curl -fsSLo scanner-bin/kind "https://github.com/kubernetes-sigs/kind/releases/download/v${KIND_VERSION}/kind-linux-amd64"
+          echo "$CONFTEST_SHA256  conftest.tgz" | sha256sum --check --strict
+          echo "$KIND_SHA256  scanner-bin/kind" | sha256sum --check --strict
+          tar -xzf conftest.tgz -C scanner-bin conftest
+          chmod +x scanner-bin/kind
+          pipx install checkov==3.4.18
+      - name: Run tests
+        env:
+          ACADEMY_REQUIRE_TOOLS: "1" # The guides must not skip containers or clusters here.
+        run: |
+          mkdir -p "$TF_PLUGIN_CACHE_DIR"
+          python -m pytest
+      - name: Check for insecure code
+        run: bandit -q -ll -r shared projects labs scripts -x '*/tests/*,*/week-14-scanning/app/*,*/week-14-scanning/rules/*,*/week-14-scanning/assignment/*'
+      - name: Check dependencies for known vulnerabilities
+        run: pip-audit --require-hashes --disable-pip -r requirements-dev.lock
+      - name: Lint YAML
+        run: yamllint --strict .github
+      - name: Lint Markdown
+        run: pymarkdown --config pyproject.toml scan -r -e legacy -e .github -e .venv .
+      - name: Check structure, links and pinned actions
+        run: python scripts/check_repo.py
+      - name: Run the first command learners see
+        run: |
+          status=0
+          iam-assessment assess projects/02-aws-iam-assessment/data/harbourline-snapshot.json || status=$?
+          test "$status" -eq 1 # The sample account has High findings.
+      # This comes last: the linters above would also read node_modules.
+      - name: Check the queries with Microsoft's KQL parser
+        run: |
+          npm ci --ignore-scripts --prefix scripts/kql-check
+          node scripts/kql-check/check.js labs
+
+  terraform:
+    name: Terraform
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: "1.17.3"
+          terraform_wrapper: false
+      - name: Check formatting
+        run: terraform fmt -check -recursive -diff labs
+      - name: Validate every configuration
+        run: |
+          mkdir -p "$TF_PLUGIN_CACHE_DIR"
+          find labs projects -name '*.tf' -exec dirname {} \; | sort -u | while read -r folder; do
+            echo "== $folder"
+            lock=()
+            if [ -f "$folder/.terraform.lock.hcl" ]; then lock=(-lockfile=readonly); fi
+            terraform -chdir="$folder" init -backend=false -input=false "${lock[@]}"
+            terraform -chdir="$folder" validate
+          done
+      - name: Test the modules without an account
+        run: |
+          for folder in labs/week-06-segmentation/terraform labs/week-08-terraform-baseline/log-archive; do
+            terraform -chdir="$folder" test
+          done
+      - name: Confirm that the week 8 assignment starts with nine failures
+        run: |
+          terraform -chdir=labs/week-08-terraform-baseline/assignment test -no-color > result.txt && exit 1
+          tail -n 1 result.txt
+          grep -q '0 passed, 9 failed' result.txt
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      # These parts of weeks 8 and 16 are insecure on purpose, and learners repair them.
+      - name: Scan for insecure settings
+        run: |
+          pipx install checkov==3.4.18
+          checkov --directory labs --framework terraform --compact --quiet --skip-path labs/week-08-terraform-baseline/assignment --skip-path labs/week-16-kubernetes
+
+  secrets-and-workflows:
+    name: Secrets and workflows
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GITLEAKS_VERSION: "8.30.1"
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+      ACTIONLINT_VERSION: "1.7.12"
+      ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Download tools and verify checksums
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin" && cd "$RUNNER_TEMP"
+          base=https://github.com
+          curl -fsSLo gitleaks.tgz "$base/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSLo actionlint.tgz "$base/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          echo "$GITLEAKS_SHA256  gitleaks.tgz" | sha256sum --check --strict
+          echo "$ACTIONLINT_SHA256  actionlint.tgz" | sha256sum --check --strict
+          tar -xzf gitleaks.tgz -C bin gitleaks
+          tar -xzf actionlint.tgz -C bin actionlint
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Scan the full history for secrets
+        run: gitleaks git --no-banner --redact .
+      - name: Lint workflows
+        run: actionlint

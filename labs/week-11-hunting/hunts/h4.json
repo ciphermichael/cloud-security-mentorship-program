@@ -1,0 +1,11 @@
+{
+  "id": "H4",
+  "question": "Did anyone share a snapshot with an AWS account that is not ours?",
+  "technique": "",
+  "from": "2026-12-01",
+  "to": "2026-12-14",
+  "sources": [],
+  "query": "h4.kql",
+  "result": "",
+  "notes": ""
+}

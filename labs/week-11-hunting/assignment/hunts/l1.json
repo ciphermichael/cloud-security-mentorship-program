@@ -1,0 +1,11 @@
+{
+  "id": "L1",
+  "question": "Did a member of staff give an application access to mail or files, without approval by the IT lead?",
+  "technique": "",
+  "from": "2026-12-01",
+  "to": "2026-12-14",
+  "sources": [],
+  "query": "l1.kql",
+  "result": "",
+  "notes": ""
+}

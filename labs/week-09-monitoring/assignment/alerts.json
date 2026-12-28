@@ -1,0 +1,36 @@
+{
+  "note": "Synthetic, and shortened. All alerts arrived on Thursday 10 December 2026, UTC. Larkfield uses AWS account 777788889999.",
+  "context": [
+    "The clinics work from 08:00 to 18:00. The IT lead is the only administrator.",
+    "A contractor's IAM user, contractor, should have been removed on 30 November.",
+    "The nightly backup role reads every patient file between 01:00 and 02:00.",
+    "Data events are recorded for larkfield-records since 9 December. Before that, reads were not recorded."
+  ],
+  "alerts": [
+    {
+      "id": "B1", "time": "01:20", "product": "GuardDuty", "severity": "Medium",
+      "type": "Discovery:S3/AnomalousBehavior", "detail": "Role backup listed larkfield-records many times"
+    },
+    {
+      "id": "B2", "time": "02:14", "product": "GuardDuty", "severity": "Medium",
+      "type": "UnauthorizedAccess:IAMUser/ConsoleLoginSuccess.B",
+      "detail": "User contractor signed in from two countries in one hour"
+    },
+    {
+      "id": "B3", "time": "02:31", "product": "Your own rule admin-granted", "severity": "High",
+      "type": "AttachUserPolicy", "detail": "contractor attached AdministratorAccess to user backup-svc. The user backup-svc is 4 minutes old."
+    },
+    {
+      "id": "B4", "time": "02:40", "product": "Your own rule storage-exposed", "severity": "High",
+      "type": "PutBucketPolicy", "detail": "contractor tried to change the policy of larkfield-records. errorCode AccessDenied."
+    },
+    {
+      "id": "B5", "time": "07:55", "product": "Security Hub CSPM", "severity": "Critical",
+      "type": "Control EC2.19", "detail": "A security group allows port 22 from 0.0.0.0/0. No server uses the group."
+    },
+    {
+      "id": "B6", "time": "08:03", "product": "Your own rule unexpected-region", "severity": "Medium",
+      "type": "RunInstances", "detail": "backup-svc started 4 p5.48xlarge servers in ap-south-1"
+    }
+  ]
+}

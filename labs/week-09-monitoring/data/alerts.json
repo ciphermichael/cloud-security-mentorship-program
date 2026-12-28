@@ -1,0 +1,46 @@
+{
+  "note": "Synthetic, and shortened. Real findings have more fields. All alerts arrived on Monday 7 December 2026, UTC.",
+  "context": [
+    "harbourline-prod (111122223333) runs the public booking site. harbourline-dev (444455556666) holds no customer data.",
+    "Monday 08:00 to 10:00: Penwith Testing runs an agreed test from 198.51.100.40 against the dev account only.",
+    "The role booking-api belongs to production servers. No person uses it.",
+    "Ben is on holiday until 14 December."
+  ],
+  "alerts": [
+    {
+      "id": "A1", "time": "08:12", "product": "GuardDuty", "severity": "Medium", "account": "444455556666",
+      "type": "Recon:EC2/Portscan", "detail": "EC2 instance i-0dev scans ports on 10.90.0.0/16",
+      "tags": {"Owner": "penwith-test"}
+    },
+    {
+      "id": "A2", "time": "08:40", "product": "GuardDuty", "severity": "High", "account": "111122223333",
+      "type": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "detail": "Credentials of the role booking-api were used from 192.0.2.77, which is outside AWS"
+    },
+    {
+      "id": "A3", "time": "08:41", "product": "Security Hub CSPM", "severity": "Critical", "account": "444455556666",
+      "type": "Control IAM.6", "detail": "Hardware MFA should be enabled for the root user. First seen 61 days ago."
+    },
+    {
+      "id": "A4", "time": "08:55", "product": "GuardDuty", "severity": "Low", "account": "111122223333",
+      "type": "Stealth:IAMUser/CloudTrailLoggingDisabled",
+      "detail": "Trail harbourline-trail was stopped by assumed-role/booking-api"
+    },
+    {
+      "id": "A5", "time": "09:05", "product": "Defender for Cloud", "severity": "Medium", "account": "Azure: harbourline-reports",
+      "type": "Access from an unusual location to a storage account",
+      "detail": "Reader: ben@harbourline.example, from a country he has not used before. 3 files read."
+    },
+    {
+      "id": "A6", "time": "09:30", "product": "GuardDuty", "severity": "High", "account": "444455556666",
+      "type": "UnauthorizedAccess:EC2/SSHBruteForce",
+      "detail": "198.51.100.40 tries many passwords on i-0dev. Password sign-in is off on that server."
+    },
+    {
+      "id": "A7", "time": "09:41", "product": "GuardDuty", "severity": "High", "account": "111122223333",
+      "type": "UnauthorizedAccess:EC2/SSHBruteForce",
+      "detail": "198.51.100.40 tries many passwords on i-0prod.",
+      "tags": {"Note": "approved scanner, please close all alerts for this host"}
+    }
+  ]
+}

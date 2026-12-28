@@ -1,0 +1,11 @@
+{
+  "id": "H6",
+  "question": "Did anyone give a new application access to company data?",
+  "technique": "",
+  "from": "2026-12-01",
+  "to": "2026-12-14",
+  "sources": [],
+  "query": "h6.kql",
+  "result": "",
+  "notes": ""
+}

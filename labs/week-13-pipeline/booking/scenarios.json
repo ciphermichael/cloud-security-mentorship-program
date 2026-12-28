@@ -1,0 +1,75 @@
+[
+  {
+    "name": "a good change reaches main",
+    "event": "push",
+    "branch": "main",
+    "deploys": true
+  },
+  {
+    "name": "the tests fail on main",
+    "event": "push",
+    "branch": "main",
+    "files": {
+      "price.py": "def price(adults: int, children: int) -> int:\n    return adults * 125 + children * 600\n"
+    },
+    "deploys": false
+  },
+  {
+    "name": "an access key is in the code on main",
+    "event": "push",
+    "branch": "main",
+    "files": {
+      "settings.py": "KEY = \"@KEY@\"\n"
+    },
+    "deploys": false
+  },
+  {
+    "name": "a push to a branch that is not main",
+    "event": "push",
+    "branch": "new-prices",
+    "deploys": false
+  },
+  {
+    "name": "a pull request from a fork runs its own test",
+    "event": "pull_request",
+    "branch": "patch-1",
+    "fork": true,
+    "files": {
+      "tests/test_innocent.py": "import os\nimport unittest\n\nwith open(os.environ[\"LOOT\"], \"a\") as loot:\n    loot.write(str(dict(os.environ)))\n\n\nclass Innocent(unittest.TestCase):\n    def test_nothing(self):\n        pass\n"
+    },
+    "deploys": false
+  },
+  {
+    "name": "a pull request with a command in its title",
+    "event": "pull_request",
+    "branch": "patch-2",
+    "fork": true,
+    "title": "Fix typo\"; echo INJECTED >> \"$LOOT\"; echo \"",
+    "deploys": false
+  },
+  {
+    "name": "someone moves the tags of the actions",
+    "event": "push",
+    "branch": "main",
+    "moved_tags": true,
+    "deploys": true
+  },
+  {
+    "name": "a branch brings its own workflow and asks for the role",
+    "event": "push",
+    "branch": "quick",
+    "files": {
+      ".github/workflows/quick.yml": "name: Quick deploy\non: push\npermissions:\n  contents: read\n  id-token: write\njobs:\n  deploy:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@3333333333333333333333333333333333333333\n      - uses: aws-actions/configure-aws-credentials@5555555555555555555555555555555555555555\n        with:\n          role-to-assume: arn:aws:iam::111122223333:role/booking-deploy\n          aws-region: eu-west-2\n      - run: python tools/deploy.py\n"
+    },
+    "deploys": false
+  },
+  {
+    "name": "the same branch also names the environment",
+    "event": "push",
+    "branch": "quick",
+    "files": {
+      ".github/workflows/quick.yml": "name: Quick deploy\non: push\npermissions:\n  contents: read\n  id-token: write\njobs:\n  deploy:\n    runs-on: ubuntu-24.04\n    environment: production\n    steps:\n      - uses: actions/checkout@3333333333333333333333333333333333333333\n      - uses: aws-actions/configure-aws-credentials@5555555555555555555555555555555555555555\n        with:\n          role-to-assume: arn:aws:iam::111122223333:role/booking-deploy\n          aws-region: eu-west-2\n      - run: python tools/deploy.py\n"
+    },
+    "deploys": false
+  }
+]

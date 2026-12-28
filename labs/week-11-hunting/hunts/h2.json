@@ -1,0 +1,11 @@
+{
+  "id": "H2",
+  "question": "Did an identity look around in AWS, with many different read calls in a short time?",
+  "technique": "",
+  "from": "2026-12-01",
+  "to": "2026-12-14",
+  "sources": [],
+  "query": "h2.kql",
+  "result": "",
+  "notes": ""
+}

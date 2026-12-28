@@ -1,0 +1,16 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "iam-assessment"
+version = "1.0.0"
+description = "Read-only security assessment of AWS IAM"
+requires-python = ">=3.12"
+dependencies = ["academy-common", "boto3>=1.40,<2"]
+
+[project.scripts]
+iam-assessment = "iam_assessment.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/iam_assessment"]

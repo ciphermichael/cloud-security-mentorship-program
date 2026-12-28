@@ -1,0 +1,33 @@
+[
+  {
+    "id": "A1",
+    "from": "203.0.113.9",
+    "to": "load-balancer",
+    "port": 443,
+    "expected": "allow"
+  },
+  {
+    "id": "A2",
+    "from": "2001:db8::9",
+    "to": "load-balancer",
+    "port": 443,
+    "expected": "allow"
+  },
+  {"id": "A3", "from": "load-balancer", "to": "api", "port": 8443, "expected": "allow"},
+  {"id": "A4", "from": "api", "to": "database", "port": 5432, "expected": "allow"},
+  {
+    "id": "A5",
+    "from": "api",
+    "to": "s3",
+    "port": 443,
+    "expected": "allow",
+    "path": "through the endpoint"
+  },
+  {"id": "D1", "from": "203.0.113.9", "to": "database", "port": 5432, "expected": "deny"},
+  {"id": "D2", "from": "2001:db8::9", "to": "admin", "port": 22, "expected": "deny"},
+  {"id": "D3", "from": "load-balancer", "to": "database", "port": 5432, "expected": "deny"},
+  {"id": "D4", "from": "load-balancer", "to": "api", "port": 22, "expected": "deny"},
+  {"id": "D5", "from": "database", "to": "203.0.113.9", "port": 443, "expected": "deny"},
+  {"id": "D6", "from": "api", "to": "203.0.113.9", "port": 443, "expected": "deny"},
+  {"id": "D7", "from": "admin", "to": "api", "port": 8443, "expected": "deny"}
+]

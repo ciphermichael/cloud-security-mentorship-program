@@ -1,0 +1,10 @@
+[
+  {
+    "id": "t-7c80",
+    "time": "2026-12-21T22:30:00Z",
+    "who": "user/letters",
+    "ip": "10.8.2.4",
+    "action": "PutObject",
+    "what": "letters/88122.pdf"
+  }
+]

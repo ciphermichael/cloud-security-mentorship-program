@@ -1,0 +1,22 @@
+{
+  "name": "health",
+  "status": "ok",
+  "indicators": [
+    {
+      "value": "203.0.113.190",
+      "valid_from": "2026-12-01T00:00:00+00:00",
+      "valid_until": "2027-01-01T00:00:00+00:00",
+      "confidence": 85,
+      "tlp": "AMBER+STRICT",
+      "about": "reads settings files of letter programs"
+    },
+    {
+      "value": "notice-example.org",
+      "valid_from": "2026-11-01T00:00:00+00:00",
+      "valid_until": "2027-02-01T00:00:00+00:00",
+      "confidence": 75,
+      "tlp": "GREEN",
+      "about": "copies of clinic pages"
+    }
+  ]
+}

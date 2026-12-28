@@ -1,0 +1,9 @@
+[
+  {"name": "root", "kind": "root", "guardrails": ["deny-leave-organisation"]},
+  {"name": "harbourline-main", "kind": "account", "parent": "root", "purpose": "management", "owner": "IT manager", "budget": 2000, "environment": "production", "workloads": ["booking"]},
+  {"name": "workloads", "kind": "group", "parent": "root", "guardrails": ["protect-logs"]},
+  {"name": "payments-prod", "kind": "account", "parent": "workloads", "purpose": "workload", "owner": "Payments team", "budget": 800, "environment": "production", "workloads": ["payments"]},
+  {"name": "shared-test", "kind": "account", "parent": "workloads", "purpose": "workload", "owner": "", "budget": 300, "environment": "non-production", "workloads": ["booking", "payments"]},
+  {"name": "security-tools", "kind": "account", "parent": "root", "purpose": "security", "owner": "Security team", "budget": 200},
+  {"name": "sandbox-1", "kind": "account", "parent": "workloads", "purpose": "sandbox", "owner": "Engineering", "budget": 0}
+]

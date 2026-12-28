@@ -1,0 +1,33 @@
+name: Something is wrong
+description: A lab, command, explanation or link does not work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Remove account IDs, ARNs, user names and credentials before posting.
+        Report vulnerabilities through the security policy instead.
+  - type: input
+    id: location
+    attributes:
+      label: Where is it?
+      placeholder: weeks/week-05-identity-and-access/lab-guide.md, part 2, step 1
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: Include the command and the full error.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system and tool versions

@@ -1,0 +1,174 @@
+{
+  "judge": [
+    {
+      "name": "known and valid",
+      "value": "203.0.113.77",
+      "when": "2026-12-17T02:02:11+00:00",
+      "feeds": [
+        "harbour",
+        "open"
+      ],
+      "verdict": "strong"
+    },
+    {
+      "name": "written with brackets",
+      "value": "203[.]0[.]113[.]77",
+      "when": "2026-12-17T02:02:11+00:00",
+      "feeds": [
+        "harbour",
+        "open"
+      ],
+      "verdict": "strong"
+    },
+    {
+      "name": "a name in capitals with a dot at the end",
+      "value": "Files.Tide-Example.NET.",
+      "when": "2026-12-17T02:02:11+00:00",
+      "feeds": [
+        "harbour",
+        "open"
+      ],
+      "verdict": "strong"
+    },
+    {
+      "name": "valid at the time of the event, but no longer today",
+      "value": "203.0.113.77",
+      "when": "2026-12-18T10:00:00+00:00",
+      "feeds": [
+        "open"
+      ],
+      "verdict": "strong"
+    },
+    {
+      "name": "too old at the time of the event",
+      "value": "198.51.100.23",
+      "when": "2026-12-17T04:31:18+00:00",
+      "feeds": [
+        "harbour",
+        "open"
+      ],
+      "verdict": "weak"
+    },
+    {
+      "name": "still valid when the event happened",
+      "value": "198.51.100.23",
+      "when": "2026-05-02T08:00:00+00:00",
+      "feeds": [
+        "harbour",
+        "open"
+      ],
+      "verdict": "strong"
+    },
+    {
+      "name": "not known yet at the time of the event",
+      "value": "198.51.100.200",
+      "when": "2026-12-17T02:02:11+00:00",
+      "feeds": [
+        "harbour",
+        "open"
+      ],
+      "verdict": "weak"
+    },
+    {
+      "name": "many customers behind one address",
+      "value": "192.0.2.80",
+      "when": "2026-12-17T02:02:11+00:00",
+      "feeds": [
+        "harbour",
+        "open"
+      ],
+      "verdict": "weak"
+    },
+    {
+      "name": "one reader is not enough",
+      "value": "198.51.100.150",
+      "when": "2026-12-17T02:02:11+00:00",
+      "feeds": [
+        "harbour",
+        "open"
+      ],
+      "verdict": "weak"
+    },
+    {
+      "name": "everybody answered, and nobody knows it",
+      "value": "192.0.2.10",
+      "when": "2026-12-17T02:02:11+00:00",
+      "feeds": [
+        "harbour",
+        "open"
+      ],
+      "verdict": "no match"
+    },
+    {
+      "name": "one feed did not answer",
+      "value": "192.0.2.10",
+      "when": "2026-12-17T02:02:11+00:00",
+      "feeds": [
+        "harbour",
+        "open",
+        "police"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "name": "known to one feed, and another did not answer",
+      "value": "203.0.113.77",
+      "when": "2026-12-17T02:02:11+00:00",
+      "feeds": [
+        "harbour",
+        "open",
+        "police"
+      ],
+      "verdict": "strong"
+    },
+    {
+      "name": "nobody was asked",
+      "value": "192.0.2.10",
+      "when": "2026-12-17T02:02:11+00:00",
+      "feeds": [],
+      "verdict": "unknown"
+    }
+  ],
+  "share": [
+    [
+      "TLP:RED",
+      "organisation",
+      false
+    ],
+    [
+      "TLP:AMBER+STRICT",
+      "organisation",
+      true
+    ],
+    [
+      "TLP:AMBER+STRICT",
+      "clients",
+      false
+    ],
+    [
+      "TLP:AMBER",
+      "clients",
+      true
+    ],
+    [
+      "TLP:GREEN",
+      "community",
+      true
+    ],
+    [
+      "TLP:GREEN",
+      "everyone",
+      false
+    ],
+    [
+      "TLP:CLEAR",
+      "everyone",
+      true
+    ],
+    [
+      "no label",
+      "clients",
+      false
+    ]
+  ]
+}

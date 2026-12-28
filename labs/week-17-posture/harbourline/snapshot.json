@@ -1,0 +1,18 @@
+[
+  {"source": "storage", "account": "booking", "region": "eu-west-2", "collected_at": "2026-12-27T06:00:00Z", "status": "ok", "items": [{"resource": "tickets", "public": false}, {"resource": "web-files", "public": true}]},
+  {"source": "storage", "account": "booking", "region": "eu-west-1", "collected_at": "2026-12-27T06:00:00Z", "status": "ok", "items": [{"resource": "copies", "public": false}]},
+  {"source": "storage", "account": "timetable", "region": "eu-west-2", "collected_at": "2026-12-27T06:00:00Z", "status": "ok", "items": [{"resource": "timetable", "public": false}]},
+  {"source": "storage", "account": "archive", "region": "eu-west-2", "collected_at": "2026-12-27T06:00:00Z", "status": "ok", "items": [{"resource": "old-bookings", "public": false}]},
+  {"source": "admins", "account": "booking", "region": null, "collected_at": "2026-12-27T06:00:00Z", "status": "ok", "items": [{"resource": "ann", "mfa": true}, {"resource": "bo", "mfa": true}]},
+  {"source": "admins", "account": "timetable", "region": null, "collected_at": "2026-12-27T06:00:00Z", "status": "ok", "items": [{"resource": "ann", "mfa": true}]},
+  {"source": "admins", "account": "archive", "region": null, "collected_at": "2026-12-27T06:00:00Z", "status": "AccessDenied", "items": []},
+  {"source": "trails", "account": "booking", "region": null, "collected_at": "2026-12-27T06:00:00Z", "status": "ok", "items": [{"resource": "main", "logging": true, "validation": true}]},
+  {"source": "trails", "account": "timetable", "region": null, "collected_at": "2026-12-27T06:00:00Z", "status": "ok", "items": [{"resource": "main", "logging": true}]},
+  {"source": "trails", "account": "archive", "region": null, "collected_at": "2026-12-27T06:00:00Z", "status": "ok", "items": [{"resource": "main", "logging": true, "validation": true}]},
+  {"source": "databases", "account": "booking", "region": "eu-west-2", "collected_at": "2026-12-27T06:00:00Z", "status": "ok", "items": [{"resource": "bookings", "encrypted": true}]},
+  {"source": "databases", "account": "timetable", "region": "eu-west-2", "collected_at": "2026-12-27T06:00:00Z", "status": "ok", "items": []},
+  {"source": "databases", "account": "archive", "region": "eu-west-2", "collected_at": "2026-09-02T06:00:00Z", "status": "ok", "items": [{"resource": "bookings-2019", "encrypted": true}]},
+  {"source": "keys", "account": "booking", "region": null, "collected_at": "2026-12-27T06:00:00Z", "status": "ok", "items": [{"resource": "release", "older_than_90_days": false}]},
+  {"source": "keys", "account": "timetable", "region": null, "collected_at": "2026-12-27T06:00:00Z", "status": "ok", "items": []},
+  {"source": "keys", "account": "archive", "region": null, "collected_at": "2026-12-27T06:00:00Z", "status": "ok", "items": []}
+]

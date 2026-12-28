@@ -1,0 +1,87 @@
+[
+  {
+    "name": "web server",
+    "path": "web.log",
+    "lives_for": "days"
+  },
+  {
+    "name": "jump host",
+    "path": "jump.log",
+    "lives_for": "days"
+  },
+  {
+    "name": "trail 01:00",
+    "path": "trail/2026-12-17T01.json",
+    "lives_for": "years"
+  },
+  {
+    "name": "trail 02:00",
+    "path": "trail/2026-12-17T02.json",
+    "lives_for": "years"
+  },
+  {
+    "name": "trail 03:00",
+    "path": "trail/2026-12-17T03.json",
+    "lives_for": "years"
+  },
+  {
+    "name": "trail 04:00",
+    "path": "trail/2026-12-17T04.json",
+    "lives_for": "years"
+  },
+  {
+    "name": "digest 01:00",
+    "path": "trail/digests/2026-12-17T01.json",
+    "lives_for": "years"
+  },
+  {
+    "name": "digest 02:00",
+    "path": "trail/digests/2026-12-17T02.json",
+    "lives_for": "years"
+  },
+  {
+    "name": "digest 03:00",
+    "path": "trail/digests/2026-12-17T03.json",
+    "lives_for": "years"
+  },
+  {
+    "name": "digest 04:00",
+    "path": "trail/digests/2026-12-17T04.json",
+    "lives_for": "years"
+  },
+  {
+    "name": "digest 05:00",
+    "path": "trail/digests/2026-12-17T05.json",
+    "lives_for": "years"
+  },
+  {
+    "name": "alarm system",
+    "path": "siem.jsonl",
+    "lives_for": "days"
+  },
+  {
+    "name": "runtime sensor",
+    "path": "runtime.jsonl",
+    "lives_for": "hours"
+  },
+  {
+    "name": "storage metrics",
+    "path": "metrics.csv",
+    "lives_for": "years"
+  },
+  {
+    "name": "clock comparison",
+    "path": "clocks.json",
+    "lives_for": "minutes"
+  },
+  {
+    "name": "connections",
+    "path": "connections.txt",
+    "lives_for": "minutes"
+  },
+  {
+    "name": "memory of booking-web",
+    "path": "memory.raw",
+    "lives_for": "minutes"
+  }
+]

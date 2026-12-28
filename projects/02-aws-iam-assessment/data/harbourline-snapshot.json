@@ -1,0 +1,452 @@
+{
+  "schema_version": "1.0",
+  "collected_at": "2026-12-01T09:00:00+00:00",
+  "account_id": "111122223333",
+  "sources": {
+    "account_summary": {
+      "ok": true,
+      "data": {
+        "AccountMFAEnabled": 1,
+        "AccountAccessKeysPresent": 0,
+        "AccountPasswordPresent": 1
+      }
+    },
+    "credential_report": {
+      "ok": true,
+      "data": {
+        "generated_at": "2026-12-01T09:00:00+00:00",
+        "rows": [
+          {
+            "user": "<root_account>",
+            "arn": "arn:aws:iam::111122223333:root",
+            "user_creation_time": "2024-06-14T09:00:00+00:00",
+            "password_enabled": "true",
+            "password_last_used": "2026-08-03T09:00:00+00:00",
+            "password_last_changed": "2024-09-22T09:00:00+00:00",
+            "mfa_active": "true",
+            "access_key_1_active": "false",
+            "access_key_1_last_rotated": "N/A",
+            "access_key_1_last_used_date": "N/A",
+            "access_key_2_active": "false",
+            "access_key_2_last_rotated": "N/A",
+            "access_key_2_last_used_date": "N/A"
+          },
+          {
+            "user": "alice.ops",
+            "arn": "arn:aws:iam::111122223333:user/alice.ops",
+            "user_creation_time": "2024-06-14T09:00:00+00:00",
+            "password_enabled": "true",
+            "password_last_used": "2026-11-30T09:00:00+00:00",
+            "password_last_changed": "2026-10-02T09:00:00+00:00",
+            "mfa_active": "true",
+            "access_key_1_active": "false",
+            "access_key_1_last_rotated": "N/A",
+            "access_key_1_last_used_date": "N/A",
+            "access_key_2_active": "false",
+            "access_key_2_last_rotated": "N/A",
+            "access_key_2_last_used_date": "N/A"
+          },
+          {
+            "user": "ben.dev",
+            "arn": "arn:aws:iam::111122223333:user/ben.dev",
+            "user_creation_time": "2024-06-14T09:00:00+00:00",
+            "password_enabled": "true",
+            "password_last_used": "2026-11-29T09:00:00+00:00",
+            "password_last_changed": "2026-02-04T09:00:00+00:00",
+            "mfa_active": "false",
+            "access_key_1_active": "true",
+            "access_key_1_last_rotated": "2025-10-15T09:00:00+00:00",
+            "access_key_1_last_used_date": "2026-11-28T09:00:00+00:00",
+            "access_key_2_active": "false",
+            "access_key_2_last_rotated": "N/A",
+            "access_key_2_last_used_date": "N/A"
+          },
+          {
+            "user": "ci-deploy",
+            "arn": "arn:aws:iam::111122223333:user/ci-deploy",
+            "user_creation_time": "2024-06-14T09:00:00+00:00",
+            "password_enabled": "false",
+            "password_last_used": "N/A",
+            "password_last_changed": "N/A",
+            "mfa_active": "false",
+            "access_key_1_active": "true",
+            "access_key_1_last_rotated": "2024-11-30T09:00:00+00:00",
+            "access_key_1_last_used_date": "2026-12-01T09:00:00+00:00",
+            "access_key_2_active": "false",
+            "access_key_2_last_rotated": "N/A",
+            "access_key_2_last_used_date": "N/A"
+          },
+          {
+            "user": "chidi.finance",
+            "arn": "arn:aws:iam::111122223333:user/chidi.finance",
+            "user_creation_time": "2024-06-14T09:00:00+00:00",
+            "password_enabled": "true",
+            "password_last_used": "2026-11-27T09:00:00+00:00",
+            "password_last_changed": "2026-10-22T09:00:00+00:00",
+            "mfa_active": "true",
+            "access_key_1_active": "false",
+            "access_key_1_last_rotated": "N/A",
+            "access_key_1_last_used_date": "N/A",
+            "access_key_2_active": "false",
+            "access_key_2_last_rotated": "N/A",
+            "access_key_2_last_used_date": "N/A"
+          },
+          {
+            "user": "dana.contractor",
+            "arn": "arn:aws:iam::111122223333:user/dana.contractor",
+            "user_creation_time": "2024-06-14T09:00:00+00:00",
+            "password_enabled": "true",
+            "password_last_used": "2026-05-12T09:00:00+00:00",
+            "password_last_changed": "2026-03-16T09:00:00+00:00",
+            "mfa_active": "true",
+            "access_key_1_active": "false",
+            "access_key_1_last_rotated": "N/A",
+            "access_key_1_last_used_date": "N/A",
+            "access_key_2_active": "false",
+            "access_key_2_last_rotated": "N/A",
+            "access_key_2_last_used_date": "N/A"
+          }
+        ]
+      }
+    },
+    "authorization_details": {
+      "ok": true,
+      "data": {
+        "UserDetailList": [
+          {
+            "UserName": "alice.ops",
+            "Path": "/",
+            "Arn": "arn:aws:iam::111122223333:user/alice.ops",
+            "GroupList": [
+              "platform-admins"
+            ],
+            "UserPolicyList": [],
+            "AttachedManagedPolicies": []
+          },
+          {
+            "UserName": "ben.dev",
+            "Path": "/",
+            "Arn": "arn:aws:iam::111122223333:user/ben.dev",
+            "GroupList": [
+              "developers"
+            ],
+            "UserPolicyList": [],
+            "AttachedManagedPolicies": []
+          },
+          {
+            "UserName": "ci-deploy",
+            "Path": "/",
+            "Arn": "arn:aws:iam::111122223333:user/ci-deploy",
+            "GroupList": [],
+            "UserPolicyList": [
+              {
+                "PolicyName": "deploy",
+                "PolicyDocument": {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "ec2:RunInstances",
+                        "iam:PassRole"
+                      ],
+                      "Resource": "*"
+                    }
+                  ]
+                }
+              }
+            ],
+            "AttachedManagedPolicies": []
+          },
+          {
+            "UserName": "chidi.finance",
+            "Path": "/",
+            "Arn": "arn:aws:iam::111122223333:user/chidi.finance",
+            "GroupList": [
+              "finance"
+            ],
+            "UserPolicyList": [],
+            "AttachedManagedPolicies": []
+          },
+          {
+            "UserName": "dana.contractor",
+            "Path": "/",
+            "Arn": "arn:aws:iam::111122223333:user/dana.contractor",
+            "GroupList": [
+              "developers"
+            ],
+            "UserPolicyList": [],
+            "AttachedManagedPolicies": []
+          }
+        ],
+        "GroupDetailList": [
+          {
+            "GroupName": "platform-admins",
+            "Path": "/",
+            "Arn": "arn:aws:iam::111122223333:group/platform-admins",
+            "GroupPolicyList": [],
+            "AttachedManagedPolicies": [
+              {
+                "PolicyName": "AdministratorAccess",
+                "PolicyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+              }
+            ]
+          },
+          {
+            "GroupName": "developers",
+            "Path": "/",
+            "Arn": "arn:aws:iam::111122223333:group/developers",
+            "GroupPolicyList": [],
+            "AttachedManagedPolicies": [
+              {
+                "PolicyName": "TeamSelfService",
+                "PolicyArn": "arn:aws:iam::111122223333:policy/TeamSelfService"
+              }
+            ]
+          },
+          {
+            "GroupName": "finance",
+            "Path": "/",
+            "Arn": "arn:aws:iam::111122223333:group/finance",
+            "GroupPolicyList": [],
+            "AttachedManagedPolicies": [
+              {
+                "PolicyName": "FinanceReportsRead",
+                "PolicyArn": "arn:aws:iam::111122223333:policy/FinanceReportsRead"
+              }
+            ]
+          }
+        ],
+        "RoleDetailList": [
+          {
+            "RoleName": "github-deploy",
+            "Path": "/",
+            "Arn": "arn:aws:iam::111122223333:role/github-deploy",
+            "AssumeRolePolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Principal": {
+                    "Federated": "arn:aws:iam::111122223333:oidc-provider/token.actions.githubusercontent.com"
+                  },
+                  "Action": "sts:AssumeRoleWithWebIdentity",
+                  "Condition": {
+                    "StringEquals": {
+                      "token.actions.githubusercontent.com:aud": "sts.amazonaws.com"
+                    },
+                    "StringLike": {
+                      "token.actions.githubusercontent.com:sub": "repo:*"
+                    }
+                  }
+                }
+              ]
+            },
+            "RolePolicyList": [],
+            "AttachedManagedPolicies": [
+              {
+                "PolicyName": "LegacyBatchAccess",
+                "PolicyArn": "arn:aws:iam::111122223333:policy/LegacyBatchAccess"
+              }
+            ]
+          },
+          {
+            "RoleName": "vendor-monitoring",
+            "Path": "/",
+            "Arn": "arn:aws:iam::111122223333:role/vendor-monitoring",
+            "AssumeRolePolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Principal": {
+                    "AWS": "arn:aws:iam::444455556666:root"
+                  },
+                  "Action": "sts:AssumeRole"
+                }
+              ]
+            },
+            "RolePolicyList": [
+              {
+                "PolicyName": "metrics",
+                "PolicyDocument": {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "cloudwatch:GetMetricData",
+                        "cloudwatch:ListMetrics"
+                      ],
+                      "Resource": "*"
+                    }
+                  ]
+                }
+              }
+            ],
+            "AttachedManagedPolicies": []
+          },
+          {
+            "RoleName": "booking-api",
+            "Path": "/",
+            "Arn": "arn:aws:iam::111122223333:role/booking-api",
+            "AssumeRolePolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Principal": {
+                    "Service": "ec2.amazonaws.com"
+                  },
+                  "Action": "sts:AssumeRole"
+                }
+              ]
+            },
+            "RolePolicyList": [],
+            "AttachedManagedPolicies": [
+              {
+                "PolicyName": "BookingDataAccess",
+                "PolicyArn": "arn:aws:iam::111122223333:policy/BookingDataAccess"
+              }
+            ]
+          },
+          {
+            "RoleName": "break-glass",
+            "Path": "/",
+            "Arn": "arn:aws:iam::111122223333:role/break-glass",
+            "AssumeRolePolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Principal": {
+                    "AWS": "arn:aws:iam::111122223333:root"
+                  },
+                  "Action": "sts:AssumeRole",
+                  "Condition": {
+                    "Bool": {
+                      "aws:MultiFactorAuthPresent": "true"
+                    }
+                  }
+                }
+              ]
+            },
+            "RolePolicyList": [],
+            "AttachedManagedPolicies": [
+              {
+                "PolicyName": "AdministratorAccess",
+                "PolicyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+              }
+            ]
+          }
+        ],
+        "Policies": [
+          {
+            "PolicyName": "LegacyBatchAccess",
+            "Arn": "arn:aws:iam::111122223333:policy/LegacyBatchAccess",
+            "DefaultVersionId": "v1",
+            "PolicyVersionList": [
+              {
+                "VersionId": "v1",
+                "IsDefaultVersion": true,
+                "Document": {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": "*",
+                      "Resource": "*"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "PolicyName": "TeamSelfService",
+            "Arn": "arn:aws:iam::111122223333:policy/TeamSelfService",
+            "DefaultVersionId": "v1",
+            "PolicyVersionList": [
+              {
+                "VersionId": "v1",
+                "IsDefaultVersion": true,
+                "Document": {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "iam:List*",
+                        "iam:Get*",
+                        "iam:AttachUserPolicy"
+                      ],
+                      "Resource": "*"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "PolicyName": "FinanceReportsRead",
+            "Arn": "arn:aws:iam::111122223333:policy/FinanceReportsRead",
+            "DefaultVersionId": "v1",
+            "PolicyVersionList": [
+              {
+                "VersionId": "v1",
+                "IsDefaultVersion": true,
+                "Document": {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "s3:GetObject"
+                      ],
+                      "Resource": "arn:aws:s3:::harbourline-finance-reports/*"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "PolicyName": "BookingDataAccess",
+            "Arn": "arn:aws:iam::111122223333:policy/BookingDataAccess",
+            "DefaultVersionId": "v1",
+            "PolicyVersionList": [
+              {
+                "VersionId": "v1",
+                "IsDefaultVersion": true,
+                "Document": {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "dynamodb:GetItem",
+                        "dynamodb:PutItem",
+                        "dynamodb:Query"
+                      ],
+                      "Resource": "arn:aws:dynamodb:eu-west-2:111122223333:table/bookings"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "access_analyzer": {
+    "eu-west-2": {
+      "ok": true,
+      "data": []
+    },
+    "us-east-1": {
+      "ok": false,
+      "error": "AccessDeniedException"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "SigninLogs": {
+    "TimeGenerated": "datetime",
+    "UserPrincipalName": "string",
+    "IPAddress": "string",
+    "Location": "string",
+    "ResultType": "string",
+    "AppDisplayName": "string",
+    "AuthenticationRequirement": "string"
+  },
+  "AADServicePrincipalSignInLogs": {
+    "TimeGenerated": "datetime",
+    "ServicePrincipalName": "string",
+    "AppId": "string",
+    "IPAddress": "string",
+    "ResultType": "string",
+    "ResourceDisplayName": "string"
+  },
+  "AuditLogs": {
+    "TimeGenerated": "datetime",
+    "OperationName": "string",
+    "Result": "string",
+    "InitiatedBy": "dynamic",
+    "TargetResources": "dynamic"
+  },
+  "OfficeActivity": {
+    "TimeGenerated": "datetime",
+    "Operation": "string",
+    "UserId": "string",
+    "ClientIP": "string",
+    "Parameters": "string",
+    "ResultStatus": "string"
+  },
+  "AWSCloudTrail": {
+    "TimeGenerated": "datetime",
+    "EventName": "string",
+    "EventSource": "string",
+    "UserIdentityType": "string",
+    "UserIdentityUserName": "string",
+    "UserIdentityArn": "string",
+    "SessionIssuerUserName": "string",
+    "SourceIpAddress": "string",
+    "AWSRegion": "string",
+    "RequestParameters": "string",
+    "ErrorCode": "string",
+    "VpcEndpointId": "string"
+  }
+}

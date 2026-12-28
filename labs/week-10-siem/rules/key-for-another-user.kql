@@ -1,0 +1,4 @@
+// Somebody creates an access key.
+AWSCloudTrail
+| where EventName == "CreateAccessKey"
+| project TimeGenerated, UserIdentityUserName, SourceIpAddress, RequestParameters

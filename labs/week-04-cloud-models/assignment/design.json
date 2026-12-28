@@ -1,0 +1,7 @@
+[
+  {"name": "root", "kind": "root", "guardrails": []},
+  {"name": "larkfield", "kind": "account", "parent": "root", "purpose": "management", "owner": "Office manager", "budget": 3000, "environment": "production", "workloads": ["appointments", "patient-records", "website"]},
+  {"name": "projects", "kind": "group", "parent": "root", "guardrails": ["approved-regions"]},
+  {"name": "test", "kind": "account", "parent": "projects", "purpose": "workload", "owner": "", "budget": 400, "environment": "non-production", "workloads": ["appointments", "patient-records", "website"]},
+  {"name": "research", "kind": "account", "parent": "root", "purpose": "sandbox", "owner": "Research lead", "budget": 0}
+]

@@ -1,0 +1,8 @@
+{
+  "description": "An account that nobody used for two weeks signs in",
+  "technique": "T1078.004",
+  "severity": "Medium",
+  "every": "1h",
+  "lookback": "7d",
+  "entity": "UserPrincipalName"
+}

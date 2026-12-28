@@ -1,0 +1,14 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+  - package-ecosystem: terraform
+    directory: /labs/week-05-iam/terraform
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7

@@ -1,0 +1,41 @@
+{
+  "company_vpn": [
+    "192.0.2.40"
+  ],
+  "shared_screens": [
+    "screen-reception"
+  ],
+  "release_accounts": [
+    "release-pipeline"
+  ],
+  "cities": {
+    "Oban": [
+      56.42,
+      -5.47
+    ],
+    "Glasgow": [
+      55.86,
+      -4.25
+    ],
+    "Leeds": [
+      53.8,
+      -1.55
+    ],
+    "Bergen": [
+      60.39,
+      5.32
+    ],
+    "Lagos": [
+      6.52,
+      3.38
+    ],
+    "Toronto": [
+      43.65,
+      -79.38
+    ],
+    "Lisbon": [
+      38.72,
+      -9.14
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "kind": "users",
+  "excluded": "break-glass",
+  "request": {
+    "incident": "INC-22",
+    "requested_by": "you",
+    "now": "2026-12-15T08:30:00Z",
+    "user": "contractor",
+    "scope": {"accounts": ["777788889999"], "protected_tag": "DoNotDisable"},
+    "approval": {
+      "approver": "director",
+      "incident": "INC-22",
+      "user": "contractor",
+      "expires": "2026-12-15T09:30:00Z"
+    }
+  },
+  "state": {
+    "account": "777788889999",
+    "users": {
+      "contractor": {
+        "access_keys": {"KEY-CURRENT": "Active", "KEY-OLD": "Inactive"},
+        "inline_policies": {
+          "work": {
+            "Version": "2012-10-17",
+            "Statement": [{"Effect": "Allow", "Action": "s3:ListBucket", "Resource": "arn:aws:s3:::larkfield-website"}]
+          }
+        },
+        "tags": {"Company": "Example Contractor Ltd"}
+      },
+      "records-sync": {
+        "access_keys": {"KEY-SYNC": "Active"},
+        "inline_policies": {},
+        "tags": {}
+      },
+      "break-glass": {
+        "access_keys": {"KEY-GLASS": "Active"},
+        "inline_policies": {},
+        "tags": {"DoNotDisable": "The last way in. Call the director."}
+      }
+    },
+    "instances": {},
+    "volumes": {},
+    "snapshots": {}
+  }
+}

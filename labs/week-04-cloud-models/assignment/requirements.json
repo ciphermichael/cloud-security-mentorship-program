@@ -1,0 +1,43 @@
+{
+  "company": "Larkfield Clinics, a fictional group of health clinics",
+  "workloads": {
+    "appointments": {
+      "environments": [
+        "production",
+        "non-production"
+      ]
+    },
+    "patient-records": {
+      "environments": [
+        "production",
+        "non-production"
+      ],
+      "isolated": true
+    },
+    "website": {
+      "environments": [
+        "production",
+        "non-production"
+      ]
+    }
+  },
+  "guardrails": {
+    "all": [
+      "deny-leave-organisation",
+      "protect-logs"
+    ],
+    "production": [
+      "approved-regions",
+      "deny-public-storage"
+    ],
+    "non-production": [
+      "approved-regions",
+      "deny-public-storage"
+    ],
+    "sandbox": [
+      "deny-network-links",
+      "deny-public-storage"
+    ]
+  },
+  "max_group_depth": 2
+}

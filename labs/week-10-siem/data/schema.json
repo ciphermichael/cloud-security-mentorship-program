@@ -1,0 +1,25 @@
+{
+  "SigninLogs": {
+    "TimeGenerated": "datetime",
+    "UserPrincipalName": "string",
+    "IPAddress": "string",
+    "Location": "string",
+    "ResultType": "string",
+    "AppDisplayName": "string",
+    "AuthenticationRequirement": "string"
+  },
+  "AWSCloudTrail": {
+    "TimeGenerated": "datetime",
+    "EventName": "string",
+    "EventSource": "string",
+    "UserIdentityType": "string",
+    "UserIdentityUserName": "string",
+    "UserIdentityArn": "string",
+    "SessionIssuerUserName": "string",
+    "SourceIpAddress": "string",
+    "AWSRegion": "string",
+    "RequestParameters": "string",
+    "ErrorCode": "string",
+    "VpcEndpointId": "string"
+  }
+}

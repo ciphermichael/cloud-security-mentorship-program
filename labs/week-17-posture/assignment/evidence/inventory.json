@@ -1,0 +1,10 @@
+{
+  "cloud_accounts": ["clinic-portal", "clinic-archive", "clinic-research"],
+  "systems": [
+    {"name": "portal", "owner": "p.osei", "personal_data": true},
+    {"name": "archive", "owner": "p.osei", "personal_data": true},
+    {"name": "laboratory", "owner": "s.lind", "personal_data": true},
+    {"name": "rota", "owner": "m.eide", "personal_data": true},
+    {"name": "website", "owner": "m.eide", "personal_data": false}
+  ]
+}

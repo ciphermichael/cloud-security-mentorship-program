@@ -4,6 +4,7 @@ __pycache__/
 *.egg-info/
 .env
 .venv/
+.venv-scanners/
 venv/
 dist/
 build/
@@ -20,12 +21,17 @@ credentials
 *.tfstate.backup
 *.tfvars
 !example.tfvars
+!/labs/week-16-kubernetes/**/production.tfvars
 
 # Reports
-reports/*.html
-reports/*.json
-reports/*.md
 sample_output/*.html
+
+# Assessment output. Snapshots describe an account's weaknesses.
+snapshots/
+reports/
+
+# Reference solutions live in a private repository
+/.private/
 
 # IDE
 .vscode/
@@ -35,3 +41,36 @@ sample_output/*.html
 # OS
 .DS_Store
 Thumbs.db
+
+# Files that the labs create
+labs/week-01-linux/practice/
+labs/week-01-linux/ferry-notes/
+labs/week-02-networking/certs/
+labs/week-02-networking/capture.pcap
+labs/week-02-networking/*.log
+/my-work/
+labs/week-06-segmentation/waf_summary.py
+*.tfplan
+labs/week-07-data-protection/rotate.py
+labs/week-08-terraform-baseline/log-archive/tests/name.tftest.hcl
+node_modules/
+/labs/week-09-monitoring/triage.csv
+/labs/week-1[01]-*/queries/
+/labs/week-12-incident-response/respond.py
+/labs/week-12-incident-response/contain.py
+/labs/week-14-scanning/*.json
+!/labs/week-14-scanning/advisories.json
+/labs/week-14-scanning/practice/
+/labs/week-15-dast-and-images/cosign.*
+/labs/week-15-dast-and-images/signing.json
+/labs/week-15-dast-and-images/server.log
+/labs/week-16-kubernetes/kubeconfig
+/labs/week-16-kubernetes/plan.json
+/labs/week-16-kubernetes/scan.txt
+/labs/week-16-kubernetes/*.log
+/labs/week-16-kubernetes/my-policy/
+/labs/week-17-posture/my-pack/
+/labs/week-18-zero-trust/my-*
+/labs/week-19-threat-model/my-*
+/labs/week-20-forensics/my-*
+/labs/week-20-forensics/*.log

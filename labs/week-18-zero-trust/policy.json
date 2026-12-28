@@ -1,0 +1,13 @@
+{
+  "device_check_hours": 24,
+  "resources": {
+    "timetable": {
+      "actions": {"read": ["crew", "office"], "write": ["office"]},
+      "mfa": "any", "managed_device": false, "session_minutes": 480, "highest_risk": "medium"
+    },
+    "customer-data": {
+      "actions": {"read": ["office"], "export": ["data-officer"]},
+      "mfa": "passkey", "managed_device": true, "session_minutes": 60, "highest_risk": "low"
+    }
+  }
+}

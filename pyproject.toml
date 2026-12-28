@@ -1,0 +1,37 @@
+# Tool settings for the whole repository. Each package has its own pyproject.toml.
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = [
+    "legacy",
+    # Faulty on purpose. Learners find and repair these.
+    "labs/week-14-scanning/app",
+    "labs/week-14-scanning/rules",
+    "labs/week-14-scanning/assignment",
+]
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "N", "PT", "RUF", "S", "SIM", "UP"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["academy_common", "iam_assessment"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/*" = ["S101", "S105"]
+"scripts/*" = ["S603", "S607"]
+# These run the learner's own script.
+"labs/week-13-pipeline/*/tests/*" = ["PT009", "PT027"]
+"labs/week-01-linux/check_audit.py" = ["S603", "S607"]
+"labs/week-03-python/assignment/acceptance.py" = ["S603"]
+
+[tool.pytest.ini_options]
+testpaths = ["shared/python/tests", "projects", "labs", "scripts"]
+# The repositories in week 13 have their own tests, for their own pipelines.
+addopts = "--import-mode=importlib --strict-markers --ignore-glob=*/week-13-pipeline/*"
+
+[tool.pymarkdown]
+# Rego is written with tabs.
+plugins.md010.code_blocks = false
+plugins.md013.enabled = false
+plugins.md024.siblings_only = true
+plugins.md033.allowed_elements = "details,summary,!--"

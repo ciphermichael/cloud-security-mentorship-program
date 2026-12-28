@@ -1,0 +1,6 @@
+user,key_id,status,created,last_used,note
+amir,AKIAEXAMPLEAMIR00001,Active,2026-10-20,2026-11-29,laptop
+booking-app,AKIAEXAMPLEBOOK00002,Active,2025-03-02,2026-11-30,password is Not-A-Real-Password
+carlos,AKIAEXAMPLECARL00003,Active,2026-10-01,never,created for a test
+dana,AKIAEXAMPLEDANA00004,Inactive,2024-01-15,2024-06-01,left the company
+reports,AKIAEXAMPLEREPO00005,Active,unknown,2026-11-30,imported from the old system

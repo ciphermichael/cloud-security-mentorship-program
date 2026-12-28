@@ -1,0 +1,23 @@
+{
+  "arn:aws:iam::111122223333:role/booking-api": [
+    "s3:GetObject",
+    "s3:PutObject",
+    "kms:Decrypt",
+    "kms:GenerateDataKey"
+  ],
+  "arn:aws:iam::111122223333:role/reporting": [
+    "s3:*"
+  ],
+  "arn:aws:iam::111122223333:role/key-admin": [
+    "kms:*",
+    "s3:GetObject"
+  ],
+  "arn:aws:iam::444455556666:role/ferry-partner": [
+    "s3:*",
+    "kms:Decrypt"
+  ],
+  "arn:aws:iam::777788889999:role/unknown": [
+    "s3:*",
+    "kms:*"
+  ]
+}

@@ -1,0 +1,29 @@
+framework,id,text
+security_hub,CloudTrail.1,A trail for all regions records management events
+security_hub,CloudTrail.4,Log file validation is enabled
+security_hub,EC2.6,Flow logs are enabled in every network
+security_hub,IAM.3,Access keys are rotated every 90 days or less
+security_hub,IAM.5,MFA is enabled for every user with a console password
+security_hub,KMS.4,Key rotation is enabled
+security_hub,RDS.3,Database instances are encrypted at rest
+security_hub,S3.8,Buckets block public access
+iso_27001_2022,A.5.17,Authentication information
+iso_27001_2022,A.5.29,Information security during disruption
+iso_27001_2022,A.8.3,Information access restriction
+iso_27001_2022,A.8.5,Secure authentication
+iso_27001_2022,A.8.13,Information backup
+iso_27001_2022,A.8.15,Logging
+iso_27001_2022,A.8.24,Use of cryptography
+nist_csf_2_0,PR.AA-01,Identities and credentials are managed
+nist_csf_2_0,PR.AA-03,"Users, services and hardware are authenticated"
+nist_csf_2_0,PR.AA-05,Access permissions are defined and enforced with least privilege
+nist_csf_2_0,PR.DS-01,Data at rest is protected
+nist_csf_2_0,PR.DS-02,Data in transit is protected
+nist_csf_2_0,PR.PS-04,Log records are generated and made available
+nist_csf_2_0,RC.RP-03,Backups are checked before they are used for a restore
+pci_dss_4_0_1,3.5,Stored card numbers are unreadable
+pci_dss_4_0_1,4.2,Card numbers are protected with strong cryptography during transmission
+pci_dss_4_0_1,7.2,Access is defined and assigned by need
+pci_dss_4_0_1,8.4,MFA secures access to the systems with card data
+pci_dss_4_0_1,8.6,Accounts of systems and applications and their secrets are managed
+pci_dss_4_0_1,10.2,Audit logs are recorded

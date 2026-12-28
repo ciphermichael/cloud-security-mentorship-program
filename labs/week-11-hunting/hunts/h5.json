@@ -1,0 +1,11 @@
+{
+  "id": "H5",
+  "question": "Did any identity except booking-api read ticket files?",
+  "technique": "",
+  "from": "2026-12-01",
+  "to": "2026-12-14",
+  "sources": [],
+  "query": "h5.kql",
+  "result": "",
+  "notes": ""
+}

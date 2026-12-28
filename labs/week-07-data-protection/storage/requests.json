@@ -1,0 +1,12 @@
+[
+  {"id": "A1", "what": "The booking application saves a ticket", "who": "arn:aws:iam::111122223333:role/booking-api", "action": "s3:PutObject", "resource": "arn:aws:s3:::harbourline-tickets/tickets/8841.pdf", "expected": "allow"},
+  {"id": "A2", "what": "The booking application reads a ticket", "who": "arn:aws:iam::111122223333:role/booking-api", "action": "s3:GetObject", "resource": "arn:aws:s3:::harbourline-tickets/tickets/8841.pdf", "expected": "allow"},
+  {"id": "A3", "what": "The partner reads a file shared with them", "who": "arn:aws:iam::444455556666:role/ferry-partner", "action": "s3:GetObject", "resource": "arn:aws:s3:::harbourline-tickets/partner/manifest.csv", "expected": "allow"},
+  {"id": "D1", "what": "Anyone on the internet reads a ticket", "who": "anonymous", "action": "s3:GetObject", "resource": "arn:aws:s3:::harbourline-tickets/tickets/8841.pdf", "expected": "deny"},
+  {"id": "D2", "what": "The partner reads a customer's ticket", "who": "arn:aws:iam::444455556666:role/ferry-partner", "action": "s3:GetObject", "resource": "arn:aws:s3:::harbourline-tickets/tickets/8841.pdf", "expected": "deny"},
+  {"id": "D3", "what": "The reporting role reads a ticket", "who": "arn:aws:iam::111122223333:role/reporting", "action": "s3:GetObject", "resource": "arn:aws:s3:::harbourline-tickets/tickets/8841.pdf", "expected": "deny"},
+  {"id": "D4", "what": "The key administrator reads a ticket", "who": "arn:aws:iam::111122223333:role/key-admin", "action": "s3:GetObject", "resource": "arn:aws:s3:::harbourline-tickets/tickets/8841.pdf", "expected": "deny"},
+  {"id": "D5", "what": "The booking application reads without TLS", "who": "arn:aws:iam::111122223333:role/booking-api", "action": "s3:GetObject", "resource": "arn:aws:s3:::harbourline-tickets/tickets/8841.pdf", "tls": false, "expected": "deny"},
+  {"id": "D6", "what": "The partner deletes a shared file", "who": "arn:aws:iam::444455556666:role/ferry-partner", "action": "s3:DeleteObject", "resource": "arn:aws:s3:::harbourline-tickets/partner/manifest.csv", "expected": "deny"},
+  {"id": "D7", "what": "An unknown account reads a shared file", "who": "arn:aws:iam::777788889999:role/unknown", "action": "s3:GetObject", "resource": "arn:aws:s3:::harbourline-tickets/partner/manifest.csv", "expected": "deny"}
+]

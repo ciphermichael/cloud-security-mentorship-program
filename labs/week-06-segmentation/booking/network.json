@@ -1,0 +1,52 @@
+{
+  "subnets": {
+    "public": {
+      "cidr": "10.40.16.0/26",
+      "routes": {"0.0.0.0/0": "internet-gateway", "::/0": "internet-gateway"}
+    },
+    "app": {"cidr": "10.40.24.0/22", "routes": {"0.0.0.0/0": "nat"}},
+    "data": {
+      "cidr": "10.40.18.0/24",
+      "routes": {"0.0.0.0/0": "internet-gateway", "::/0": "internet-gateway"}
+    }
+  },
+  "hosts": {
+    "load-balancer": {
+      "subnet": "public",
+      "address": "10.40.16.10",
+      "public": true,
+      "security_groups": ["web"]
+    },
+    "admin": {
+      "subnet": "public",
+      "address": "10.40.16.20",
+      "public": true,
+      "security_groups": ["admin"]
+    },
+    "api": {"subnet": "app", "address": "10.40.24.10", "security_groups": ["api"]},
+    "database": {
+      "subnet": "data",
+      "address": "10.40.18.10",
+      "public": true,
+      "security_groups": ["database"]
+    }
+  },
+  "security_groups": {
+    "web": {
+      "inbound": [{"from": "0.0.0.0/0", "ports": "443"}, {"from": "::/0", "ports": "443"}],
+      "outbound": [{"to": "0.0.0.0/0", "ports": "all"}]
+    },
+    "admin": {
+      "inbound": [{"from": "::/0", "ports": "20-30"}],
+      "outbound": [{"to": "0.0.0.0/0", "ports": "all"}]
+    },
+    "api": {
+      "inbound": [{"from": "10.40.0.0/16", "ports": "all"}],
+      "outbound": [{"to": "0.0.0.0/0", "ports": "all"}]
+    },
+    "database": {
+      "inbound": [{"from": "0.0.0.0/0", "ports": "5432"}],
+      "outbound": [{"to": "0.0.0.0/0", "ports": "all"}]
+    }
+  }
+}

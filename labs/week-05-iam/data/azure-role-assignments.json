@@ -1,0 +1,56 @@
+[
+  {
+    "principalName": "sam@harbourline.example",
+    "principalType": "User",
+    "roleDefinitionName": "Owner",
+    "scope": "/subscriptions/00000000-0000-0000-0000-000000000001"
+  },
+  {
+    "principalName": "alex@harbourline.example",
+    "principalType": "User",
+    "roleDefinitionName": "Owner",
+    "scope": "/subscriptions/00000000-0000-0000-0000-000000000001"
+  },
+  {
+    "principalName": "platform-admins",
+    "principalType": "Group",
+    "roleDefinitionName": "Owner",
+    "scope": "/subscriptions/00000000-0000-0000-0000-000000000001"
+  },
+  {
+    "principalName": "priya@harbourline.example",
+    "principalType": "User",
+    "roleDefinitionName": "Owner",
+    "scope": "/subscriptions/00000000-0000-0000-0000-000000000001"
+  },
+  {
+    "principalName": "contractor_outlook.com#EXT#@harbourline.example",
+    "principalType": "User",
+    "roleDefinitionName": "User Access Administrator",
+    "scope": "/subscriptions/00000000-0000-0000-0000-000000000001"
+  },
+  {
+    "principalName": "deploy-pipeline",
+    "principalType": "ServicePrincipal",
+    "roleDefinitionName": "Contributor",
+    "scope": "/subscriptions/00000000-0000-0000-0000-000000000001"
+  },
+  {
+    "principalName": "web-team",
+    "principalType": "Group",
+    "roleDefinitionName": "Website Contributor",
+    "scope": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-booking-prod"
+  },
+  {
+    "principalName": "deploy-pipeline",
+    "principalType": "ServicePrincipal",
+    "roleDefinitionName": "Storage Blob Data Contributor",
+    "scope": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-booking-prod/providers/Microsoft.Storage/storageAccounts/stharbourline"
+  },
+  {
+    "principalName": "auditors",
+    "principalType": "Group",
+    "roleDefinitionName": "Reader",
+    "scope": "/subscriptions/00000000-0000-0000-0000-000000000001"
+  }
+]

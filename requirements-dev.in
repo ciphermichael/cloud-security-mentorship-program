@@ -1,0 +1,12 @@
+# Tools and runtime dependencies used by CI.
+# Regenerate requirements-dev.lock with the command in CONTRIBUTING.md.
+bandit
+boto3>=1.40,<2
+editables
+hatchling==1.27.0
+moto[iam,sts]>=5,<6
+pip-audit
+pymarkdownlnt
+pytest
+ruff
+yamllint

@@ -1,0 +1,43 @@
+{
+  "version": 3,
+  "etag": "BwXexample=",
+  "bindings": [
+    {
+      "role": "roles/owner",
+      "members": [
+        "user:sam@harbourline.example"
+      ]
+    },
+    {
+      "role": "roles/editor",
+      "members": [
+        "serviceAccount:123456789012-compute@developer.gserviceaccount.com",
+        "group:developers@harbourline.example"
+      ]
+    },
+    {
+      "role": "roles/iam.serviceAccountTokenCreator",
+      "members": [
+        "group:developers@harbourline.example"
+      ]
+    },
+    {
+      "role": "roles/storage.objectViewer",
+      "members": [
+        "allUsers"
+      ]
+    },
+    {
+      "role": "roles/logging.viewer",
+      "members": [
+        "group:auditors@harbourline.example"
+      ]
+    },
+    {
+      "role": "roles/cloudsql.client",
+      "members": [
+        "serviceAccount:booking-api@harbourline-prod.iam.gserviceaccount.com"
+      ]
+    }
+  ]
+}

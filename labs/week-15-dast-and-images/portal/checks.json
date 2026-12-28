@@ -1,0 +1,16 @@
+[
+  {"name": "patients can search for a doctor", "path": "/find?doctor=Adams", "contains": ["Adams"]},
+  {"name": "a quotation mark cannot leave the field", "path": "/find?doctor=x%22%20onfocus=%22alert(1)", "lacks": ["x\" onfocus"]},
+  {"name": "Mara reads her own letter", "path": "/letter?id=501", "send": {"Cookie": "session=session-of-mara"}, "contains": ["12 January"]},
+  {"name": "Mara cannot read the letter of Noel", "path": "/letter?id=502", "send": {"Cookie": "session=session-of-mara"}, "status": [403, 404], "lacks": ["results"]},
+  {"name": "reception can read letters", "path": "/letter?id=502", "send": {"Cookie": "session=session-of-desk"}, "contains": ["results"]},
+  {"name": "strangers must sign in", "path": "/letter?id=501", "status": [401], "lacks": ["January"]},
+  {"name": "a wrong number gives a calm answer", "path": "/letter?id=9", "send": {"Cookie": "session=session-of-mara"}, "status": [400, 403, 404], "lacks": ["Traceback"]},
+  {"name": "sign-in leads back to our pages", "path": "/login?next=/patients", "status": [302], "headers": {"Location": "/patients"}},
+  {"name": "sign-in does not lead to other sites", "path": "/login?next=//outside.example/", "status": [302, 400], "headers_lack": {"Location": "outside.example"}},
+  {"name": "reception sees the list of patients", "path": "/patients", "send": {"Cookie": "session=session-of-desk"}, "contains": ["mara"]},
+  {"name": "nobody becomes staff with a header", "path": "/patients", "send": {"X-Role": "staff"}, "status": [401, 403], "lacks": ["mara"]},
+  {"name": "other sites cannot read our answers", "path": "/", "send": {"Origin": "http://outside.example"}, "headers_lack": {"Access-Control-Allow-Origin": "outside.example"}},
+  {"name": "pages limit what the browser may load", "path": "/", "headers": {"Content-Security-Policy": "default-src", "X-Content-Type-Options": "nosniff"}},
+  {"name": "letters are not stored in a cache", "path": "/letter?id=501", "send": {"Cookie": "session=session-of-mara"}, "headers": {"Cache-Control": "no-store"}}
+]

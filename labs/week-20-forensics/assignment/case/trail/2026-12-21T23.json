@@ -1,0 +1,26 @@
+[
+  {
+    "id": "t-21e4",
+    "time": "2026-12-21T23:05:41Z",
+    "who": "user/scanner",
+    "ip": "198.51.100.71",
+    "action": "GetObject",
+    "what": "scans/index.csv"
+  },
+  {
+    "id": "t-563b",
+    "time": "2026-12-21T23:19:30Z",
+    "who": "user/letters",
+    "ip": "203.0.113.190",
+    "action": "GetObject",
+    "what": "letters/88065.pdf: denied"
+  },
+  {
+    "id": "t-d34b",
+    "time": "2026-12-21T23:40:12Z",
+    "who": "user/scanner",
+    "ip": "198.51.100.71",
+    "action": "GetObject",
+    "what": "scans/2026-12.zip"
+  }
+]

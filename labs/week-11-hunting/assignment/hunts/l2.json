@@ -1,0 +1,11 @@
+{
+  "id": "L2",
+  "question": "Did anyone receive a powerful role in a suspicious way?",
+  "technique": "",
+  "from": "2026-12-01",
+  "to": "2026-12-14",
+  "sources": [],
+  "query": "l2.kql",
+  "result": "",
+  "notes": ""
+}

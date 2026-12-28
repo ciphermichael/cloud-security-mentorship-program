@@ -1,0 +1,35 @@
+{
+  "kind": "instances",
+  "excluded": "i-0payments",
+  "request": {
+    "incident": "INC-15",
+    "requested_by": "you",
+    "now": "2026-12-15T10:30:00Z",
+    "instance": "i-0prod",
+    "scope": {"accounts": ["111122223333"], "protected_tag": "DoNotIsolate"},
+    "approval": {
+      "approver": "ana",
+      "incident": "INC-15",
+      "instance": "i-0prod",
+      "expires": "2026-12-15T11:30:00Z"
+    }
+  },
+  "state": {
+    "account": "111122223333",
+    "instances": {
+      "i-0prod": {
+        "security_groups": ["sg-booking-api", "sg-monitoring"],
+        "volumes": ["vol-0root", "vol-0data"],
+        "tags": {"Name": "booking-api"}
+      },
+      "i-0payments": {
+        "security_groups": ["sg-payments"],
+        "volumes": ["vol-0pay"],
+        "tags": {"Name": "payments", "DoNotIsolate": "Card payments stop. Call Jo first."}
+      }
+    },
+    "volumes": {"vol-0root": {"tags": {}}, "vol-0data": {"tags": {}}, "vol-0pay": {"tags": {}}},
+    "snapshots": {},
+    "users": {}
+  }
+}

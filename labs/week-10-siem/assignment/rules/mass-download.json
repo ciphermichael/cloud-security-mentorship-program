@@ -1,0 +1,8 @@
+{
+  "description": "One identity reads many different patient files",
+  "technique": "T1530",
+  "severity": "High",
+  "every": "1h",
+  "lookback": "1h",
+  "entity": "UserIdentityArn"
+}

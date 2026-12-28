@@ -1,0 +1,6 @@
+// New secrets for applications, except those made from the office.
+AuditLogs
+| where OperationName == "Add service principal credentials" and Result == "success"
+| extend Who = tostring(InitiatedBy.user.userPrincipalName), Address = tostring(InitiatedBy.user.ipAddress)
+| where Address != "203.0.113.20"
+| project TimeGenerated, Who, Address, Application = tostring(TargetResources[0].displayName)

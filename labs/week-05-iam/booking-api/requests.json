@@ -1,0 +1,65 @@
+[
+  {
+    "id": "R1",
+    "need": "read one booking",
+    "action": "dynamodb:GetItem",
+    "resource": "arn:aws:dynamodb:eu-west-2:111122223333:table/bookings",
+    "expected": "Allow"
+  },
+  {
+    "id": "R2",
+    "need": "save a booking",
+    "action": "dynamodb:PutItem",
+    "resource": "arn:aws:dynamodb:eu-west-2:111122223333:table/bookings",
+    "expected": "Allow"
+  },
+  {
+    "id": "R3",
+    "need": "find bookings by date",
+    "action": "dynamodb:Query",
+    "resource": "arn:aws:dynamodb:eu-west-2:111122223333:table/bookings/index/by-date",
+    "expected": "Allow"
+  },
+  {
+    "id": "R4",
+    "need": "read a ticket template",
+    "action": "s3:GetObject",
+    "resource": "arn:aws:s3:::harbourline-tickets/templates/ferry.html",
+    "expected": "Allow"
+  },
+  {
+    "id": "R5",
+    "need": "must not delete the table",
+    "action": "dynamodb:DeleteTable",
+    "resource": "arn:aws:dynamodb:eu-west-2:111122223333:table/bookings",
+    "expected": "Deny"
+  },
+  {
+    "id": "R6",
+    "need": "must not read every booking at once",
+    "action": "dynamodb:Scan",
+    "resource": "arn:aws:dynamodb:eu-west-2:111122223333:table/bookings",
+    "expected": "Deny"
+  },
+  {
+    "id": "R7",
+    "need": "must not read another team's table",
+    "action": "dynamodb:GetItem",
+    "resource": "arn:aws:dynamodb:eu-west-2:111122223333:table/payroll",
+    "expected": "Deny"
+  },
+  {
+    "id": "R8",
+    "need": "must not read finance reports",
+    "action": "s3:GetObject",
+    "resource": "arn:aws:s3:::harbourline-finance-reports/2026/q3.csv",
+    "expected": "Deny"
+  },
+  {
+    "id": "R9",
+    "need": "must not change ticket templates",
+    "action": "s3:PutObject",
+    "resource": "arn:aws:s3:::harbourline-tickets/templates/ferry.html",
+    "expected": "Deny"
+  }
+]

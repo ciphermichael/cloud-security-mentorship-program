@@ -1,0 +1,34 @@
+{
+  "company": "Harbourline, a fictional ferry company",
+  "workloads": {
+    "booking": {
+      "environments": [
+        "production",
+        "non-production"
+      ]
+    },
+    "payments": {
+      "environments": [
+        "production",
+        "non-production"
+      ],
+      "isolated": true
+    }
+  },
+  "guardrails": {
+    "all": [
+      "deny-leave-organisation",
+      "protect-logs"
+    ],
+    "production": [
+      "approved-regions"
+    ],
+    "non-production": [
+      "approved-regions"
+    ],
+    "sandbox": [
+      "deny-network-links"
+    ]
+  },
+  "max_group_depth": 2
+}

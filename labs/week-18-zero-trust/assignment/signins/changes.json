@@ -1,0 +1,4 @@
+[
+  {"id": "c01", "time": "2026-12-21T13:44:00Z", "user": "hall.supplier", "change": "new credential", "target": "app: letter-export"},
+  {"id": "c02", "time": "2026-12-22T03:00:00Z", "user": "release-pipeline", "change": "new credential", "target": "app: portal"}
+]
