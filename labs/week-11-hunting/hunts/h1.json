@@ -1,0 +1,15 @@
+{
+  "id": "H1",
+  "question": "Did somebody outside the office give an application a new secret, so that they could come back?",
+  "technique": "T1098.001",
+  "from": "2026-12-01",
+  "to": "2026-12-14",
+  "sources": [
+    {
+      "table": "AuditLogs"
+    }
+  ],
+  "query": "h1.kql",
+  "result": "found",
+  "notes": "Erin's account added a secret to Booking sync 21 minutes after the MFA attack. Ana's change on 3 December came from the office and was planned."
+}

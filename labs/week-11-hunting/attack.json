@@ -1,0 +1,35 @@
+{
+  "version": "20.2",
+  "checked": "2026-12-28",
+  "note": "Only the techniques that this course uses. The full list is at https://attack.mitre.org/",
+  "techniques": {
+    "T1078.004": "Valid Accounts: Cloud Accounts",
+    "T1087.004": "Account Discovery: Cloud Account",
+    "T1098.001": "Account Manipulation: Additional Cloud Credentials",
+    "T1098.003": "Account Manipulation: Additional Cloud Roles",
+    "T1098.005": "Account Manipulation: Device Registration",
+    "T1110.003": "Brute Force: Password Spraying",
+    "T1114.002": "Email Collection: Remote Email Collection",
+    "T1114.003": "Email Collection: Email Forwarding Rule",
+    "T1136.003": "Create Account: Cloud Account",
+    "T1496.001": "Resource Hijacking: Compute Hijacking",
+    "T1526": "Cloud Service Discovery",
+    "T1528": "Steal Application Access Token",
+    "T1530": "Data from Cloud Storage",
+    "T1535": "Unused/Unsupported Cloud Regions",
+    "T1537": "Transfer Data to Cloud Account",
+    "T1550.001": "Use Alternate Authentication Material: Application Access Token",
+    "T1552.005": "Unsecured Credentials: Cloud Instance Metadata API",
+    "T1556.006": "Modify Authentication Process: Multi-Factor Authentication",
+    "T1580": "Cloud Infrastructure Discovery",
+    "T1619": "Cloud Storage Object Discovery",
+    "T1621": "Multi-Factor Authentication Request Generation",
+    "T1685": "Disable or Modify Tools",
+    "T1685.002": "Disable or Modify Tools: Disable or Modify Cloud Log"
+  },
+  "retired": {
+    "T1562": "T1685",
+    "T1562.001": "T1685",
+    "T1562.008": "T1685.002"
+  }
+}

@@ -23,6 +23,14 @@ Follow [getting started](../../docs/getting-started.md) first, so that `python` 
 cd labs/week-10-siem
 ```
 
+Make a folder for your own queries:
+
+<!-- run -->
+
+```bash
+mkdir -p queries
+```
+
 `data/` holds one file for each table. `ago()` needs a fixed time, because the data does not move. You set it with `--now`.
 
 ## Part 1: investigate

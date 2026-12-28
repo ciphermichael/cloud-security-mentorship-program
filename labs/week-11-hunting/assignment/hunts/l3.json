@@ -1,0 +1,11 @@
+{
+  "id": "L3",
+  "question": "Is mail being forwarded outside Larkfield?",
+  "technique": "",
+  "from": "2026-12-01",
+  "to": "2026-12-14",
+  "sources": [],
+  "query": "l3.kql",
+  "result": "",
+  "notes": ""
+}

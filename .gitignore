@@ -53,3 +53,4 @@ labs/week-07-data-protection/rotate.py
 labs/week-08-terraform-baseline/log-archive/tests/name.tftest.hcl
 node_modules/
 /labs/week-09-monitoring/triage.csv
+/labs/week-1[01]-*/queries/
