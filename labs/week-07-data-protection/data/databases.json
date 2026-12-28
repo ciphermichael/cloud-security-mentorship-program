@@ -1,0 +1,48 @@
+{
+  "collected": "2026-12-07",
+  "note": "Synthetic. Field names follow the output of 'aws rds describe-db-instances'.",
+  "DBInstances": [
+    {
+      "DBInstanceIdentifier": "booking-prod",
+      "Engine": "postgres",
+      "PubliclyAccessible": true,
+      "StorageEncrypted": true,
+      "BackupRetentionPeriod": 0,
+      "DeletionProtection": false,
+      "IAMDatabaseAuthenticationEnabled": false,
+      "MultiAZ": false,
+      "CACertificateIdentifier": "rds-ca-rsa2048-g1",
+      "MasterUsername": "postgres"
+    },
+    {
+      "DBInstanceIdentifier": "booking-test",
+      "Engine": "postgres",
+      "PubliclyAccessible": false,
+      "StorageEncrypted": false,
+      "BackupRetentionPeriod": 1,
+      "DeletionProtection": false,
+      "IAMDatabaseAuthenticationEnabled": false,
+      "MultiAZ": false,
+      "CACertificateIdentifier": "rds-ca-rsa2048-g1",
+      "MasterUsername": "postgres",
+      "TagList": [
+        {
+          "Key": "note",
+          "Value": "restored from booking-prod"
+        }
+      ]
+    },
+    {
+      "DBInstanceIdentifier": "reports",
+      "Engine": "postgres",
+      "PubliclyAccessible": false,
+      "StorageEncrypted": true,
+      "BackupRetentionPeriod": 35,
+      "DeletionProtection": true,
+      "IAMDatabaseAuthenticationEnabled": true,
+      "MultiAZ": false,
+      "CACertificateIdentifier": "rds-ca-rsa2048-g1",
+      "MasterUsername": "reports_admin"
+    }
+  ]
+}

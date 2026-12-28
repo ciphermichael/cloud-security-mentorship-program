@@ -1,0 +1,85 @@
+{
+  "collected": "2026-12-07",
+  "note": "Synthetic. 'error' means that the collector was refused.",
+  "account_public_access_block": null,
+  "buckets": [
+    {
+      "Name": "larkfield-website",
+      "purpose": "Public website",
+      "public_access_block": {
+        "BlockPublicAcls": false,
+        "IgnorePublicAcls": false,
+        "BlockPublicPolicy": false,
+        "RestrictPublicBuckets": false
+      },
+      "policy_is_public": true,
+      "encryption": "SSE-S3",
+      "versioning": "Suspended",
+      "contents": "Pages, and a folder named 'old' with staff-rota.xlsx",
+      "access_logging": false
+    },
+    {
+      "Name": "larkfield-records",
+      "purpose": "Patient records",
+      "public_access_block": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": false,
+        "RestrictPublicBuckets": false
+      },
+      "policy_is_public": true,
+      "encryption": "SSE-KMS",
+      "versioning": "Disabled",
+      "contents": "Patient files and laboratory results",
+      "access_logging": false
+    },
+    {
+      "Name": "larkfield-backup",
+      "purpose": "Database backups",
+      "public_access_block": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+      },
+      "policy_is_public": false,
+      "encryption": "SSE-S3",
+      "versioning": "Enabled",
+      "contents": "Nightly exports from both databases, in the same account",
+      "access_logging": false
+    },
+    {
+      "Name": "larkfield-exports",
+      "purpose": "Unknown, last written 2024-03-11",
+      "public_access_block": null,
+      "policy_is_public": false,
+      "encryption": "SSE-S3",
+      "versioning": "Disabled",
+      "contents": "Not listed",
+      "acl_grants": [
+        "AuthenticatedUsers: READ"
+      ],
+      "access_logging": false
+    },
+    {
+      "Name": "larkfield-finance",
+      "purpose": "Invoices",
+      "public_access_block": {
+        "error": "AccessDenied"
+      },
+      "policy_is_public": {
+        "error": "AccessDenied"
+      },
+      "encryption": {
+        "error": "AccessDenied"
+      },
+      "versioning": {
+        "error": "AccessDenied"
+      },
+      "contents": "Unknown",
+      "access_logging": {
+        "error": "AccessDenied"
+      }
+    }
+  ]
+}

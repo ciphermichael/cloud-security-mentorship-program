@@ -1,0 +1,23 @@
+{
+  "arn:aws:iam::111122223333:role/records-app": [
+    "s3:*",
+    "kms:Decrypt",
+    "kms:GenerateDataKey"
+  ],
+  "arn:aws:iam::111122223333:role/appointments-app": [
+    "s3:GetObject",
+    "kms:Decrypt"
+  ],
+  "arn:aws:iam::111122223333:role/backup": [
+    "s3:*",
+    "kms:*"
+  ],
+  "arn:aws:iam::111122223333:role/key-admin": [
+    "s3:GetObject",
+    "kms:*"
+  ],
+  "arn:aws:iam::444455556666:role/laboratory": [
+    "s3:*",
+    "kms:*"
+  ]
+}

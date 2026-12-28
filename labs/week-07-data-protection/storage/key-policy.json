@@ -1,0 +1,21 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "EveryoneInTheCompany",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": [
+          "arn:aws:iam::111122223333:root",
+          "arn:aws:iam::111122223333:role/booking-api",
+          "arn:aws:iam::111122223333:role/reporting",
+          "arn:aws:iam::111122223333:role/key-admin",
+          "arn:aws:iam::444455556666:role/ferry-partner",
+          "arn:aws:iam::777788889999:role/unknown"
+        ]
+      },
+      "Action": "kms:*",
+      "Resource": "*"
+    }
+  ]
+}
