@@ -1,0 +1,15 @@
+[
+  {"name": "the search still works", "path": "/search?q=Skye", "contains": ["Skye"]},
+  {"name": "the search does not send back HTML", "path": "/search?q=%3Cscript%3Ealert(1)%3C/script%3E", "lacks": ["<script>"], "contains": ["&lt;script&gt;"]},
+  {"name": "Ann sees her own booking", "path": "/booking?id=1", "send": {"Cookie": "session=session-of-ann"}, "contains": ["Two adults"]},
+  {"name": "Ann does not see the booking of Bo", "path": "/booking?id=2", "send": {"Cookie": "session=session-of-ann"}, "status": [403, 404], "lacks": ["One car"]},
+  {"name": "strangers see no booking", "path": "/booking?id=1", "status": [401, 403, 404], "lacks": ["Two adults"]},
+  {"name": "a wrong number gives a calm answer", "path": "/booking?id=x", "send": {"Cookie": "session=session-of-ann"}, "status": [400, 404], "lacks": ["Traceback", "server.py"]},
+  {"name": "a missing value gives a calm answer", "path": "/search", "status": [200, 400], "lacks": ["Traceback"]},
+  {"name": "the shop leads to its own pages", "path": "/leave?to=/health", "status": [302, 303], "headers": {"Location": "/health"}},
+  {"name": "the shop does not lead to other sites", "path": "/leave?to=http://outside.example/", "status": [302, 303, 400], "headers_lack": {"Location": "outside.example"}},
+  {"name": "also not with two slashes", "path": "/leave?to=//outside.example/", "status": [302, 303, 400], "headers_lack": {"Location": "outside.example"}},
+  {"name": "the environment is not visible", "path": "/debug", "status": [404], "lacks": ["PATH"]},
+  {"name": "pages limit what the browser may load", "path": "/", "headers": {"Content-Security-Policy": "default-src", "X-Content-Type-Options": "nosniff"}},
+  {"name": "the cookie has its flags", "path": "/", "headers": {"Set-Cookie": "HttpOnly"}}
+]

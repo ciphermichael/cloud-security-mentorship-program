@@ -5,6 +5,7 @@ Markers in a guide, each followed by a code block:
     <!-- file: name.py -->   save the block as a file in the lab folder
     <!-- append: name.py --> add the block to the end of that file
     <!-- run -->             run the block in bash
+    <!-- run: docker -->     the same, but skip it where Docker and cosign are missing
     <!-- output -->          the output expected from the run block above it
 
 A guide is run from a copy of its lab folder, in one shell session. Spacing is
@@ -22,7 +23,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 BLOCK = re.compile(
-    r"<!-- (run|output|(?:file|append): [\w./-]+) -->\s*```\w+\n(.*?)^```", re.DOTALL | re.M
+    r"<!-- (run(?:: docker)?|output|(?:file|append): [\w./-]+) -->\s*```\w+\n(.*?)^```",
+    re.DOTALL | re.M,
 )
 LAB = re.compile(r"<!-- lab: (labs/[\w-]+) -->")
 GUIDES = [
@@ -30,6 +32,12 @@ GUIDES = [
     for path in sorted(ROOT.glob("weeks/*/lab-guide.md"))
     if LAB.search(path.read_text(encoding="utf-8"))
 ]
+
+
+# In CI this is set, so that a missing tool is an error there and not a skipped test.
+DOCKER = bool(os.environ.get("ACADEMY_REQUIRE_DOCKER")) or all(
+    shutil.which(tool) for tool in ("docker", "cosign")
+)
 
 
 def words(text):
@@ -42,9 +50,13 @@ def test_published_commands_give_the_published_output(guide, tmp_path):
     lab = tmp_path / "lab"
     shutil.copytree(ROOT / LAB.search(text).group(1), lab)
 
-    script, expected = [], {}
+    script, expected, skipped = [], {}, False
     for kind, body in BLOCK.findall(text):
-        if kind == "run":
+        if kind.startswith("run"):
+            skipped = kind == "run: docker" and not DOCKER
+        if skipped and kind.startswith(("run", "output")):
+            continue
+        if kind.startswith("run"):
             script.append(f"echo '@@{len(script)}@@'\n{body}")
         elif kind == "output":
             expected[len(script) - 1] = body
@@ -66,7 +78,7 @@ def test_published_commands_give_the_published_output(guide, tmp_path):
     }
     run = subprocess.run(  # noqa: S603 - runs our own published commands
         ["bash", "-c", "exec 2>&1\n" + "\n".join(script)],  # noqa: S607
-        cwd=lab, env=environment, stdout=subprocess.PIPE, text=True, timeout=240, check=False,
+        cwd=lab, env=environment, stdout=subprocess.PIPE, text=True, timeout=600, check=False,
     )  # fmt: skip
     parts = re.split(r"^@@(\d+)@@\n", run.stdout, flags=re.M)
     actual = dict(zip(map(int, parts[1::2]), parts[2::2], strict=True))

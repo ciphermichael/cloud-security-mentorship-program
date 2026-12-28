@@ -60,3 +60,6 @@ node_modules/
 /labs/week-14-scanning/*.json
 !/labs/week-14-scanning/advisories.json
 /labs/week-14-scanning/practice/
+/labs/week-15-dast-and-images/cosign.*
+/labs/week-15-dast-and-images/signing.json
+/labs/week-15-dast-and-images/server.log
