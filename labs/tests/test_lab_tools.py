@@ -31,6 +31,13 @@ def run(script, *arguments, cwd=None):
         ("week-07-data-protection/access.py", "storage", "4 of 10 decisions are correct."),
         ("week-07-data-protection/access.py", "assignment", "6 of 15 decisions are correct."),
         ("week-07-data-protection/check_rotation.py", "rotate_naive.py", "0 of 5 checks pass."),
+        ("week-09-monitoring/check_coverage.py", "coverage.csv", "0 of 12 are correct."),
+        ("week-09-monitoring/match.py", ".", "12 of 18 decisions are correct."),
+        ("week-09-monitoring/match.py", "assignment", "12 of 19 decisions are correct."),
+        ("week-10-siem/test_rules.py", ".", "0 of 3 rules are ready."),
+        ("week-10-siem/test_rules.py", "assignment", "0 of 3 rules are ready."),
+        ("week-11-hunting/hunt.py", ".", "1 of 6 hunts are complete."),
+        ("week-11-hunting/hunt.py", "assignment", "0 of 4 hunts are complete."),
     ],
 )
 def test_starting_files_have_the_published_faults(script, argument, last_line):

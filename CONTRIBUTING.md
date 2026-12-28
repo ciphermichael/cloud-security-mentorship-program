@@ -26,6 +26,13 @@ pymarkdown --config pyproject.toml scan -r -e legacy -e .github -e .venv .
 python scripts/check_repo.py
 ```
 
+If you changed a `.kql` file, also check it with Microsoft's parser. This needs Node.js 20 or later. Run it last, because the Markdown check also reads `node_modules`.
+
+```bash
+npm ci --ignore-scripts --prefix scripts/kql-check
+node scripts/kql-check/check.js labs
+```
+
 ## Standards
 
 - **Content:** use the [templates](templates/README.md), British English and Entra ID, not Azure AD. Explain why as well as how.

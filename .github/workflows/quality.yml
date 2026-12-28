@@ -72,6 +72,11 @@ jobs:
           status=0
           iam-assessment assess projects/02-aws-iam-assessment/data/harbourline-snapshot.json || status=$?
           test "$status" -eq 1 # The sample account has High findings.
+      # This comes last: the linters above would also read node_modules.
+      - name: Check the queries with Microsoft's KQL parser
+        run: |
+          npm ci --ignore-scripts --prefix scripts/kql-check
+          node scripts/kql-check/check.js labs
 
   terraform:
     name: Terraform
