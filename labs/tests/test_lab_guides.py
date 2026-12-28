@@ -61,10 +61,12 @@ def test_published_commands_give_the_published_output(guide, tmp_path):
         "PATH": f"{Path(sys.executable).parent}{os.pathsep}{os.environ['PATH']}",
         "LC_ALL": "C",
         "PYTHONDONTWRITEBYTECODE": "1",
+        # Keep the provider cache and version manager settings, if there are any.
+        **{k: v for k, v in os.environ.items() if k.startswith(("TF_PLUGIN_CACHE", "TFENV_"))},
     }
     run = subprocess.run(  # noqa: S603 - runs our own published commands
         ["bash", "-c", "exec 2>&1\n" + "\n".join(script)],  # noqa: S607
-        cwd=lab, env=environment, stdout=subprocess.PIPE, text=True, timeout=60, check=False,
+        cwd=lab, env=environment, stdout=subprocess.PIPE, text=True, timeout=240, check=False,
     )  # fmt: skip
     parts = re.split(r"^@@(\d+)@@\n", run.stdout, flags=re.M)
     actual = dict(zip(map(int, parts[1::2]), parts[2::2], strict=True))

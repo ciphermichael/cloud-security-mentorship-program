@@ -1,0 +1,54 @@
+{
+  "network": "10.40.0.0/16",
+  "rules": [
+    {
+      "name": "allow-web",
+      "priority": 1000,
+      "action": "allow",
+      "source": "0.0.0.0/0",
+      "ports": "443"
+    },
+    {
+      "name": "block-web-from-test-range",
+      "priority": 1000,
+      "action": "deny",
+      "source": "203.0.113.0/24",
+      "ports": "443"
+    },
+    {
+      "name": "deny-admin-ports",
+      "priority": 2000,
+      "action": "deny",
+      "source": "0.0.0.0/0",
+      "ports": "3000-4000"
+    },
+    {
+      "name": "default-allow-internal",
+      "priority": 65534,
+      "action": "allow",
+      "source": "10.128.0.0/9",
+      "ports": "all"
+    },
+    {
+      "name": "default-allow-ssh",
+      "priority": 65534,
+      "action": "allow",
+      "source": "0.0.0.0/0",
+      "ports": "22"
+    },
+    {
+      "name": "default-allow-rdp",
+      "priority": 65534,
+      "action": "allow",
+      "source": "0.0.0.0/0",
+      "ports": "3389"
+    },
+    {
+      "name": "implied-deny",
+      "priority": 65535,
+      "action": "deny",
+      "source": "0.0.0.0/0",
+      "ports": "all"
+    }
+  ]
+}

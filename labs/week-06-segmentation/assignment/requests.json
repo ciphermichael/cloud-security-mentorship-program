@@ -1,0 +1,94 @@
+[
+  {
+    "id": "A1",
+    "from": "203.0.113.9",
+    "to": "load-balancer",
+    "port": 443,
+    "expected": "allow"
+  },
+  {
+    "id": "A2",
+    "from": "load-balancer",
+    "to": "appointments",
+    "port": 8443,
+    "expected": "allow"
+  },
+  {
+    "id": "A3",
+    "from": "load-balancer",
+    "to": "records-app",
+    "port": 8443,
+    "expected": "allow"
+  },
+  {
+    "id": "A4",
+    "from": "appointments",
+    "to": "appointments-db",
+    "port": 5432,
+    "expected": "allow"
+  },
+  {"id": "A5", "from": "records-app", "to": "records-db", "port": 5432, "expected": "allow"},
+  {
+    "id": "A6",
+    "from": "records-app",
+    "to": "s3",
+    "port": 443,
+    "expected": "allow",
+    "path": "through the endpoint"
+  },
+  {
+    "id": "A7",
+    "from": "198.51.100.25",
+    "to": "file-transfer",
+    "port": 22,
+    "expected": "allow"
+  },
+  {
+    "id": "A8",
+    "from": "file-transfer",
+    "to": "s3",
+    "port": 443,
+    "expected": "allow",
+    "path": "through the endpoint"
+  },
+  {"id": "D1", "from": "203.0.113.9", "to": "load-balancer", "port": 22, "expected": "deny"},
+  {"id": "D2", "from": "203.0.113.9", "to": "file-transfer", "port": 22, "expected": "deny"},
+  {
+    "id": "D3",
+    "from": "2001:db8::9",
+    "to": "file-transfer",
+    "port": 3389,
+    "expected": "deny"
+  },
+  {"id": "D4", "from": "appointments", "to": "records-db", "port": 5432, "expected": "deny"},
+  {
+    "id": "D5",
+    "from": "appointments",
+    "to": "records-app",
+    "port": 8443,
+    "expected": "deny"
+  },
+  {
+    "id": "D6",
+    "from": "load-balancer",
+    "to": "appointments-db",
+    "port": 5432,
+    "expected": "deny"
+  },
+  {"id": "D7", "from": "records-db", "to": "203.0.113.9", "port": 443, "expected": "deny"},
+  {"id": "D8", "from": "records-app", "to": "203.0.113.9", "port": 443, "expected": "deny"},
+  {
+    "id": "D9",
+    "from": "file-transfer",
+    "to": "appointments-db",
+    "port": 5432,
+    "expected": "deny"
+  },
+  {
+    "id": "D10",
+    "from": "records-app",
+    "to": "appointments-db",
+    "port": 5432,
+    "expected": "deny"
+  }
+]

@@ -1,0 +1,54 @@
+{
+  "network": "10.40.0.0/16",
+  "rules": [
+    {
+      "name": "allow-web",
+      "priority": 200,
+      "action": "allow",
+      "source": "Internet",
+      "ports": "443"
+    },
+    {
+      "name": "temp-support",
+      "priority": 110,
+      "action": "allow",
+      "source": "203.0.113.0/24",
+      "ports": "22"
+    },
+    {
+      "name": "deny-ssh",
+      "priority": 300,
+      "action": "deny",
+      "source": "Internet",
+      "ports": "22"
+    },
+    {
+      "name": "allow-management",
+      "priority": 310,
+      "action": "allow",
+      "source": "Internet",
+      "ports": "5000-6000"
+    },
+    {
+      "name": "AllowVnetInBound",
+      "priority": 65000,
+      "action": "allow",
+      "source": "VirtualNetwork",
+      "ports": "all"
+    },
+    {
+      "name": "AllowAzureLoadBalancerInBound",
+      "priority": 65001,
+      "action": "allow",
+      "source": "AzureLoadBalancer",
+      "ports": "all"
+    },
+    {
+      "name": "DenyAllInbound",
+      "priority": 65500,
+      "action": "deny",
+      "source": "0.0.0.0/0",
+      "ports": "all"
+    }
+  ]
+}

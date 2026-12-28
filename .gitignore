@@ -47,3 +47,7 @@ labs/week-02-networking/certs/
 labs/week-02-networking/capture.pcap
 labs/week-02-networking/*.log
 /my-work/
+labs/week-06-segmentation/waf_summary.py
+*.tfplan
+labs/week-07-data-protection/rotate.py
+labs/week-08-terraform-baseline/log-archive/tests/name.tftest.hcl
