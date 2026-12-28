@@ -22,10 +22,14 @@ credentials
 !example.tfvars
 
 # Reports
-reports/*.html
-reports/*.json
-reports/*.md
 sample_output/*.html
+
+# Assessment output. Snapshots describe an account's weaknesses.
+snapshots/
+reports/
+
+# Reference solutions live in a private repository
+/.private/
 
 # IDE
 .vscode/

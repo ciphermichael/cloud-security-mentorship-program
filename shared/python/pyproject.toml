@@ -1,0 +1,13 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "academy-common"
+version = "0.1.0"
+description = "Finding model, reports and AWS helpers shared by academy projects"
+requires-python = ">=3.12"
+dependencies = ["boto3>=1.40,<2"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/academy_common"]
