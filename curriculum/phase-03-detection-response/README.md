@@ -5,9 +5,9 @@ Weeks 9-12. Learners move from preventing problems to finding and handling them.
 - **Outcome:** Build detections, investigate suspicious activity and respond safely.
 - **Builds on:** Phase 2, especially IAM and logging.
 
-## Week 9: Cloud-native monitoring
+## Week 9: [Cloud-native monitoring](../../weeks/week-09-cloud-native-monitoring/README.md)
 
-**Status:** planned · **Project:** 07
+**Status:** ready for review · **Project:** 07
 
 Learners will be able to:
 
@@ -17,9 +17,9 @@ Learners will be able to:
 
 **Assessed by:** CloudTrail detections with test events
 
-## Week 10: SIEM and KQL
+## Week 10: [SIEM and KQL](../../weeks/week-10-siem-and-kql/README.md)
 
-**Status:** planned · **Project:** 06
+**Status:** ready for review · **Project:** 06
 
 Learners will be able to:
 
@@ -29,9 +29,9 @@ Learners will be able to:
 
 **Assessed by:** three tested rules with tuning notes
 
-## Week 11: Threat hunting and ATT&CK
+## Week 11: [Threat hunting and ATT&CK](../../weeks/week-11-threat-hunting-and-attack/README.md)
 
-**Status:** planned · **Project:** 18
+**Status:** ready for review · **Project:** 18
 
 Learners will be able to:
 
@@ -41,9 +41,9 @@ Learners will be able to:
 
 **Assessed by:** hunt report with queries and gaps
 
-## Week 12: Incident response and safe automation
+## Week 12: [Incident response and safe automation](../../weeks/week-12-incident-response-and-safe-automation/README.md)
 
-**Status:** planned · **Project:** 08
+**Status:** ready for review · **Project:** 08
 
 Learners will be able to:
 

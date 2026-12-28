@@ -6,7 +6,7 @@ This tracks the rebuild for the repository owner and contributors. An item is ti
 | --- | --- | --- |
 | Stage 1 | Audit and target architecture | Approved |
 | Stages 2-3 | Objectives, onboarding, templates, CI and pilot | Approved |
-| Stage 4 | Weekly content | Phase 1 approved, phase 2 awaiting review |
+| Stage 4 | Weekly content | Phases 1 and 2 approved, phase 3 awaiting review |
 | Stage 5 | Portfolio projects | Not started |
 | Stage 6 | Capstone | Not started |
 | Stage 7 | Quality assurance | Not started |
@@ -43,8 +43,9 @@ Not tested in this stage:
 - [x] Phase 1, weeks 1-4
 - [x] Owner approves phase 1
 - [x] Phase 2, weeks 5-8
-- [ ] Owner approves phase 2
-- [ ] Phase 3, weeks 9-12
+- [x] Owner approves phase 2
+- [x] Phase 3, weeks 9-12
+- [ ] Owner approves phase 3
 - [ ] Phase 4, weeks 13-16
 - [ ] Phase 5, weeks 17-20
 - [ ] Phase 6, weeks 21-24
@@ -60,6 +61,14 @@ Not tested for phase 1:
 Not tested for phase 2:
 
 - The optional cloud account parts of weeks 5, 6 and 8. The Terraform is tested only with a mock provider.
+- The weeks with real learners, including their time estimates
+- Windows with WSL
+
+Not tested for phase 3:
+
+- The optional cloud account parts of weeks 9 and 10
+- The queries in a live Sentinel or Defender workspace. They run in our own small KQL runner, and Microsoft's parser accepts their syntax.
+- The week 12 playbooks against real cloud services. They run in a model, and the lab lists what it leaves out.
 - The weeks with real learners, including their time estimates
 - Windows with WSL
 
@@ -96,6 +105,6 @@ Not tested for phase 2:
 | Severity | Open | In progress | Fixed | Accepted |
 | --- | --- | --- | --- | --- |
 | Critical | 3 | 2 | 0 | 0 |
-| High | 14 | 14 | 2 | 0 |
-| Medium | 13 | 11 | 2 | 0 |
+| High | 12 | 16 | 2 | 0 |
+| Medium | 11 | 13 | 2 | 0 |
 | Low | 1 | 2 | 0 | 0 |

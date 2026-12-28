@@ -12,5 +12,9 @@ These guides help mentors run each week. They are public, so they contain teachi
 | 6 | [Network segmentation and private access](week-06/teaching-guide.md) |
 | 7 | [Encryption, secrets, storage and databases](week-07/teaching-guide.md) |
 | 8 | [Terraform baseline and logging](week-08/teaching-guide.md) |
+| 9 | [Cloud-native monitoring](week-09/teaching-guide.md) |
+| 10 | [SIEM and KQL](week-10/teaching-guide.md) |
+| 11 | [Threat hunting and ATT&CK](week-11/teaching-guide.md) |
+| 12 | [Incident response and safe automation](week-12/teaching-guide.md) |
 
 Guides for the other weeks are added as each week is rebuilt.

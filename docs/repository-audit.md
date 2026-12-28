@@ -4,7 +4,7 @@ This is the Stage 1 audit of the Cloud Security Mentorship Program repository, b
 
 - **Audited commit:** `6905e3a` on `main` (342 tracked files)
 - **Audit date:** 28 December 2026
-- **Status last updated:** 28 December 2026, after phase 2 of Stage 4
+- **Status last updated:** 28 December 2026, after phase 3 of Stage 4
 - **Next:** the proposed design is in [target-architecture.md](target-architecture.md), and progress is tracked in [rebuild-progress.md](rebuild-progress.md).
 
 ## Summary
@@ -219,7 +219,7 @@ File links point to the audited commit, so they will keep working after files mo
 ### CUR-02 Google Cloud is not taught
 
 - **Severity:** High
-- **Status:** In progress. Weeks 4 to 8 compare Google Cloud with AWS and Azure.
+- **Status:** In progress. Weeks 4 to 9 compare Google Cloud with AWS and Azure.
 - **Affected:** [`CURRICULUM.md`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/CURRICULUM.md), [`13/src/models/finding.py:14`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/projects/13-multi-cloud-dashboard/src/models/finding.py#L14)
 - **Description:** GCP appears only as a label in project 13's finding model. No week, lab or collector covers it.
 - **Why it matters:** The brief promises AWS, Azure and GCP coverage.
@@ -228,7 +228,7 @@ File links point to the audited commit, so they will keep working after files mo
 ### CUR-03 No assessment framework
 
 - **Severity:** High
-- **Status:** In progress. The framework is published, and weeks 1 to 8 have rubrics and knowledge checks.
+- **Status:** In progress. The framework is published, and weeks 1 to 12 have rubrics and knowledge checks.
 - **Affected:** [`CURRICULUM.md`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/CURRICULUM.md), [`week-01`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-01/README.md), [`week-24`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-24/README.md)
 - **Description:** No weekly guide contains a rubric, knowledge check or marking weight.
 - **Why it matters:** Mentors cannot mark consistently and learners cannot tell what a pass looks like.
@@ -237,7 +237,7 @@ File links point to the audited commit, so they will keep working after files mo
 ### CUR-04 Learner and mentor material are mixed
 
 - **Severity:** High
-- **Status:** In progress. Weeks 1 to 8 have separate teaching guides, and assignment solutions are in a private repository.
+- **Status:** In progress. Weeks 1 to 12 have separate teaching guides, and assignment solutions are in a private repository.
 - **Affected:** [`week-03`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-03/README.md), [`week-12`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-12/README.md), [`week-24`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-24/README.md)
 - **Description:** 23 of 24 weekly guides combine learner tasks with mentor notes, and several include full reference implementations.
 - **Why it matters:** Learners see answers before trying the exercise.
@@ -255,7 +255,7 @@ File links point to the audited commit, so they will keep working after files mo
 ### CUR-06 Weekly depth is uneven
 
 - **Severity:** Medium
-- **Status:** In progress. Weeks 1 to 8 use one template, and CI checks it.
+- **Status:** In progress. Weeks 1 to 12 use one template, and CI checks it.
 - **Affected:** [`week-01`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-01/README.md), [`week-02`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-02/README.md), [`week-16`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-16/README.md), [`week-22`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-22/README.md)
 - **Description:** Guides range from 79 lines (week 2) to 615 (week 22). The two shortest are the first two a learner meets.
 - **Why it matters:** Learners get the least help when they need it most.
@@ -273,7 +273,7 @@ File links point to the audited commit, so they will keep working after files mo
 ### CUR-08 Sentinel labs use a portal that is being withdrawn
 
 - **Severity:** Medium
-- **Status:** Open
+- **Status:** In progress. Week 10 uses the Defender portal and gives the withdrawal date.
 - **Affected:** [`week-06`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-06/README.md), [`06/STEPS.md`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/projects/06-azure-sentinel-detection/STEPS.md)
 - **Description:** The verification steps send learners to the Azure portal. Microsoft states that Sentinel [is not supported there after 31 March 2027](https://learn.microsoft.com/en-us/azure/sentinel/overview).
 - **Why it matters:** The instructions will stop working about three months after this audit.
@@ -282,7 +282,7 @@ File links point to the audited commit, so they will keep working after files mo
 ### CUR-09 Retired ATT&CK techniques are taught
 
 - **Severity:** Medium
-- **Status:** Open
+- **Status:** In progress. Week 11 uses ATT&CK v20.2, and its checker rejects the retired technique IDs that it knows.
 - **Affected:** [`week-11:264`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-11/README.md#L264), [`week-11:322`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-11/README.md#L322), [`10/falco_rules/custom_container_rules.yaml`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/projects/10-container-security-framework/falco_rules/custom_container_rules.yaml)
 - **Description:** T1043 is deprecated and T1215 now redirects to T1547.006.
 - **Why it matters:** Detection mappings built on retired IDs do not appear in current ATT&CK coverage tools.
@@ -410,7 +410,7 @@ File links point to the audited commit, so they will keep working after files mo
 ### TEC-14 Threat hunts report no activity when they cannot see any
 
 - **Severity:** High
-- **Status:** Open
+- **Status:** In progress. The week 11 checker refuses 'nothing found' when a source has a gap.
 - **Affected:** [`05/src/threat_hunter.py:29`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/projects/05-cloudtrail-threat-hunting/src/threat_hunter.py#L29), [`05/src/threat_hunter.py:74`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/projects/05-cloudtrail-threat-hunting/src/threat_hunter.py#L74), [`05/src/threat_hunter.py:126`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/projects/05-cloudtrail-threat-hunting/src/threat_hunter.py#L126)
 - **Description:** The exfiltration hunt looks for S3 `GetObject` through `LookupEvents`, which [does not return data events](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html). Query errors are logged at debug level, and the phase still prints a green tick with 'No activity'.
 - **Why it matters:** An analyst would close an investigation on false evidence.
@@ -419,7 +419,7 @@ File links point to the audited commit, so they will keep working after files mo
 ### TEC-15 Several Sentinel rules are invalid or detect the wrong thing
 
 - **Severity:** High
-- **Status:** Open
+- **Status:** In progress. Week 10 has new rules with sample data. CI checks their syntax with Microsoft's parser.
 - **Affected:** [`06/detection_rules/exfiltration/09-mass-mailbox-forward.kql`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/projects/06-azure-sentinel-detection/detection_rules/exfiltration/09-mass-mailbox-forward.kql), [`06/detection_rules/defence_evasion/16-audit-log-disabled.kql`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/projects/06-azure-sentinel-detection/detection_rules/defence_evasion/16-audit-log-disabled.kql), [`06/detection_rules/lateral_movement/13-dormant-account-awakened.kql:9`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/projects/06-azure-sentinel-detection/detection_rules/lateral_movement/13-dormant-account-awakened.kql#L9), [`06/detection_rules/identity/02-mfa-fatigue.kql`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/projects/06-azure-sentinel-detection/detection_rules/identity/02-mfa-fatigue.kql), [`06/STEPS.md`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/projects/06-azure-sentinel-detection/STEPS.md), [`06/README.md:5`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/projects/06-azure-sentinel-detection/README.md#L5)
 - **Description:** Rules 09 and 16 pipe a scalar through table operators. Rule 13 looks back 365 days, although scheduled rules [allow at most 14](https://learn.microsoft.com/en-us/azure/sentinel/scheduled-rules-overview), and it flags users who are still active. Rule 02 looks for MFA prompts in non-interactive sign-ins. STEPS sets a 30-day lookback for rule 5. The README calls the library production-ready. These were reviewed against documentation, not executed.
 - **Why it matters:** Rules will fail to save or will generate misleading alerts.
@@ -599,7 +599,7 @@ File links point to the audited commit, so they will keep working after files mo
 ### TEC-35 Weekly guides contain commands and policies that fail or do harm
 
 - **Severity:** High
-- **Status:** In progress. The items on IAM, on CloudTrail bucket policies and on region restrictions are corrected in weeks 5 and 8. The rest wait for their weeks.
+- **Status:** In progress. The items on IAM, on CloudTrail bucket policies, on region restrictions and on evidence before containment are corrected in weeks 5, 8 and 12. The rest wait for their weeks.
 - **Affected:** [`week-03:132`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-03/README.md#L132), [`week-04:186`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-04/README.md#L186), [`week-05:133`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-05/README.md#L133), [`week-05:166`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-05/README.md#L166), [`week-05:230`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-05/README.md#L230), [`week-08:99`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-08/README.md#L99), [`week-09:76`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-09/README.md#L76), [`week-09:266`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-09/README.md#L266), [`week-13:245`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-13/README.md#L245), [`week-14:259`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-14/README.md#L259), [`week-17:114`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-17/README.md#L114), [`week-19:271`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-19/README.md#L271), [`week-22:375`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-22/README.md#L375), [`week-22:460`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-22/README.md#L460), [`week-23:48`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-23/README.md#L48), [`week-23:241`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-23/README.md#L241)
 - **Description:** Examples: `s3:ListBuckets` is not an IAM action (week 5); the region-deny policy has no exemption for global services (week 8); incident steps terminate an instance that a later step needs (week 9); `--exit-zero=false` is not a valid flag (week 13); Terraform references undefined resources and variables (weeks 14 and 22); a JSON policy contains `//` comments (week 17). The full list is in [Weekly guide corrections](#weekly-guide-corrections).
 - **Why it matters:** Learners lose hours to our mistakes. The region-deny policy could lock them out of IAM.
@@ -646,7 +646,7 @@ File links point to the audited commit, so they will keep working after files mo
 ### LRN-01 Cleanup guidance is rare and incomplete
 
 - **Severity:** High
-- **Status:** In progress. Weeks 1 to 8 include cleanup.
+- **Status:** In progress. Weeks 1 to 12 include cleanup where a lab creates something.
 - **Affected:** [`week-05`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-05/README.md), [`week-07`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-07/README.md), [`week-09`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-09/README.md), [`week-18`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-18/README.md), [`week-23`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-23/README.md), [`week-24`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-24/README.md)
 - **Description:** Only five of 24 weeks (5, 7, 9, 18 and 23) mention cleanup or teardown at all. Week 24 deploys to production and never mentions destroying it.
 - **Why it matters:** Learners pay for forgotten resources and leave deliberately weak ones exposed.
@@ -655,7 +655,7 @@ File links point to the audited commit, so they will keep working after files mo
 ### LRN-02 Costs and permissions are not stated
 
 - **Severity:** High
-- **Status:** In progress. Weeks 1 to 8 state both.
+- **Status:** In progress. Weeks 1 to 12 state both.
 - **Affected:** [`week-04`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-04/README.md), [`week-08`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-08/README.md), [`week-16`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-16/README.md), [`week-22`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-22/README.md)
 - **Description:** Only five weeks mention cost (4, 8, 14, 16 and 21), and labs do not list the permissions they need.
 - **Why it matters:** Learners use administrator credentials by default and may receive unexpected bills.
@@ -664,7 +664,7 @@ File links point to the audited commit, so they will keep working after files mo
 ### LRN-03 Labs lack expected output and troubleshooting
 
 - **Severity:** High
-- **Status:** In progress. Weeks 1 to 8 have both.
+- **Status:** In progress. Weeks 1 to 12 have both.
 - **Affected:** [`week-01`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-01/README.md), [`week-02`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-02/README.md), [`week-12`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-12/README.md)
 - **Description:** No week or project has a troubleshooting section, and only three documents in the repository mention an expected result.
 - **Why it matters:** Self-paced learners cannot tell whether a step worked.
@@ -682,7 +682,7 @@ File links point to the audited commit, so they will keep working after files mo
 ### LRN-05 No accessible, local-first option
 
 - **Severity:** Medium
-- **Status:** In progress. The required work in weeks 1 to 8 needs no account.
+- **Status:** In progress. The required work in weeks 1 to 12 needs no account.
 - **Affected:** [`week-04`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-04/README.md), [`week-06`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-06/README.md), [`week-12`](https://github.com/ciphermichael/cloud-security-mentorship-program/blob/6905e3adeb801360c7268998b658250e15a4d5c3/weeks/week-12/README.md)
 - **Description:** Most labs need a live cloud account. The guides do not say which could run on moto, kind or sample data.
 - **Why it matters:** Learners without a payment card are excluded.

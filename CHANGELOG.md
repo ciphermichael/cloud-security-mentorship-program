@@ -13,6 +13,8 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). T
 - Week 5, identity and access management, with lab, assignment and instructor guide
 - Weeks 1 to 4, the foundations phase, with labs, assignments and instructor guides
 - Weeks 6 to 8, which complete the cloud security phase: networks, data protection, and Terraform with logging
+- Weeks 9 to 12, the detection and response phase: monitoring, SIEM rules, threat hunting, and incident response with safe automation
+- A small KQL runner for the labs, and a CI check of every query with Microsoft's parser
 - Tests that run the commands published in the lab guides and compare the output
 - Project 02, AWS IAM security assessment, rebuilt from the old project 03
 
