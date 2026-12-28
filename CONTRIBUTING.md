@@ -22,7 +22,7 @@ ruff check .
 ruff format --check .
 python -m pytest
 bandit -q -ll -r shared projects labs scripts -x '*/tests/*'
-pymarkdown --config pyproject.toml scan -r -e legacy -e .github .
+pymarkdown --config pyproject.toml scan -r -e legacy -e .github -e .venv .
 python scripts/check_repo.py
 ```
 

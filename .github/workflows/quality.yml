@@ -52,7 +52,7 @@ jobs:
       - name: Lint YAML
         run: yamllint --strict .github
       - name: Lint Markdown
-        run: pymarkdown --config pyproject.toml scan -r -e legacy -e .github .
+        run: pymarkdown --config pyproject.toml scan -r -e legacy -e .github -e .venv .
       - name: Check structure, links and pinned actions
         run: python scripts/check_repo.py
       - name: Run the first command learners see
