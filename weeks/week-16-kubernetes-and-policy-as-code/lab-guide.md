@@ -665,7 +665,7 @@ spec:
 
 ```bash
 conftest test --no-color --policy policy booking | grep -c '^FAIL'
-kubectl apply -f booking > /dev/null
+kubectl apply -f booking > apply.log 2>&1 || cat apply.log
 python check_cluster.py checks.json
 ```
 
@@ -687,6 +687,8 @@ ok   no container holds a key for Kubernetes
 ok   a privileged container is refused
 9 of 12 checks pass.
 ```
+
+Read `apply.log`. If the label and the pods changed together, it holds a warning: `existing pods in namespace "booking" violate the new PodSecurity enforce level`. The cluster does not stop pods that already run. They were replaced a moment later, because you changed them too.
 
 **4. Three checks still fail, although the file is right.** Think before you open the answer.
 

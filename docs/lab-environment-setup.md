@@ -31,7 +31,13 @@ Install these when a week asks for them, using the official instructions:
 | [Terraform](https://developer.hashicorp.com/terraform/install) 1.11 or later | Week 5, optional. Week 6, required. |
 | [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli) | Optional, for your own Azure tests |
 | [Node.js](https://nodejs.org/) 22 or later | Week 10, optional: checks queries with Microsoft's parser |
-| [Docker](https://docs.docker.com/get-started/get-docker/) | Week 15 |
+| [Docker](https://docs.docker.com/get-started/get-docker/) | Week 15 for the container parts, and week 16 for the cluster |
+| Semgrep, zizmor and CycloneDX, in an environment of their own | Weeks 13 and 14. The lab guides have the commands. |
+| [cosign](https://docs.sigstore.dev/cosign/system_config/installation/) 3.1 or later | Week 15, with Docker |
+| [Conftest](https://www.conftest.dev/install/) and [Checkov](https://www.checkov.io/2.Basics/Installing%20Checkov.html) | Week 16 |
+| [kind](https://kind.sigs.k8s.io/docs/user/quick-start/#installation) and [kubectl](https://kubernetes.io/docs/tasks/tools/) | Week 16, with Docker |
+
+If your computer cannot run Docker, you can still finish weeks 15 and 16. The guides say which parts you do in writing.
 
 Do not install software by piping a script from the internet into a shell. Download it, check the publisher and the checksum, then run it.
 

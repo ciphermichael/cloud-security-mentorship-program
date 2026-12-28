@@ -20,11 +20,21 @@ Run these before you open a pull request. CI runs them too.
 ```bash
 ruff check .
 ruff format --check .
-python -m pytest  # also needs curl, openssl, tcpdump and terraform
+python -m pytest  # also needs curl, openssl, tcpdump, terraform and the scanners below
 bandit -q -ll -r shared projects labs scripts -x '*/tests/*,*/week-14-scanning/app/*,*/week-14-scanning/rules/*,*/week-14-scanning/assignment/*'
-pymarkdown --config pyproject.toml scan -r -e legacy -e .github -e .venv .
+pymarkdown --config pyproject.toml scan -r -e legacy -e .github -e .venv -e .venv-scanners .
 python scripts/check_repo.py
 ```
+
+The guides for weeks 13 and 14 need the scanners. They have an environment of their own, because their packages would disturb the others:
+
+```bash
+python3.12 -m venv .venv-scanners
+.venv-scanners/bin/python -m pip install --require-hashes -r requirements-scanners.lock
+export PATH="$PATH:$PWD/.venv-scanners/bin"
+```
+
+Some steps in weeks 15 and 16 need Docker, cosign, Conftest, Checkov, kind or kubectl. The tests skip a step if its tools are missing on your computer. CI skips nothing.
 
 If you changed a `.kql` file, also check it with Microsoft's parser. This needs Node.js 22 or later. Run it last, because the Markdown check also reads `node_modules`.
 

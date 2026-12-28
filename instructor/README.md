@@ -16,5 +16,9 @@ These guides help mentors run each week. They are public, so they contain teachi
 | 10 | [SIEM and KQL](week-10/teaching-guide.md) |
 | 11 | [Threat hunting and ATT&CK](week-11/teaching-guide.md) |
 | 12 | [Incident response and safe automation](week-12/teaching-guide.md) |
+| 13 | [Secure SDLC and CI/CD](week-13/teaching-guide.md) |
+| 14 | [SAST, SCA, secrets and SBOM](week-14/teaching-guide.md) |
+| 15 | [DAST and containers](week-15/teaching-guide.md) |
+| 16 | [Kubernetes, IaC scanning and policy as code](week-16/teaching-guide.md) |
 
 Guides for the other weeks are added as each week is rebuilt.

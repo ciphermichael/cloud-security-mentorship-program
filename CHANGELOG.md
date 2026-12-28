@@ -15,6 +15,8 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). T
 - Weeks 6 to 8, which complete the cloud security phase: networks, data protection, and Terraform with logging
 - Weeks 9 to 12, the detection and response phase: monitoring, SIEM rules, threat hunting, and incident response with safe automation
 - A small KQL runner for the labs, and a CI check of every query with Microsoft's parser
+- Weeks 13 to 16, the DevSecOps phase: pipelines, scanning and SBOMs, dynamic tests with signed images, and Kubernetes with policy as code
+- Container, signature and cluster steps of the lab guides that run in CI
 - Tests that run the commands published in the lab guides and compare the output
 - Project 02, AWS IAM security assessment, rebuilt from the old project 03
 
