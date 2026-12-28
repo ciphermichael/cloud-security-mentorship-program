@@ -1,0 +1,32 @@
+{
+  "subnets": {
+    "public-a": "10.40.8.0/26",
+    "public-b": "10.40.16.0/26",
+    "app-a": "10.40.20.0/23",
+    "app-b": "10.40.22.0/23",
+    "data-a": "10.40.96.0/24",
+    "data-b": "10.40.97.0/24"
+  },
+  "rules": [
+    {
+      "from": "internet",
+      "to": "public",
+      "port": 443
+    },
+    {
+      "from": "public",
+      "to": "app",
+      "port": 8443
+    },
+    {
+      "from": "public",
+      "to": "data",
+      "port": 5432
+    },
+    {
+      "from": "internet",
+      "to": "public",
+      "port": 22
+    }
+  ]
+}

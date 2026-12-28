@@ -13,6 +13,9 @@ known-first-party = ["academy_common", "iam_assessment"]
 [tool.ruff.lint.per-file-ignores]
 "**/tests/*" = ["S101", "S105"]
 "scripts/*" = ["S603", "S607"]
+# These run the learner's own script.
+"labs/week-01-linux/check_audit.py" = ["S603", "S607"]
+"labs/week-03-python/assignment/acceptance.py" = ["S603"]
 
 [tool.pytest.ini_options]
 testpaths = ["shared/python/tests", "projects", "labs", "scripts"]

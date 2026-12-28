@@ -39,3 +39,11 @@ reports/
 # OS
 .DS_Store
 Thumbs.db
+
+# Files that the labs create
+labs/week-01-linux/practice/
+labs/week-01-linux/ferry-notes/
+labs/week-02-networking/certs/
+labs/week-02-networking/capture.pcap
+labs/week-02-networking/*.log
+/my-work/

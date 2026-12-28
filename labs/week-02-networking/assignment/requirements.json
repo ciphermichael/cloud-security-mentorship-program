@@ -1,0 +1,40 @@
+{
+  "vpc": "10.40.0.0/16",
+  "zones": [
+    "a",
+    "b"
+  ],
+  "in_use": {
+    "head office": "10.40.0.0/20",
+    "terminal network": "10.40.64.0/18"
+  },
+  "tiers": {
+    "public": {
+      "addresses": 50
+    },
+    "app": {
+      "addresses": 900
+    },
+    "data": {
+      "addresses": 200
+    }
+  },
+  "max_used": 0.25,
+  "flows": [
+    {
+      "from": "internet",
+      "to": "public",
+      "port": 443
+    },
+    {
+      "from": "public",
+      "to": "app",
+      "port": 8443
+    },
+    {
+      "from": "app",
+      "to": "data",
+      "port": 5432
+    }
+  ]
+}
