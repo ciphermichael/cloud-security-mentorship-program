@@ -1,0 +1,9 @@
+system,date,kind,result
+portal,2026-12-26,backup,success
+portal,2026-10-07,restore test,success
+archive,2026-12-26,backup,success
+laboratory,2026-12-26,backup,success
+laboratory,2026-11-20,restore test,failed
+rota,2026-12-26,backup,success
+rota,2026-02-11,restore test,success
+website,2026-12-26,backup,success

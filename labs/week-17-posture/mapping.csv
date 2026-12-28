@@ -1,0 +1,6 @@
+control,security_hub,iso_27001_2022,nist_csf_2_0,pci_dss_4_0_1
+storage-not-public,,,,
+admins-use-mfa,,,,
+audit-trail,,,,
+databases-encrypted,,,,
+keys-are-new,,,,

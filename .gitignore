@@ -69,3 +69,7 @@ node_modules/
 /labs/week-16-kubernetes/scan.txt
 /labs/week-16-kubernetes/*.log
 /labs/week-16-kubernetes/my-policy/
+/labs/week-17-posture/my-pack/
+/labs/week-18-zero-trust/my-*
+/labs/week-19-threat-model/my-*
+/labs/week-20-forensics/my-*

@@ -1,0 +1,12 @@
+account,person,enabled,last_sign_in
+m.berg,1001,yes,2026-12-24
+n.khan,1002,no,2026-10-30
+n.khan-admin,1002,yes,2026-10-29
+i.holm,1003,yes,2026-12-23
+s.lind,1004,yes,2026-12-22
+o.dahl,1005,no,2026-06-28
+i.holm2,1006,no,2026-09-15
+p.osei,1007,yes,2026-12-24
+u.falk,1008,yes,2026-12-19
+m.eide,1009,yes,2026-12-21
+backup-service,,yes,2026-12-27

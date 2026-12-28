@@ -1,0 +1,7 @@
+[
+  {"id": "storage-not-public", "title": "Storage is not public", "source": "storage", "scope": "region", "expect": {"public": false}},
+  {"id": "admins-use-mfa", "title": "Administrators use MFA", "source": "admins", "scope": "account", "expect": {"mfa": true}},
+  {"id": "audit-trail", "title": "The audit trail is on and protected", "source": "trails", "scope": "account", "expect": {"logging": true, "validation": true}},
+  {"id": "databases-encrypted", "title": "Databases are encrypted", "source": "databases", "scope": "region", "expect": {"encrypted": true}},
+  {"id": "keys-are-new", "title": "Access keys are at most 90 days old", "source": "keys", "scope": "account", "expect": {"older_than_90_days": false}}
+]

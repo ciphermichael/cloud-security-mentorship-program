@@ -1,0 +1,21 @@
+[
+  {
+    "account": "booking",
+    "regions": [
+      "eu-west-2",
+      "eu-west-1"
+    ]
+  },
+  {
+    "account": "timetable",
+    "regions": [
+      "eu-west-2"
+    ]
+  },
+  {
+    "account": "archive",
+    "regions": [
+      "eu-west-2"
+    ]
+  }
+]

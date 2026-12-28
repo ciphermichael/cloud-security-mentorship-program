@@ -1,0 +1,5 @@
+[
+  {"cloud_account": "clinic-portal", "status": "ok", "days": 400},
+  {"cloud_account": "clinic-archive", "status": "ok", "days": null},
+  {"cloud_account": "clinic-research", "status": "ok", "days": 365}
+]

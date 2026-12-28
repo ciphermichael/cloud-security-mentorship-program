@@ -1,0 +1,21 @@
+{
+  "assessed_on": "2026-12-28",
+  "score": 0,
+  "coverage": 0,
+  "controls": [
+    {
+      "id": "leavers",
+      "status": "",
+      "population": 0,
+      "failed": [],
+      "gaps": [],
+      "evidence": [{"file": "staff.csv", "sha256": ""}],
+      "statement": "",
+      "limits": "",
+      "owner": "",
+      "next_step": "",
+      "due": ""
+    }
+  ],
+  "exceptions": [{"id": "E1", "decision": "accept or refuse", "why": ""}]
+}

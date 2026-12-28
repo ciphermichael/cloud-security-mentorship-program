@@ -1,0 +1,10 @@
+[
+  {
+    "control": "storage-not-public",
+    "resource": "booking/eu-west-2/web-files",
+    "reason": "Pictures for the web page. They hold no personal data.",
+    "owner": "",
+    "approved_by": "",
+    "expires": ""
+  }
+]
