@@ -1,0 +1,8 @@
+{
+  "request_minutes": 60,
+  "roles": {
+    "network-admin": {"may_ask": ["kim", "lee"], "may_approve": ["lee", "noor"], "longest_minutes": 120},
+    "database-admin": {"may_ask": ["kim"], "may_approve": ["noor"], "longest_minutes": 60}
+  },
+  "emergency": {"people": ["noor"], "role": "network-admin", "longest_minutes": 60}
+}
