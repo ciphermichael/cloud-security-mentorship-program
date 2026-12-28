@@ -1,0 +1,38 @@
+# This workflow has faults on purpose. Do not copy it.
+name: Booking pipeline
+on:
+  push:
+  pull_request_target:
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          allow-unsafe-pr-checkout: true
+      - name: Say what is checked
+        run: echo "Checking ${{ github.event.pull_request.title }}"
+      - uses: harbourline-tools/lint@main
+      - name: Run the tests
+        run: python -m unittest || true
+      - name: Look for secrets
+        run: python tools/find_secrets.py
+        continue-on-error: true
+
+  deploy:
+    runs-on: ubuntu-24.04
+    if: github.event_name == 'push'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: eu-west-2
+      - name: Deploy
+        run: python tools/deploy.py

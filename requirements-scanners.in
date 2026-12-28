@@ -1,0 +1,5 @@
+# Scanners for weeks 13 and 14. They have their own environment, because they need
+# many packages. Semgrep stays below 1.183: later versions do not run on Intel Macs.
+cyclonedx-bom
+semgrep<1.183
+zizmor

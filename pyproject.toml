@@ -14,12 +14,14 @@ known-first-party = ["academy_common", "iam_assessment"]
 "**/tests/*" = ["S101", "S105"]
 "scripts/*" = ["S603", "S607"]
 # These run the learner's own script.
+"labs/week-13-pipeline/*/tests/*" = ["PT009", "PT027"]
 "labs/week-01-linux/check_audit.py" = ["S603", "S607"]
 "labs/week-03-python/assignment/acceptance.py" = ["S603"]
 
 [tool.pytest.ini_options]
 testpaths = ["shared/python/tests", "projects", "labs", "scripts"]
-addopts = "--import-mode=importlib --strict-markers"
+# The repositories in week 13 have their own tests, for their own pipelines.
+addopts = "--import-mode=importlib --strict-markers --ignore-glob=*/week-13-pipeline/*"
 
 [tool.pymarkdown]
 plugins.md013.enabled = false

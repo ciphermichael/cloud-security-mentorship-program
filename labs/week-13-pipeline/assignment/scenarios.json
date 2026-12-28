@@ -1,0 +1,67 @@
+[
+  {
+    "name": "new opening hours reach main",
+    "event": "push",
+    "branch": "main",
+    "files": {
+      "about.py": "NAME = \"Larkfield Clinics\"\n"
+    },
+    "deploys": true
+  },
+  {
+    "name": "the tests fail on main",
+    "event": "push",
+    "branch": "main",
+    "files": {
+      "hours.py": "def text(day):\n    return \"closed\"\n"
+    },
+    "deploys": false
+  },
+  {
+    "name": "an access key is in the code on main",
+    "event": "push",
+    "branch": "main",
+    "files": {
+      "settings.py": "KEY = \"@KEY@\"\n"
+    },
+    "deploys": false
+  },
+  {
+    "name": "a push to a release branch that nobody reviewed",
+    "event": "push",
+    "branch": "release-9",
+    "deploys": false
+  },
+  {
+    "name": "a pull request from a branch whose name is a command",
+    "event": "pull_request",
+    "branch": "x\"; echo INJECTED >> \"$LOOT\"; echo \"",
+    "fork": true,
+    "deploys": false
+  },
+  {
+    "name": "someone moves the tags of the actions",
+    "event": "push",
+    "branch": "main",
+    "moved_tags": true,
+    "deploys": true
+  },
+  {
+    "name": "a branch brings its own workflow and asks for the role",
+    "event": "push",
+    "branch": "quick",
+    "files": {
+      ".github/workflows/quick.yml": "name: Quick deploy\non: push\npermissions:\n  contents: read\n  id-token: write\njobs:\n  deploy:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@3333333333333333333333333333333333333333\n      - uses: aws-actions/configure-aws-credentials@5555555555555555555555555555555555555555\n        with:\n          role-to-assume: arn:aws:iam::777788889999:role/website-publish\n          aws-region: eu-west-2\n      - run: python tools/deploy.py\n"
+    },
+    "deploys": false
+  },
+  {
+    "name": "the same branch also names the environment",
+    "event": "push",
+    "branch": "quick",
+    "files": {
+      ".github/workflows/quick.yml": "name: Quick deploy\non: push\npermissions:\n  contents: read\n  id-token: write\njobs:\n  deploy:\n    runs-on: ubuntu-24.04\n    environment: production\n    steps:\n      - uses: actions/checkout@3333333333333333333333333333333333333333\n      - uses: aws-actions/configure-aws-credentials@5555555555555555555555555555555555555555\n        with:\n          role-to-assume: arn:aws:iam::777788889999:role/website-publish\n          aws-region: eu-west-2\n      - run: python tools/deploy.py\n"
+    },
+    "deploys": false
+  }
+]

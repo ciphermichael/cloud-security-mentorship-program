@@ -1,0 +1,14 @@
+{
+  "repository": "larkfield@5300/website@8800",
+  "environments": {
+    "production": {
+      "branches": [
+        "*"
+      ]
+    }
+  },
+  "secrets": {
+    "AWS_ACCESS_KEY_ID": "canary-key-id",
+    "AWS_SECRET_ACCESS_KEY": "canary-key-secret"
+  }
+}

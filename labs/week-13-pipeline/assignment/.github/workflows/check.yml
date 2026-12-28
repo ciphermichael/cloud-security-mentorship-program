@@ -1,0 +1,16 @@
+# This workflow has faults on purpose. Do not copy it.
+name: Check
+on: [push, pull_request]
+permissions: write-all
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Name the branch
+        run: echo "Branch ${{ github.head_ref }}"
+      - name: Test
+        run: python -m unittest
+      - name: Look for secrets
+        run: python tools/find_secrets.py | tee secrets.txt

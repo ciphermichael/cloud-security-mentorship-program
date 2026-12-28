@@ -1,0 +1,23 @@
+# This workflow has faults on purpose. Do not copy it.
+name: Publish
+on:
+  push:
+    branches: [main, "release-*"]
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    env:
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: clinic-themes/minify@v2
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: arn:aws:iam::777788889999:role/website-publish
+          aws-region: eu-west-2
+      - name: Publish
+        run: python tools/deploy.py
