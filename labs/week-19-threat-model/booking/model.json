@@ -1,0 +1,20 @@
+{
+  "system": "booking",
+  "elements": [
+    {"id": "customer", "kind": "person", "zone": "internet"},
+    {"id": "web", "kind": "program", "zone": "cloud"},
+    {"id": "app", "kind": "program", "zone": "cloud"},
+    {"id": "database", "kind": "store", "zone": "cloud"},
+    {"id": "payment-provider", "kind": "external", "zone": "cloud"}
+  ],
+  "flows": [
+    {"id": "f1", "from": "customer", "to": "web", "data": "password, booking", "proof": "password"},
+    {"id": "f2", "from": "web", "to": "app", "data": "booking", "proof": ""},
+    {"id": "f3", "from": "app", "to": "database", "data": "bookings with names", "proof": "role of the app"},
+    {"id": "f4", "from": "app", "to": "payment-provider", "data": "price", "proof": "key"}
+  ],
+  "threats": [
+    {"id": "t1", "at": "database", "stride": "information disclosure", "text": "Hackers", "likelihood": 3, "impact": 3, "answer": "reduce", "control": "Encryption", "test": "", "owner": ""},
+    {"id": "t2", "at": "f1", "stride": "tampering", "text": "SQL injection", "likelihood": 3, "impact": 3, "answer": "reduce", "control": "WAF", "test": "", "owner": ""}
+  ]
+}
