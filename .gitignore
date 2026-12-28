@@ -51,3 +51,5 @@ labs/week-06-segmentation/waf_summary.py
 *.tfplan
 labs/week-07-data-protection/rotate.py
 labs/week-08-terraform-baseline/log-archive/tests/name.tftest.hcl
+node_modules/
+/labs/week-09-monitoring/triage.csv

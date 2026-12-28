@@ -1,0 +1,9 @@
+{
+  "name": "kql-check",
+  "private": true,
+  "description": "Checks .kql files with Microsoft's own KQL parser",
+  "license": "MIT",
+  "dependencies": {
+    "@kusto/language-service-next": "12.4.1"
+  }
+}
