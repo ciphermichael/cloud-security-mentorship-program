@@ -1,0 +1,8 @@
+{
+  "description": "Mail is forwarded outside the organisation",
+  "technique": "T1114.003",
+  "severity": "High",
+  "every": "5m",
+  "lookback": "5m",
+  "entity": "UserId"
+}

@@ -1,0 +1,5 @@
+// Somebody reads many files.
+AWSCloudTrail
+| where EventName == "GetObject"
+| summarize Reads = count() by UserIdentityArn
+| where Reads >= 40

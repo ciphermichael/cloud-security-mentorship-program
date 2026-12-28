@@ -1,0 +1,48 @@
+{
+  "from": "2026-12-04T00:00:00Z",
+  "to": "2026-12-08T00:00:00Z",
+  "rules": {
+    "mail-forwarding": {
+      "attacks": {
+        "finance@larkfield.example": {
+          "at": "2026-12-05T03:22:00Z",
+          "why": "invoices are forwarded outside, by a rule named with one dot"
+        },
+        "dr.adams@larkfield.example": {
+          "at": "2026-12-07T09:05:00Z",
+          "why": "a doctor sends all mail to a private mailbox"
+        }
+      },
+      "normal": {
+        "nurse2@larkfield.example": "moves newsletters to a folder",
+        "dr.baker@larkfield.example": "a colleague covers during leave"
+      }
+    },
+    "dormant-account": {
+      "attacks": {
+        "dr.locum@larkfield.example": {
+          "at": "2026-12-05T03:10:00Z",
+          "why": "no sign-in for at least 14 days, and then one at night"
+        }
+      },
+      "normal": {
+        "reception3@larkfield.example": "a new member of staff",
+        "nurse3@larkfield.example": "back from holiday",
+        "old.nurse@larkfield.example": "the sign-in failed"
+      }
+    },
+    "mass-download": {
+      "attacks": {
+        "arn:aws:iam::777788889999:user/contractor": {
+          "at": "2026-12-06T02:05:00Z",
+          "why": "55 different patient files in half an hour"
+        }
+      },
+      "normal": {
+        "arn:aws:sts::777788889999:assumed-role/backup/nightly": "the nightly backup",
+        "arn:aws:sts::777788889999:assumed-role/records-app/i-0app": "the application, which reads a few files at a time",
+        "arn:aws:sts::777788889999:assumed-role/staff/reception1": "one file, read many times"
+      }
+    }
+  }
+}

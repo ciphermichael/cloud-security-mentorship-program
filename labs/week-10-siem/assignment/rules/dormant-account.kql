@@ -1,0 +1,8 @@
+// An account signs in after a quiet week.
+let Before = SigninLogs
+    | where TimeGenerated between (ago(7d) .. ago(1h))
+    | distinct UserPrincipalName;
+SigninLogs
+| where TimeGenerated > ago(1h)
+| where UserPrincipalName !in (Before)
+| summarize LastSignIn = max(TimeGenerated) by UserPrincipalName

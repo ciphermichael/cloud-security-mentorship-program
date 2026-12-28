@@ -1,0 +1,8 @@
+{
+  "description": "A user is sent MFA prompts until they accept one",
+  "technique": "T1621",
+  "severity": "High",
+  "every": "5m",
+  "lookback": "30m",
+  "entity": "UserPrincipalName"
+}

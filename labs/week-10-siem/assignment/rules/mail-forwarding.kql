@@ -1,0 +1,4 @@
+// Somebody creates a mail rule.
+OfficeActivity
+| where Operation == "New-InboxRule"
+| project TimeGenerated, UserId, ClientIP, Parameters

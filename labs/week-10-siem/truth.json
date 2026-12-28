@@ -1,0 +1,43 @@
+{
+  "from": "2026-12-07T00:00:00Z",
+  "to": "2026-12-08T00:00:00Z",
+  "rules": {
+    "password-spray": {
+      "attacks": {
+        "192.0.2.77": {
+          "at": "2026-12-07T10:02:00Z",
+          "why": "one address tried a password for 17 users"
+        }
+      },
+      "normal": {
+        "203.0.113.20": "the whole office shares this address, and one telephone has an old password",
+        "198.51.100.200": "one broken job with one account"
+      }
+    },
+    "mfa-fatigue": {
+      "attacks": {
+        "erin@harbourline.example": {
+          "at": "2026-12-07T14:00:00Z",
+          "why": "nine refused prompts, then a success"
+        }
+      },
+      "normal": {
+        "grace@harbourline.example": "a broken app on her telephone. Nobody got in.",
+        "frank@harbourline.example": "a new telephone. Nobody got in.",
+        "hana@harbourline.example": "two mistakes, then a normal sign-in"
+      }
+    },
+    "key-for-another-user": {
+      "attacks": {
+        "ben": {
+          "at": "2026-12-07T15:20:00Z",
+          "why": "ben made a key for backup-svc, and the event arrived 27 minutes late"
+        }
+      },
+      "normal": {
+        "ana": "she replaced her own key",
+        "cy": "a replacement of their own key"
+      }
+    }
+  }
+}

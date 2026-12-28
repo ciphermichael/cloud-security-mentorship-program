@@ -1,0 +1,5 @@
+// A user refuses several MFA prompts.
+SigninLogs
+| where ResultType == "500121"
+| summarize Denials = count() by UserPrincipalName
+| where Denials >= 3
