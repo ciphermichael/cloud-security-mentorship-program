@@ -1,0 +1,729 @@
+{
+  "source": "PyPI advisories through pip-audit, EPSS from FIRST, and the CISA KEV catalog",
+  "date": "2026-12-28",
+  "advisories": [
+    {
+      "package": "jinja2",
+      "id": "CVE-2024-22195",
+      "fixed_in": [
+        "3.1.3"
+      ],
+      "summary": "The xmlattr filter in affected versions of Jinja accepts keys containing spaces. XML/HTML attributes cannot contain spaces, as each would then be interpreted as a separate attribute. If an application accepts keys (as opposed to only",
+      "epss": 0.0089,
+      "known_exploited": false
+    },
+    {
+      "package": "jinja2",
+      "id": "CVE-2024-34064",
+      "fixed_in": [
+        "3.1.4"
+      ],
+      "summary": "The xmlattr filter in affected versions of Jinja accepts keys containing non-attribute characters. XML/HTML attributes cannot contain spaces, /, >, or =, as each would then be interpreted as starting a separate attribute. If an application",
+      "epss": 0.0098,
+      "known_exploited": false
+    },
+    {
+      "package": "jinja2",
+      "id": "CVE-2024-56201",
+      "fixed_in": [
+        "3.1.5"
+      ],
+      "summary": "A bug in the Jinja compiler allows an attacker that controls both the content and filename of a template to execute arbitrary Python code, regardless of if Jinja's sandbox is used. To exploit the vulnerability, an attacker needs to control",
+      "epss": 0.0031,
+      "known_exploited": false
+    },
+    {
+      "package": "jinja2",
+      "id": "CVE-2024-56326",
+      "fixed_in": [
+        "3.1.5"
+      ],
+      "summary": "An oversight in how the Jinja sandboxed environment detects calls to str.format allows an attacker that controls the content of a template to execute arbitrary Python code. To exploit the vulnerability, an attacker needs to control the",
+      "epss": 0.0052,
+      "known_exploited": false
+    },
+    {
+      "package": "jinja2",
+      "id": "CVE-2025-27516",
+      "fixed_in": [
+        "3.1.6"
+      ],
+      "summary": "An oversight in how the Jinja sandboxed environment interacts with the |attr filter allows an attacker that controls the content of a template to execute arbitrary Python code. To exploit the vulnerability, an attacker needs to control the",
+      "epss": 0.0051,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2023-44271",
+      "fixed_in": [
+        "10.0.0"
+      ],
+      "summary": "An issue was discovered in Pillow before 10.0.0. It is a Denial of Service that uncontrollably allocates memory to process a given task, potentially causing a service to crash by having it run out of memory. This occurs for truetype in",
+      "epss": 0.0135,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2023-4863",
+      "fixed_in": [
+        "10.0.1"
+      ],
+      "summary": "Heap buffer overflow in libwebp allow a remote attacker to perform an out of bounds memory write via a crafted HTML",
+      "epss": 0.9998,
+      "known_exploited": true
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2023-50447",
+      "fixed_in": [
+        "10.2.0"
+      ],
+      "summary": "Pillow through 10.1.0 allows PIL.ImageMath.eval Arbitrary Code Execution via the environment parameter, a different vulnerability than CVE-2022-22817 (which was about the expression",
+      "epss": 0.0169,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2024-28219",
+      "fixed_in": [
+        "10.3.0"
+      ],
+      "summary": "In _imagingcms.c in Pillow before 10.3.0, a buffer overflow exists because strcpy is used instead of",
+      "epss": 0.01,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-112390",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Infinite loop in MIC n_frames when the embedded TIFF has 3+ IFDs Location: src/PIL/MicImagePlugin.py:86 in MicImageFile.tell() Commit:",
+      "epss": 0.0059,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-112391",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "PdfParser's get_value() can recurse without any limit and crash with an uncaught RecursionError. It is reachable through Image.save(im, fp=<pdf>, format=\"PDF\", append=True) when the existing PDF file is attacker-controlled. This is the",
+      "epss": 0.0058,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-112392",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow's rank-based filters can dereference invalid image storage for a zero-size image. ImagingExpand() allocates a non-empty output and then faults while replicating edges by reading the first pixel from empty input storage;",
+      "epss": 0.0053,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-112393",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Heap buffer overflow in _tiffWriteProc when saving TIFF to BytesIO Location: src/libImaging/TiffDecode.c:94 in _tiffWriteProc() Commit:",
+      "epss": 0.0102,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-112394",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow's P;2L and P;4L raw decoders can read past the end of an input buffer. ImagingRawDecode calculates a packed-pixel row size, while the unpackers read separately padded bit planes. A caller can supply a buffer and image dimensions",
+      "epss": 0.006,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-112395",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow's libImaging _decodeTile decoder, used to decode tiled TIFF images, allocates a per-tile buffer using realloc(state->buffer, TIFFTileSize(tiff)). After each TIFFReadTile it then iterates tile_y from 0 up to current_tile_length and",
+      "epss": 0.0052,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-112397",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow's ImageMorph.MorphOp.apply() can access memory before a row buffer for a zero-width image. PPM and PGM input can create an image with width zero, and the native morphology routine indexes outrow[width - 1] without rejecting that",
+      "epss": 0.0053,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-112398",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow's FlashPix JPEG-tile decoder can write decoded scanlines beyond the allocated tile buffer. FlashPix (FPX) JPEG decoding selects raw mode LA with two bytes per pixel, while an unrecognized JPEG mode can be decoded as JCS_UNKNOWN with",
+      "epss": 0.007,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-112399",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "APNG background disposal allocates full canvas before decompression bomb check Location: src/PIL/PngImagePlugin.py:1000 in PngImageFile._seek() Commit:",
+      "epss": 0.0057,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-112400",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "GIF seek keeps rejected size after DecompressionBombError, allowing DoS Location: src/PIL/GifImagePlugin.py:293 in GifImageFile._seek() Commit:",
+      "epss": 0.0059,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-112401",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Quadratic GIF comment concatenation allows DoS in Image.open() Location: src/PIL/GifImagePlugin.py:266 in GifImageFile._seek() Commit:",
+      "epss": 0.0065,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-112402",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow can double free image memory when ImagingScaleAffine encounters a selective allocation failure. The affected fast path handles Transform.EXTENT or pure scale-and-translate Transform.AFFINE operations with the default NEAREST",
+      "epss": 0.0059,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-112403",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow's JPEG decoder can write a full-width scanline into a buffer sized for a requested draft scale. ImagingJpegDecode does not verify libjpeg's actual output width and component count after scaling is requested, and an 8-bit lossless",
+      "epss": 0.0171,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-112404",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "OOB read in TiffDecode.c tile and RGBA paths leaks heap memory into pixels Location: src/libImaging/TiffDecode.c:483 in _decodeTile() Commit:",
+      "epss": 0.006,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-112406",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Infinite loop in PdfParser.rewrite_pages on page tree Parent cycle Location: src/PIL/PdfParser.py:505 in PdfParser.rewrite_pages() Commit:",
+      "epss": 0.0057,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-112891",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "On Pillow 12.3.0 and upstream main (ad277e2761b489681e71b51e91367d46b0ceabb9), a GIF with a long comment makes _get_global_header() copy portions of the comment repeatedly when saving, including comments carried over from untrusted images.",
+      "epss": 0.0055,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-112892",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "The MSP RLE decoder expands run-length data into an in-memory buffer with no cap tied to the declared image size. A small file that passes the pixel-count check can force hundreds of megabytes or more of allocation when the application",
+      "epss": 0.005,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-112894",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Quadratic-time DoS in PDF save_all (PdfParser.next_object_id) Location: src/PIL/PdfParser.py:629 in next_object_id() Commit:",
+      "epss": 0.0059,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-112895",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "When an application appends to an existing PDF with Image.save(..., format=\"PDF\", append=True), Pillow parses that file with PdfParser. Two recursive parsers have no effective bound. linearize_page_tree follows /Kids with no visited set or",
+      "epss": 0.0059,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-112896",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow's TIFF encoder can read beyond a ColorMap buffer when retained TIFF metadata has a plane size inconsistent with BitsPerSample. A small TIFF can be opened normally and then retain a crafted ColorMap that is reused when the image is",
+      "epss": 0.0047,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-112897",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "TiffDecode returns uninitialized memory as pixels for short JPEG strips Location: src/libImaging/TiffDecode.c:554 in _decodeStrip() Commit:",
+      "epss": 0.0048,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-112899",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "EPS load(scale) lets Ghostscript render past the decompression bomb limit Location: src/PIL/EpsImagePlugin.py:92 in Ghostscript() Commit:",
+      "epss": 0.005,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-112900",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "PIL.EpsImagePlugin.Ghostscript() builds the Ghostscript command line using the input file path (fp.name) without sanitization, placing it at -f <infile>. A filename beginning with - is interpreted by Ghostscript as an option, giving",
+      "epss": 0.013,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-112901",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow's XBM header parser is vulnerable to regular-expression denial of service. In XbmImageFile._open, when an application calls Image.open() on a small crafted XBM file, XbmImagePlugin applies a backtracking expression to the",
+      "epss": 0.0053,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-112902",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "In versions through 12.3.0, the libtiff TIFF encoder can pass arguments to TIFFSetField() that do not match libtiff’s definition of the corresponding tag. When an application saves attacker-controlled image metadata through this encoder,",
+      "epss": 0.0064,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-128066",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "ANT-2026-D7STJUWL [medium] CWE-770 dos Memory DoS in TIFF and EXIF IFD parsing via overlapping tag data Location: src/PIL/TiffImagePlugin.py:927 in",
+      "epss": 0.0049,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-128067",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "ANT-2026-CS7N494P [high] CWE-787 memory-safety Heap buffer overflow saving TIFF with libtiff when tags override image size Location:",
+      "epss": 0.0048,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-42308",
+      "fixed_in": [
+        "12.2.0"
+      ],
+      "summary": "If a font advances for each glyph by an exceeding large amount, when Pillow keeps track of the current position, it may lead to an integer overflow. This has been",
+      "epss": 0.0012,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-42310",
+      "fixed_in": [
+        "12.2.0"
+      ],
+      "summary": "An attacker can supply a malicious PDF that causes the process to hang indefinitely, consuming 100% CPU and making the application unresponsive. Patches Patched version: 12.2.0. PdfParser (introduced in Pillow 4.2.0) follows Prev pointers",
+      "epss": 0.0018,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-54058",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": "When Pillow loads an uncompressed image whose tile uses the raw codec and a mode in Image._MAPMODES, and the image was opened from a filename, it memory-maps the file and builds the image's row pointers directly into the mapping via",
+      "epss": 0.0048,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-54059",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": "PIL/PcfFontFile.py _load_bitmaps() read glyph dimensions from the PCF METRICS section and passed them directly to Image.frombytes() without calling Image._decompression_bomb_check(), allowing crafted PCF font data to cause excessive memory",
+      "epss": 0.0041,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-54060",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": "PIL/FontFile.py FontFile.compile() assembled per-glyph images into a combined bitmap with Image.new(\"1\", (xsize, ysize)) without calling Image._decompression_bomb_check(), allowing a font to trigger excessive allocation during conversion",
+      "epss": 0.0042,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-55379",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": "PIL/BdfFontFile.py bdf_char() read the BBX width and height field from a BDF font file and passed attacker-controlled dimensions to Image.new() without calling Image._decompression_bomb_check(), bypassing Pillow's documented decompression",
+      "epss": 0.0052,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-55380",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": "PIL/GdImageFile.py GdImageFile._open() read image dimensions from the GD 2.x header and stored them in self._size without calling Image._decompression_bomb_check(), allowing a crafted .gd file to trigger excessive C-heap allocation when",
+      "epss": 0.0052,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-55798",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": "WindowsViewer.get_command() constructed a cmd.exe shell command by directly embedding a file path into an f-string without escaping and passed the result to subprocess.Popen(..., shell=True), allowing shell metacharacters in the file path",
+      "epss": 0.002,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-59197",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": "Pillow's public rank-filter API can trigger a native heap out-of-bounds write when given a very large odd filter size. Minimal public API trigger: python from PIL import Image, ImageFilter im = Image.new(\"L\", (3, 3), 128)",
+      "epss": 0.0044,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-59198",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": "Pillow's TGA RLE encoder reads past its row buffer when saving a mode \"1\" image. Adjacent process heap bytes can be copied into the generated TGA file. The bug is reachable through the public save API: python im.save(out, format=\"TGA\",",
+      "epss": 0.0031,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-59199",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": "Pillow public image coordinate APIs can trigger a native heap out-of-bounds write when given coordinates near the signed 32-bit integer limits in Image.paste(), Image.crop(), or Image.alpha_composite(). This issue is fixed in version",
+      "epss": 0.0039,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-59200",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": "PdfParser.PdfStream.decode() in Pillow's PdfParser.py calls zlib.decompress() with the bufsize parameter set to the value of the PDF stream's Length field, without any upper bound on the actual decompressed output size. Python's",
+      "epss": 0.0039,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-59204",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": "src/libImaging/Jpeg2KDecode.c:853 accumulates total_component_width across every tile in a JPEG2000 image instead of recomputing it per tile. That accumulated value is then used in the tile_bytes calculation at",
+      "epss": 0.0039,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-59205",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "summary": "Pillow's ImageCms.ImageCmsTransform.apply(im, imOut) API can trigger controlled native heap corruption when the caller supplies an output image whose mode does not match the transform's declared output mode. This issue is fixed in version",
+      "epss": 0.0039,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-96636",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "MpoImageFile.seek() and DcxImageFile.seek() reparse later MPO or DCX frames and replace self._size without rerunning Image._decompression_bomb_check(). A crafted multi-frame image can use a tiny first frame to pass Image.open() and then",
+      "epss": 0.0036,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-96637",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "SpiderImageFile.seek() in src/PIL/SpiderImagePlugin.py reparses a later SPIDER stack frame and replaces self._size without rerunning Image._decompression_bomb_check(). A tiny file can use a safe first frame to pass Image.open() and then",
+      "epss": 0.0037,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-96638",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "BmpRleDecoder can be forced to allocate gigabytes of memory from a kilobyte-sized crafted BMP file via unbounded growth in the delta escape and absolute mode branches. Affected versions All versions up to and including current HEAD",
+      "epss": 0.0036,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-96640",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Pillow's documented PDF append path can spend disproportionate CPU time on a compact malformed PDF page tree. An attacker who can supply an existing PDF to an application that appends an image with Image.save(..., format=\"PDF\",",
+      "epss": 0.006,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-96641",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "PILfont text-width accumulation in src/_imaging.c checks positive glyph advances against INT_MAX but does not check negative advances against INT_MIN. Repeating a signed 16-bit advance of -32768 can therefore execute a signed C integer",
+      "epss": 0.0036,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-96642",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "the TarIO initializer in src/PIL/TarIO.py accepts a negative octal member size and computes a backward seek that returns to the same 512-byte header. When the requested member name does not match, the parser repeatedly reads that header,",
+      "epss": 0.004,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-96644",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Prior to 13.0.0 on Windows, src/PIL/WmfImagePlugin.py passes unchecked 32-bit WMF or EMF dimensions to the native drawwmf handler in src/display.c. The handler sizes a DIB allocation from 16-bit-truncated bcWidth and bcHeight fields but",
+      "epss": 0.0043,
+      "known_exploited": false
+    },
+    {
+      "package": "pillow",
+      "id": "CVE-2026-96778",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "summary": "Heap buffer overflow writing JPEG comment after ICC profile fills buffer Location: src/libImaging/JpegEncode.c:330 in ImagingJpegEncode() Commit:",
+      "epss": 0.0049,
+      "known_exploited": false
+    },
+    {
+      "package": "pyyaml",
+      "id": "CVE-2020-14343",
+      "fixed_in": [
+        "5.4"
+      ],
+      "summary": "A vulnerability was discovered in the PyYAML library in versions before 5.4, where it is susceptible to arbitrary code execution when it processes untrusted YAML files through the full_load method or with the FullLoader loader.",
+      "epss": 0.0624,
+      "known_exploited": false
+    },
+    {
+      "package": "requests",
+      "id": "CVE-2024-35195",
+      "fixed_in": [
+        "2.32.0"
+      ],
+      "summary": "When using a requests.Session, if the first request to a given origin is made with verify=False, TLS certificate verification may remain disabled for all subsequent requests to that origin, even if verify=True is explicitly specified",
+      "epss": 0.0034,
+      "known_exploited": false
+    },
+    {
+      "package": "requests",
+      "id": "CVE-2024-47081",
+      "fixed_in": [
+        "2.32.4"
+      ],
+      "summary": "Due to a URL parsing issue, Requests releases prior to 2.32.4 may leak .netrc credentials to third parties for specific maliciously-crafted URLs. Workarounds For older versions of Requests, use of the .netrc file can be disabled with",
+      "epss": 0.0104,
+      "known_exploited": false
+    },
+    {
+      "package": "requests",
+      "id": "CVE-2026-25645",
+      "fixed_in": [
+        "2.33.0"
+      ],
+      "summary": "The requests.utils.extract_zipped_paths() utility function uses a predictable filename when extracting files from zip archives into the system temporary directory. If the target file already exists, it is reused without validation. A local",
+      "epss": 0.003,
+      "known_exploited": false
+    },
+    {
+      "package": "urllib3",
+      "id": "CVE-2023-43804",
+      "fixed_in": [
+        "1.26.17",
+        "2.0.6"
+      ],
+      "summary": "urllib3 doesn't treat the Cookie HTTP header special or provide any helpers for managing cookies over HTTP, that is the responsibility of the user. However, it is possible for a user to specify a Cookie header and unknowingly leak",
+      "epss": 0.0136,
+      "known_exploited": false
+    },
+    {
+      "package": "urllib3",
+      "id": "CVE-2023-45803",
+      "fixed_in": [
+        "1.26.18",
+        "2.0.7"
+      ],
+      "summary": "urllib3 previously wouldn't remove the HTTP request body when an HTTP redirect response using status 303 \"See Other\" after the request had its method changed from one that could accept a request body (like POST) to GET as is required by",
+      "epss": 0.0059,
+      "known_exploited": false
+    },
+    {
+      "package": "urllib3",
+      "id": "CVE-2024-37891",
+      "fixed_in": [
+        "1.26.19",
+        "2.2.2"
+      ],
+      "summary": "When using urllib3's proxy support with ProxyManager, the Proxy-Authorization header is only sent to the configured proxy, as expected. However, when sending HTTP requests without using urllib3's proxy support, it's possible to",
+      "epss": 0.0114,
+      "known_exploited": false
+    },
+    {
+      "package": "urllib3",
+      "id": "CVE-2025-50181",
+      "fixed_in": [
+        "2.5.0"
+      ],
+      "summary": "urllib3 handles redirects and retries using the same mechanism, which is controlled by the Retry object. The most common way to disable redirects is at the request level, as follows: python resp = urllib3.request(\"GET\",",
+      "epss": 0.005,
+      "known_exploited": false
+    },
+    {
+      "package": "urllib3",
+      "id": "CVE-2025-66418",
+      "fixed_in": [
+        "2.6.0"
+      ],
+      "summary": "urllib3 supports chained HTTP encoding algorithms for response content according to RFC 9110 (e.g., Content-Encoding: gzip, zstd). However, the number of links in the decompression chain was unbounded allowing a malicious server to insert",
+      "epss": 0.0073,
+      "known_exploited": false
+    },
+    {
+      "package": "urllib3",
+      "id": "CVE-2025-66471",
+      "fixed_in": [
+        "2.6.0"
+      ],
+      "summary": "urllib3's [streaming API] is designed for the efficient handling of large HTTP responses by reading the content in chunks, rather than loading the entire response body into memory at once. When streaming a compressed response, urllib3 can",
+      "epss": 0.0073,
+      "known_exploited": false
+    },
+    {
+      "package": "urllib3",
+      "id": "CVE-2026-21441",
+      "fixed_in": [
+        "2.6.3"
+      ],
+      "summary": "urllib3's [streaming API] is designed for the efficient handling of large HTTP responses by reading the content in chunks, rather than loading the entire response body into memory at once. urllib3 can perform decoding or decompression",
+      "epss": 0.0313,
+      "known_exploited": false
+    },
+    {
+      "package": "urllib3",
+      "id": "CVE-2026-44431",
+      "fixed_in": [
+        "2.7.0"
+      ],
+      "summary": "When following cross-origin redirects for requests made using urllib3’s high-level APIs, such as urllib3.request(), PoolManager.request(), and ProxyManager.request(), sensitive headers — Authorization, Cookie, and Proxy-Authorization",
+      "epss": 0.004,
+      "known_exploited": false
+    },
+    {
+      "package": "urllib3",
+      "id": "CVE-2026-97687",
+      "fixed_in": [
+        "2.8.0"
+      ],
+      "summary": "urllib3 supports configuring TLS independently for an HTTPS proxy and the target server. proxy_ssl_context, proxy_assert_hostname, and proxy_assert_fingerprint configure the TLS connection to the proxy. ssl_context and the other",
+      "epss": 0.0024,
+      "known_exploited": false
+    },
+    {
+      "package": "urllib3",
+      "id": "CVE-2026-97689",
+      "fixed_in": [
+        "2.8.0"
+      ],
+      "summary": "urllib3's [streaming API] is designed for efficiently handling large HTTP responses by reading the content in chunks, rather than loading the entire response body into memory at once. When decoding a [chunked-transfer-encoded response],",
+      "epss": 0.0044,
+      "known_exploited": false
+    }
+  ]
+}

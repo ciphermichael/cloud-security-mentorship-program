@@ -48,6 +48,16 @@ jobs:
           ruff format --check .
       - name: Install the tools that the lab guides use
         run: command -v tcpdump || (sudo apt-get update && sudo apt-get install --yes tcpdump)
+      # Weeks 13 and 14 use these. They stay outside the repository, away from the linters.
+      - name: Install the scanners as a learner would
+        run: |
+          python3.12 -m venv "$RUNNER_TEMP/scanners"
+          "$RUNNER_TEMP/scanners/bin/python" -m pip install --require-hashes -r requirements-scanners.lock
+          mkdir "$RUNNER_TEMP/scanner-bin"
+          for tool in semgrep pysemgrep zizmor cyclonedx-py; do
+            ln -s "$RUNNER_TEMP/scanners/bin/$tool" "$RUNNER_TEMP/scanner-bin/$tool"
+          done
+          echo "$RUNNER_TEMP/scanner-bin" >> "$GITHUB_PATH"
       # The guides for weeks 6 and 8 run Terraform.
       - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
@@ -58,7 +68,7 @@ jobs:
           mkdir -p "$TF_PLUGIN_CACHE_DIR"
           python -m pytest
       - name: Check for insecure code
-        run: bandit -q -ll -r shared projects labs scripts -x '*/tests/*'
+        run: bandit -q -ll -r shared projects labs scripts -x '*/tests/*,*/week-14-scanning/app/*,*/week-14-scanning/rules/*,*/week-14-scanning/assignment/*'
       - name: Check dependencies for known vulnerabilities
         run: pip-audit --require-hashes --disable-pip -r requirements-dev.lock
       - name: Lint YAML

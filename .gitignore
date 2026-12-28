@@ -57,3 +57,6 @@ node_modules/
 /labs/week-1[01]-*/queries/
 /labs/week-12-incident-response/respond.py
 /labs/week-12-incident-response/contain.py
+/labs/week-14-scanning/*.json
+!/labs/week-14-scanning/advisories.json
+/labs/week-14-scanning/practice/

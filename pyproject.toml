@@ -2,7 +2,13 @@
 [tool.ruff]
 target-version = "py312"
 line-length = 100
-extend-exclude = ["legacy"]
+extend-exclude = [
+    "legacy",
+    # Faulty on purpose. Learners find and repair these.
+    "labs/week-14-scanning/app",
+    "labs/week-14-scanning/rules",
+    "labs/week-14-scanning/assignment",
+]
 
 [tool.ruff.lint]
 select = ["B", "E", "F", "I", "N", "PT", "RUF", "S", "SIM", "UP"]

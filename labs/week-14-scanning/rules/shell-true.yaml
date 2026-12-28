@@ -1,0 +1,8 @@
+rules:
+  - id: shell-true
+    languages: [python]
+    severity: WARNING
+    message: This command goes through a shell. If any part of it comes from outside, it can be changed.
+    metadata:
+      cwe: "CWE-78"
+    pattern: subprocess.run(..., shell=True, ...)
